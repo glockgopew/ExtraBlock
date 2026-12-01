@@ -28,6 +28,8 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 * **How to use**: Copy the raw URL for either `/Lists/ExtraLite/combined.txt` or `/Lists/ExtraPlus/combined.txt` and add it as a filter list wherever you want to use it.
 
+* **Downstream DNS**: It is recommended to set a custom downstream DNS server if you are running this list locally. I personally reccomend [NextDNS](https://nextdns.io) and [Adguard DNS](https://adguard-dns.io/en/public-dns.html). 
+
 ### Compatible Software
 
 * **Android**: [AdAway](https://adaway.org/), [Blokada](https://blokada.org/), [personalDNSfilter](https://www.zenz-solutions.de/personaldnsfilter-wp/), [RethinkDNS](https://rethinkfirewall.com/), [InviZible Pro](https://invizible.net/en/)
