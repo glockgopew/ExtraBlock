@@ -10,7 +10,7 @@ Two versions are available depending on how aggressive you want your blocking to
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock (\` |  | Listed below | 
+| Adblock |  | Listed below | 
 
 ## Extra Plus
 
@@ -18,7 +18,7 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock (\` |  | Listed below | 
+| Adblock |  | Listed below | 
 
 ## Usage Notes
 
