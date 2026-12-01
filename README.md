@@ -4,9 +4,9 @@ A (semi) maintained replacement for [1Hosts](https://github.com/badmojr/1Hosts) 
 
 Two versions are available depending on how aggressive you want your blocking to be:
 
-## Extra Lite
+## ~~Extra Lite~~ COMING SOON!
 
-Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
+~~Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**~~
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
