@@ -24,4 +24,4 @@ https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/
 https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/popupads.txt - (GPL-3.0)
 https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt - (GPL-3.0)
 https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/spam-tlds-adblock-aggressive.txt - (GPL-3.0)
-https://nsfw-small.oisd.nl - (GPL-3.0)```
+https://nsfw-small.oisd.nl - (GPL-3.0)
