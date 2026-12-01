@@ -1,4 +1,10 @@
-https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt - (GPL-3.0)
+# Sources
+
+Below is a laid-out list of the sources used.
+
+It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions.
+
+``https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt - (GPL-3.0)
 https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileAds.txt - (GPL-3.0)
 https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileSpyware.txt - (GPL-3.0)
 https://big.oisd.nl/domainswild2 - (GPL-3.0)
@@ -18,5 +24,4 @@ https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/
 https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/popupads.txt - (GPL-3.0)
 https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt - (GPL-3.0)
 https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/spam-tlds-adblock-aggressive.txt - (GPL-3.0)
-https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-porn/hosts - (MIT)
-https://nsfw-small.oisd.nl - (GPL-3.0)
+https://nsfw-small.oisd.nl - (GPL-3.0)``
