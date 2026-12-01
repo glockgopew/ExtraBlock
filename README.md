@@ -1,3 +1,43 @@
-# Domain-Fiesta
+# ExtraBlock
 
-This repo is being used for me to store the output of a file.
+A (semi) maintained replacement for [1Hosts](https://github.com/badmojr/1Hosts) for blocking advertising, tracking and malicious websites. I personally do not maintain any of the lists that were combined for this project, please report false blocks to the upstream lists.
+
+Two versions are available depending on how aggressive you want your blocking to be:
+
+## Extra Lite
+
+Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
+
+| Format | File | Compatible Clients | 
+| ----- | ----- | ----- | 
+| Adblock (\` |  | domain^\`) | 
+
+## Extra Plus
+
+Full version with broad filtering for blocking advertising, tracking, malicious websites and various NSFW sites. Expect to find issues, false-positives and website breaks. **You must maintain your own allow-list.**
+
+| Format | File | Compatible Clients | 
+| ----- | ----- | ----- | 
+| Adblock (\` |  | domain^\`) | 
+
+## Usage Notes
+
+* **Which one to pick**: Start with **Extra Lite** if you want a list for general use or shared/family networks and don't mind occasional troubleshooting. Use **Extra Plus** if you want stricter blocking and don't mind troubleshooting.
+
+* **De-duplicated and pruned**: Duplicate rules and redundant subdomains are collapsed, and dead domains are checked and removed to keep the list small.
+
+* **How to use**: Copy the raw URL for either `/Lists/ExtraLite/combined.txt` or `/Lists/ExtraPlus/combined.txt` and add it as a filter list wherever you want to use it.
+
+### Compatible Software
+
+* **Android**: [AdAway](https://adaway.org/), [Blokada](https://blokada.org/), [personalDNSfilter](https://www.zenz-solutions.de/personaldnsfilter-wp/), [RethinkDNS](https://rethinkfirewall.com/), [InviZible Pro](https://invizible.net/en/)
+
+* **PC / Browser**: [uBlock Origin (Recommended, browser)](https://github.com/gorhill/uBlock), [Zen Privacy (Recommended, PC)](https://github.com/irbis-sh/zen-desktop) [AdGuard Home](https://adguard.com/en/adguard-home-overview.html), [dnscrypt-proxy](https://www.dnscrypt.org/)
+
+* **Network / DNS**: [Pi-hole](https://pi-hole.net/), [OpenSnitch](https://github.com/evilsocket/opensnitch), [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html), [Unbound](https://nlnetlabs.nl/projects/unbound/)
+
+## Feedback & Credits
+
+* Found a false positive or broken site? Open an issue in the repository. I won't guarantee a response since this is just a hobby and I don't maintain the upstream lists.
+
+* Thanks to the upstream blocklist maintainers whose work makes these feeds possible, and to [badmojr/1Hosts](https://github.com/badmojr/1Hosts) for the original project. See the full list of credits in the sources file.
