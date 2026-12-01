@@ -10,15 +10,15 @@ Light version of Extra, less aggressive blocking and a integrated [allow-list](h
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock (\` |  | domain^\`) | 
+| Adblock (\` |  | Listed below | 
 
 ## Extra Plus
 
-Full version with broad filtering for blocking advertising, tracking, malicious websites and various NSFW sites. Expect to find issues, false-positives and website breaks. **You must maintain your own allow-list.**
+Full version with broad filtering for blocking advertising, tracking, malicious websites and various NSFW sites. Expect to find false-positives, high memory usage and website breaks. **You must maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock (\` |  | domain^\`) | 
+| Adblock (\` |  | Listed below | 
 
 ## Usage Notes
 
