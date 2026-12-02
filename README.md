@@ -4,13 +4,13 @@ A (semi) maintained replacement for [1Hosts](https://github.com/badmojr/1Hosts) 
 
 Two versions are available depending on how aggressive you want your blocking to be:
 
-## ~~Extra Lite~~ COMING SOON!
+## Extra Lite
 
-~~Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**~~
+Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| NA | NA | NA | 
+| Adblock | NA | Listed | 
 
 ## Extra Plus
 
@@ -18,7 +18,7 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock | NA | Listed below | 
+| Adblock | NA | Listed | 
 
 ## Usage Notes
 
