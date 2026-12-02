@@ -2,7 +2,7 @@
 
 Below is a laid-out list of the sources used.
 
-It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions. Note that some sources have certain terms that prohibit me from just giving the .txt/file such as NetAPI which requires posting the ``https://netapi.com/compromised-urls/`` link instead of the actual file under their CC BY 4.0 license.
+It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions. Note that some sources have certain terms that prohibit me from just giving the .txt/file such as NetAPI which requires posting the ``https://netapi.com/compromised-urls/`` link instead of the actual file under their CC BY 4.0 license. Some were also a grey area so I chose to take the safe side.
 
 ## Sources for ExtraBlock Plus
 
