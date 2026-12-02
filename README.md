@@ -22,7 +22,7 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 ## Usage Notes
 
-* **Which one to pick**: ~~Start with **Extra Lite** if you want a list for general use or shared/family networks and don't mind occasional troubleshooting.~~ Use **Extra Plus** if you want stricter blocking and don't mind troubleshooting.
+* **Which one to pick**: Start with **Extra Lite** if you want a list for general use or shared/family networks and don't mind occasional troubleshooting. Use **Extra Plus** if you want stricter blocking and don't mind troubleshooting.
 
 * **Adblock format only**: Currently I will only supply a Adblock format (``||domain.com^``). I may provide a domain or hosts format in the future if this repo if someone wants it.
 
