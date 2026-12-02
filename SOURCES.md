@@ -2,7 +2,7 @@
 
 Below is a laid-out list of the sources used.
 
-It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions.
+It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions. Note that NetAPI's TIF is accessed through the dashboard.
 
 ## Sources for the Blocklist
 | Source | List | License |
@@ -22,7 +22,7 @@ It takes time to find more sources that are compatible with this project, as suc
 | AdGuard | [3.txt](https://filters.adtidy.org/extension/chromium/filters/3.txt) | LGPL-3.0 / GPL-3.0 |
 | AdGuard | [15.txt](https://filters.adtidy.org/extension/chromium/filters/15.txt) | LGPL-3.0 / GPL-3.0 |
 | Peter Lowe | [serverlist.php](http://pgl.yoyo.org/adservers/serverlist.php?showintro=0;hostformat=hosts) | Free-use |
-| NetAPI | [netapi-compromised-domains-short.txt](https://netapi.com/api2/netapi-compromised-domains-short.txt) | CC BY 4.0 |
+| NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | CC BY 4.0 |
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
 | HaGeZi | [popupads.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/popupads.txt) | GPL-3.0 |
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
