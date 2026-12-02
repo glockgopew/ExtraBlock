@@ -6,15 +6,17 @@ Two versions are available depending on how aggressive you want your blocking to
 
 ## Extra Lite
 
-Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). It will block the same domains at Plus but only domains that appear in top 1/10m lists. Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
+Light version of Extra, less aggressive blocking and a integrated allow-list. It uses different, less-aggressive filters and a allow-list to prevent breakages on websites. Extra Lite does **not** block tracking or affiliate links (such as those in emails,) if you want those capabilities use Extra Plus or add [HaGeZis Referral Blocklist](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/blocklist-referral-native.txt). Lite is better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/lists/ExtraBlockLite.txt) | Listed | 
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Hosts.txt) | Listed | 
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Domain.txt) | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Adblock.txt) | Listed | 
 
 ## Extra Plus
 
-Full version with broad filtering for blocking advertising, tracking, malicious websites and various NSFW sites. Expect to find false-positives, high memory usage and website breaks. **You must maintain your own allow-list.**
+Full version with broad filtering for blocking advertising, tracking, malicious websites and various NSFW sites. Expect to find some false-positives, high memory usage and website breaks. **You must maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
@@ -22,26 +24,24 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 ## Usage Notes
 
-* **Which one to pick**: Start with **Extra Lite** if you want a list for general use or shared/family networks and don't mind occasional troubleshooting. Use **Extra Plus** if you want stricter blocking and don't mind troubleshooting.
+- **Which one to pick**: Start with **Extra Lite** if you want a list for general use or shared/family networks and don't mind occasional troubleshooting. Use **Extra Plus** if you want stricter blocking and don't mind troubleshooting.
 
-* **Adblock format only**: Currently I will only supply a Adblock format (``||domain.com^``). I may provide a domain or hosts format in the future if this repo if someone wants it.
+- **De-duplicated and pruned**: Duplicate rules and redundant subdomains are collapsed, and dead domains are checked and removed to keep the list small. It contains a few Regex rules for clients that support it.
 
-* **De-duplicated and pruned**: Duplicate rules and redundant subdomains are collapsed, and dead domains are checked and removed to keep the list small. It contains a few Regex rules for clients that support it.
+- **How to use**: Copy the raw URL for either `/Lists/ExtraLite/combined.txt` or `/Lists/ExtraPlus/combined.txt` and add it as a filter list wherever you want to use it.
 
-* **How to use**: Copy the raw URL for either `/Lists/ExtraLite/combined.txt` or `/Lists/ExtraPlus/combined.txt` and add it as a filter list wherever you want to use it.
-
-* **Downstream DNS**: It is recommended to set a custom downstream DNS server if you are running this list locally. I personally reccomend [NextDNS](https://nextdns.io) and [Adguard DNS](https://adguard-dns.io/en/public-dns.html). 
+- **Downstream DNS**: It is recommended to set a custom downstream DNS server if you are running this list locally. I personally reccomend [NextDNS](https://nextdns.io) and [Adguard DNS](https://adguard-dns.io/en/public-dns.html). 
 
 ### Compatible Software
 
-* **Android**: [AdAway](https://adaway.org/), [Blokada](https://blokada.org/), [personalDNSfilter](https://www.zenz-solutions.de/personaldnsfilter-wp/), [RethinkDNS](https://rethinkfirewall.com/), [InviZible Pro](https://invizible.net/en/)
+- **Android**: [AdAway](https://adaway.org/), [Blokada](https://blokada.org/), [personalDNSfilter](https://www.zenz-solutions.de/personaldnsfilter-wp/), [RethinkDNS](https://rethinkfirewall.com/), [InviZible Pro](https://invizible.net/en/)
 
-* **PC / Browser**: [uBlock Origin (Recommended, browser)](https://github.com/gorhill/uBlock), [Zen Privacy (Recommended, PC)](https://github.com/irbis-sh/zen-desktop) [AdGuard Home](https://adguard.com/en/adguard-home-overview.html), [dnscrypt-proxy](https://www.dnscrypt.org/)
+- **PC / Browser**: [uBlock Origin (Recommended, browser)](https://github.com/gorhill/uBlock), [Zen Privacy (Recommended, PC)](https://github.com/irbis-sh/zen-desktop) [AdGuard Home](https://adguard.com/en/adguard-home-overview.html), [dnscrypt-proxy](https://www.dnscrypt.org/)
 
-* **Network / DNS**: [Pi-hole](https://pi-hole.net/), [OpenSnitch](https://github.com/evilsocket/opensnitch), [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html), [Unbound](https://nlnetlabs.nl/projects/unbound/)
+- **Network / DNS**: [Pi-hole](https://pi-hole.net/), [OpenSnitch](https://github.com/evilsocket/opensnitch), [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html), [Unbound](https://nlnetlabs.nl/projects/unbound/)
 
 ## Feedback & Credits
 
-* Found a false positive or broken site? Open an issue in the repository. I won't guarantee a response since this is just a hobby and I don't maintain the upstream lists.
+- Found a false positive or broken site? Open an issue in the repository. I won't guarantee a response since this is just a hobby and I don't maintain the upstream lists.
 
-* Thanks to the [upstream blocklist maintainers](https://github.com/glockgopew/ExtraBlock/blob/main/SOURCES.md) whose work makes these feeds possible, and to [badmojr/1Hosts](https://github.com/badmojr/1Hosts) for the original project. See the full list of credits in the sources file.
+- Thanks to the [upstream blocklist maintainers](https://github.com/glockgopew/ExtraBlock/blob/main/SOURCES.md) whose work makes these feeds possible, and to [badmojr/1Hosts](https://github.com/badmojr/1Hosts) for the original project. See the full list of credits in the sources file.
