@@ -35,7 +35,7 @@ jobs:
           TARGET_PATH: ${{ inputs.target_path }}
         run: |
           mkdir -p "$(dirname "$TARGET_PATH")"
-          curl -fsSL "$FILE_URL" -o "$TARGET_PATH"
+          curl -fsSL -A "Mozilla/5.0" "$FILE_URL" -o "$TARGET_PATH"
           if [ ! -s "$TARGET_PATH" ]; then
             echo "Error: downloaded file is empty."
             exit 1
