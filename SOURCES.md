@@ -29,7 +29,7 @@ It takes time to find more sources that are compatible with this project, as suc
 | HaGeZi | [spam-tlds-adblock-aggressive.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/spam-tlds-adblock-aggressive.txt) | GPL-3.0 |
 | OISD | [nsfw-small](https://nsfw-small.oisd.nl) | GPL-3.0 |
 
-## Sources used for top 1/10m list:
+## Sources used for Lite list:
 | Ranking | Download | License |
 |:--------|:---------|:--------|
 | Umbrella | [top-1m.csv.zip](http://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip) | No license stated, free of charge |
