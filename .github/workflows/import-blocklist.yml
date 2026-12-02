@@ -1,61 +1,79 @@
-name: Import Blocklist from URL
+name: Import ExtraBlock Zip from URL
 
 on:
   workflow_dispatch:
     inputs:
-      file_url:
-        description: "Direct download URL to the .txt blocklist file"
+      zip_url:
+        description: "Direct download URL to ExtraBlock.zip (containing ExtraBlock_<Type>_<Format>.txt)"
         required: true
-        type: string
-      target_path:
-        description: "Destination path in repo (e.g. Regular/combined.txt or Lite/combined.txt)"
-        required: true
-        default: "Regular/combined.txt"
         type: string
       commit_message:
         description: "Commit message"
         required: false
-        default: "chore: update blocklist"
+        default: "chore: update ExtraBlock lists"
         type: string
 
 permissions:
   contents: write
 
 jobs:
-  import-file:
+  import-zip:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download blocklist file
+      - name: Download, extract, and sort ExtraBlock lists
         env:
-          FILE_URL: ${{ inputs.file_url }}
-          TARGET_PATH: ${{ inputs.target_path }}
+          ZIP_URL: ${{ inputs.zip_url }}
         run: |
-          mkdir -p "$(dirname "$TARGET_PATH")"
-          curl -fsSL -A "Mozilla/5.0" "$FILE_URL" -o "$TARGET_PATH"
-          if [ ! -s "$TARGET_PATH" ]; then
-            echo "Error: downloaded file is empty."
-            exit 1
-          fi
-          if head -c 512 "$TARGET_PATH" | grep -qiE '<!doctype html|<html'; then
-            echo "Error: URL returned an HTML page instead of a raw .txt file."
-            exit 1
-          fi
-          ls -lh "$TARGET_PATH"
+          TMP_DIR="$(mktemp -d)"
+          ZIP_FILE="$TMP_DIR/ExtraBlock.zip"
+          EXTRACT_DIR="$TMP_DIR/extracted"
+          mkdir -p "$EXTRACT_DIR"
 
-      - name: Commit and push file
+          curl -fsSL -A "Mozilla/5.0" "$ZIP_URL" -o "$ZIP_FILE"
+          if [ ! -s "$ZIP_FILE" ]; then
+            echo "Error: downloaded zip is empty."
+            exit 1
+          fi
+
+          unzip -o -j "$ZIP_FILE" -d "$EXTRACT_DIR"
+
+          UPDATED=0
+          for f in "$EXTRACT_DIR"/ExtraBlock_*_*.txt; do
+            [ -e "$f" ] || continue
+            base="$(basename "$f" .txt)"
+            # Expected format: ExtraBlock_<Type>_<Format>
+            rest="${base#ExtraBlock_}"
+            list_type="${rest%%_*}"
+            list_format="${rest#*_}"
+            if [ -z "$list_type" ] || [ -z "$list_format" ] || [ "$list_type" = "$rest" ]; then
+              echo "Skipping unexpected filename: $base"
+              continue
+            fi
+            mkdir -p "$list_type"
+            cp "$f" "$list_type/${list_format}.txt"
+            git add "$list_type/${list_format}.txt"
+            echo "Placed $list_type/${list_format}.txt"
+            UPDATED=$((UPDATED + 1))
+          done
+
+          rm -rf "$TMP_DIR"
+          if [ "$UPDATED" -eq 0 ]; then
+            echo "Error: no ExtraBlock_<Type>_<Format>.txt files found in zip."
+            exit 1
+          fi
+
+      - name: Commit and push updated lists
         env:
-          TARGET_PATH: ${{ inputs.target_path }}
           COMMIT_MSG: ${{ inputs.commit_message }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$TARGET_PATH"
           if git diff --cached --quiet; then
-            echo "No changes to $TARGET_PATH"
+            echo "No changes to commit."
           else
             git commit -m "$COMMIT_MSG"
             git push
