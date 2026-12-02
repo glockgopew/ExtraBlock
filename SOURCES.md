@@ -4,6 +4,8 @@ Below is a laid-out list of the sources used.
 
 It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions. Note that some sources have certain terms that prohibit me from just giving the .txt/file such as NetAPI which requires posting the ``https://netapi.com/compromised-urls/`` link instead of the actual file under their CC BY 4.0 license. Some were also a grey area so I chose to take the safe side.
 
+**Modifications:** Source lists are not redistributed as-is. They are merged, converted to adblock format, deduplicated, sorted, have subdomains collapsed and have dead domains removed. ExtraBlock Lite is further filtered using the allowlists and top-domain rankings listed below.
+
 ## Sources for ExtraBlock Plus
 
 | Source | List | License | 
@@ -13,7 +15,7 @@ It takes time to find more sources that are compatible with this project, as suc
 | AdGuard | [15.txt](https://filters.adtidy.org/extension/chromium/filters/15.txt) | LGPL-3.0 / GPL-3.0 | 
 | BadBlock | [badblock_plus.txt](https://badblock.celenity.dev/abp/badblock_plus.txt) | GPL-3.0-or-later | 
 | cbuijs/accomplist | [anti-track/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt) | GPL-3.0 | 
-| Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / CC BY-SA 3.0 | 
+| Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 
 | Firebog | [Admiral.txt](https://v.firebog.net/hosts/Admiral.txt) | MIT | 
 | HaGeZi (cbuijs) | [ultimate/domains.adblock](https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/lists/ultimate/domains.adblock) | GPL-3.0 | 
 | HaGeZi | [tif.medium.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | GPL-3.0 | 
@@ -21,11 +23,11 @@ It takes time to find more sources that are compatible with this project, as suc
 | HaGeZi | [popupads.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/popupads.txt) | GPL-3.0 | 
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 | 
 | HaGeZi | [spam-tlds-adblock-aggressive.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/spam-tlds-adblock-aggressive.txt) | GPL-3.0 | 
-| NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | CC BY 4.0 | 
+| NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 
 | OISD | [big](https://big.oisd.nl) | GPL-3.0 | 
 | OISD | [nsfw-small](https://nsfw-small.oisd.nl) | GPL-3.0 | 
-| Peter Lowe | [pgl.yoyo.org](https://pgl.yoyo.org/adservers/) | Free-use | 
-| PolishFiltersTeam | [KADhosts.txt](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | CC-BY-SA-4.0 | 
+| Peter Lowe | [pgl.yoyo.org](https://pgl.yoyo.org/adservers/) | [McRae General Public License](https://pgl.yoyo.org/license/) | 
+| PolishFiltersTeam | [KADhosts.txt](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 
 | r-a-y/mobile-hosts | [AdguardTracking.txt](https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardTracking.txt) | GPL-3.0 | 
 | r-a-y/mobile-hosts | [AdguardMobileAds.txt](https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileAds.txt) | GPL-3.0 | 
 | r-a-y/mobile-hosts | [AdguardMobileSpyware.txt](https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileSpyware.txt) | GPL-3.0 | 
@@ -54,13 +56,8 @@ It takes time to find more sources that are compatible with this project, as suc
 | ----- | ----- | ----- | 
 | BuiltWith | [BuiltWith Website](https://builtwith.com/) | No license stated, free to use, no resale | 
 | Chrome | [current.csv.gz](https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global/current.csv.gz) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (CrUX) | 
-| Cloudflare | [Cloudflare Radar Dashboard](https://radar.cloudflare.com/) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 
-| DomCop | [DomCop Website](https://www.domcop.com/top-10-million-websites) | No license stated | 
 | Majestic | [majestic_million.csv](https://downloads.majestic.com/majestic_million.csv) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 
 | NetAPI | [netapi_top1mln.csv](https://netapi.com/netapi_top1mln.csv) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 
+| Open Page Rank (Keywords Everywhere) | [Open Page Rank Top Domains](https://keywordseverywhere.com/openpagerank/top-domains) | No data license stated | 
 | Tranco | [Tranco Website](https://tranco-list.eu/) | No license stated, built from other rankings with their own terms | 
-| Umbrella | [Cisco Umbrella](https://umbrella.cisco.com/) | No license stated, free of charge | 
-
-## Disclaimer
-
-> Source lists are modified: merged, deduplicated, reformatted and filtered.
+| Umbrella | [Cisco Umbrella](https://umbrella.cisco.com/) | No license stated, free of charge |
