@@ -44,4 +44,4 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 * Found a false positive or broken site? Open an issue in the repository. I won't guarantee a response since this is just a hobby and I don't maintain the upstream lists.
 
-* Thanks to the upstream blocklist maintainers whose work makes these feeds possible, and to [badmojr/1Hosts](https://github.com/badmojr/1Hosts) for the original project. See the full list of credits in the sources file.
+* Thanks to the [upstream blocklist maintainers](https://github.com/glockgopew/ExtraBlock/blob/main/SOURCES.md) whose work makes these feeds possible, and to [badmojr/1Hosts](https://github.com/badmojr/1Hosts) for the original project. See the full list of credits in the sources file.
