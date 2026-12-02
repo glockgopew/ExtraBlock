@@ -60,3 +60,7 @@ It takes time to find more sources that are compatible with this project, as suc
 | NetAPI | [netapi_top1mln.csv](https://netapi.com/netapi_top1mln.csv) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 
 | Tranco | [Tranco Website](https://tranco-list.eu/) | No license stated, built from other rankings with their own terms | 
 | Umbrella | [Cisco Umbrella](https://umbrella.cisco.com/) | No license stated, free of charge | 
+
+## Disclaimer
+
+> Source lists are modified: merged, deduplicated, reformatted and filtered.
