@@ -10,7 +10,7 @@ Light version of Extra, less aggressive blocking and a integrated [allow-list](h
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock | NA | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/lists/ExtraBlockLite.txt) | Listed | 
 
 ## Extra Plus
 
