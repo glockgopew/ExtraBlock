@@ -6,7 +6,7 @@ Two versions are available depending on how aggressive you want your blocking to
 
 ## Extra Lite
 
-Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
+Light version of Extra, less aggressive blocking and a integrated [allow-list](https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt). It will block the same domains at Plus but only domains that appear in top 1/10m lists. Better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
