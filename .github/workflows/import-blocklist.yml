@@ -28,7 +28,11 @@ jobs:
         env:
           ZIP_URL: ${{ inputs.zip_url }}
         run: |
+          set -euo pipefail
+
           TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
           ZIP_FILE="$TMP_DIR/ExtraBlock.zip"
           EXTRACT_DIR="$TMP_DIR/extracted"
           mkdir -p "$EXTRACT_DIR"
@@ -44,25 +48,35 @@ jobs:
           UPDATED=0
           for f in "$EXTRACT_DIR"/ExtraBlock_*_*.txt; do
             [ -e "$f" ] || continue
-            base="$(basename "$f" .txt)"
+            filename="$(basename "$f")"
+            base="${filename%.txt}"
+
             # Expected format: ExtraBlock_<Type>_<Format>
             rest="${base#ExtraBlock_}"
             list_type="${rest%%_*}"
             list_format="${rest#*_}"
+
             if [ -z "$list_type" ] || [ -z "$list_format" ] || [ "$list_type" = "$rest" ]; then
-              echo "Skipping unexpected filename: $base"
+              echo "Skipping unexpected filename: $filename"
               continue
             fi
-            mkdir -p "$list_type"
-            cp "$f" "$list_type/${list_format}.txt"
-            git add "$list_type/${list_format}.txt"
-            echo "Placed $list_type/${list_format}.txt"
-            UPDATED=$((UPDATED + 1))
+
+            case "$list_type" in
+              Lite|Plus)
+                mkdir -p "$list_type"
+                cp "$f" "$list_type/$filename"
+                git add "$list_type/$filename"
+                echo "Placed $list_type/$filename"
+                UPDATED=$((UPDATED + 1))
+                ;;
+              *)
+                echo "Skipping unknown list type '$list_type': $filename"
+                ;;
+            esac
           done
 
-          rm -rf "$TMP_DIR"
           if [ "$UPDATED" -eq 0 ]; then
-            echo "Error: no ExtraBlock_<Type>_<Format>.txt files found in zip."
+            echo "Error: no ExtraBlock_Lite_*.txt or ExtraBlock_Plus_*.txt files found in zip."
             exit 1
           fi
 
