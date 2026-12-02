@@ -18,7 +18,7 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Adblock | NA | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/lists/ExtraBlockPlus.txt) | Listed | 
 
 ## Usage Notes
 
