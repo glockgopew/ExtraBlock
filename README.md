@@ -6,7 +6,7 @@ Two versions are available depending on how aggressive you want your blocking to
 
 ## Extra Lite
 
-Light version of Extra, less aggressive blocking and a integrated allow-list. It uses different, less-aggressive filters and a allow-list to prevent breakages on websites. Extra Lite does **not** block tracking or affiliate links (such as those in emails,) if you want those capabilities use Extra Plus or add [HaGeZis Referral Blocklist](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/blocklist-referral-native.txt). Lite is better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
+Light version of Extra, less aggressive blocking and a integrated allow-list. It uses different, less-aggressive filters and a allow-list to prevent breakages on websites. Extra Lite does **not** block tracking or affiliate links (such as those in emails,) if you want those capabilities use Extra Plus or add [HaGeZi's Referral Blocklist](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/blocklist-referral-native.txt). Lite is better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
