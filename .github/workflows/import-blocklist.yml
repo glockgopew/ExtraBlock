@@ -1,0 +1,62 @@
+name: Import Blocklist from URL
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_url:
+        description: "Direct download URL to the .txt blocklist file"
+        required: true
+        type: string
+      target_path:
+        description: "Destination path in repo (e.g. Regular/combined.txt or Lite/combined.txt)"
+        required: true
+        default: "Regular/combined.txt"
+        type: string
+      commit_message:
+        description: "Commit message"
+        required: false
+        default: "chore: update blocklist"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  import-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download blocklist file
+        env:
+          FILE_URL: ${{ inputs.file_url }}
+          TARGET_PATH: ${{ inputs.target_path }}
+        run: |
+          mkdir -p "$(dirname "$TARGET_PATH")"
+          curl -fsSL -A "Mozilla/5.0" "$FILE_URL" -o "$TARGET_PATH"
+          if [ ! -s "$TARGET_PATH" ]; then
+            echo "Error: downloaded file is empty."
+            exit 1
+          fi
+          if head -c 512 "$TARGET_PATH" | grep -qiE '<!doctype html|<html'; then
+            echo "Error: URL returned an HTML page instead of a raw .txt file."
+            exit 1
+          fi
+          ls -lh "$TARGET_PATH"
+
+      - name: Commit and push file
+        env:
+          TARGET_PATH: ${{ inputs.target_path }}
+          COMMIT_MSG: ${{ inputs.commit_message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TARGET_PATH"
+          if git diff --cached --quiet; then
+            echo "No changes to $TARGET_PATH"
+          else
+            git commit -m "$COMMIT_MSG"
+            git push
+          fi
