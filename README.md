@@ -10,9 +10,9 @@ Light version of Extra, less aggressive blocking and a integrated allow-list. It
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
-| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Hosts.txt) | Listed | 
-| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Domain.txt) | Listed | 
-| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Adblock.txt) | Listed | 
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Hosts.txt) | Listed | 
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Domain.txt) | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Adblock.txt) | Listed | 
 
 ## Extra Plus
 
@@ -31,6 +31,8 @@ Full version with broad filtering for blocking advertising, tracking, malicious 
 - **How to use**: Copy the raw URL for either `/Lists/ExtraLite/combined.txt` or `/Lists/ExtraPlus/combined.txt` and add it as a filter list wherever you want to use it.
 
 - **Downstream DNS**: It is recommended to set a custom downstream DNS server if you are running this list locally. I personally reccomend [NextDNS](https://nextdns.io) and [Adguard DNS](https://adguard-dns.io/en/public-dns.html). 
+
+- **Update frequency**: I will maintain the list on my own schedule, however I will attempt to update it at-least once a day. I will try to get a update pushed every 3 days at the minimum.
 
 ### Compatible Software
 
