@@ -48,18 +48,22 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
 | HaGeZi | [pro.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/pro.txt) | GPL-3.0 |
 | OISD | [small](https://small.oisd.nl) | GPL-3.0 |
+| ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
+| ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
 
 ### Allowlists
+> These allowlists are used locally during the build to filter ExtraBlock Lite and are never redistributed in the output. Any domain (or subdomain) from the blocklists above that matches an allowlist entry is removed from ExtraBlock Lite.
 
 | Source | List | License |
 | --- | --- | --- |
 | AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) | GPL-3.0 |
 | HaGeZi | [whitelist-referral.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt) | GPL-3.0 |
 | uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) | GPL-3.0 |
+| ShadowWhisperer | [whitelist.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist) | [The Unlicense](https://unlicense.org/) |
 
 
 ## Top-Domain Rankings
-> DISCLAIMER: No data from the Top-Domain ranking lists are made downloadable off this repo. All link point to the authors website.
+> DISCLAIMER: No data from the Top-Domain ranking lists are made downloadable off this repo. All links point to the authors website or upstream sources.
 
 | Ranking | Source | License |
 | --- | --- | --- |
