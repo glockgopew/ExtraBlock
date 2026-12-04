@@ -4,7 +4,11 @@ Below is a laid-out list of the sources used.
 
 It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions. Note that some sources have certain terms that prohibit me from just giving the .txt/file such as NetAPI which requires posting the ``https://netapi.com/compromised-urls/`` link instead of the actual file under their CC BY 4.0 license. Some were also a grey area so I chose to take the safe side.
 
-**Modifications:** Source lists are not redistributed as-is. They are merged, converted to adblock format, deduplicated, sorted, have subdomains collapsed and have dead domains removed. ExtraBlock Lite is further filtered using the allowlists and top-domain rankings listed below.
+Every license is different and I am no lawyer. If you are the maintainer of any list used below and you do not want your source to be used create a Github issue and I will remove your content. 
+
+**Modifications:** Source lists are not redistributed as-is. They are merged, converted to adblock format, deduplicated, sorted, have subdomains collapsed and have dead domains removed. ExtraBlock Lite is further filtered using the allow-lists and top-domain rankings listed below.
+
+**Top Domain Ranking Lists:** The ranking datasets, their scores, and their ranks are never redistributed in this repository or in any published ExtraBlock output. They are queried locally during non-commercial builds solely to skip live DNS checks for known-active domains and to filter ExtraBlock Lite. Each dataset remains subject to its own license and terms of use listed below.
 
 ## Sources for ExtraBlock Plus
 
@@ -64,4 +68,5 @@ It takes time to find more sources that are compatible with this project, as suc
 <tr><td>Open Page Rank (Keywords Everywhere)</td><td><a href="https://keywordseverywhere.com/openpagerank/top-domains">Open Page Rank Top Domains</a></td><td>No data license stated</td></tr>
 <tr><td>Tranco</td><td><a href="https://tranco-list.eu/">Tranco Website</a></td><td>No license stated, built from other rankings with their own terms</td></tr>
 <tr><td>Umbrella</td><td><a href="https://umbrella.cisco.com/">Cisco Umbrella</a></td><td>No license stated, free of charge</td></tr>
+<tr><td>Cloudflare</td><td><a href="https://radar.cloudflare.com/domains">Cloudflare Radar</a></td><td><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></td></tr>
 </table>
