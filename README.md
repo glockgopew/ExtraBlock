@@ -16,7 +16,7 @@ Light version of Extra, less aggressive blocking and a integrated allow-list. It
 
 ## Extra Plus
 
-Full version with broad filtering for blocking advertising, tracking, malicious websites, various NSFW sites and other crap. Expect to find false-positives, high memory usage and website breaks. **You must maintain your own allow-list.**
+Full version with broad filtering for blocking advertising, metrics, tracking, malicious websites, various NSFW sites and other crap. This list includes broad blocking of TLDs (the ".com" of a website). I am willing to remove TLDs as requested. Expect to find false-positives, high memory usage and website breaks. **You must maintain your own allow-list.**
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
