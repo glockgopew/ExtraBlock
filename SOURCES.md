@@ -10,7 +10,6 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 
 **Top Domain Ranking Lists:** The ranking datasets, their scores, and their ranks are never redistributed in this repository or in any published ExtraBlock output. They are queried locally during non-commercial builds solely to skip live DNS checks for known-active domains and to filter ExtraBlock Lite. Each dataset remains subject to its own license and terms of use listed below.
 
------------------------------------------
 
 ## Sources for ExtraBlock Plus
 
@@ -39,7 +38,6 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | r-a-y/mobile-hosts | [AdguardMobileSpyware.txt](https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardMobileSpyware.txt) | GPL-3.0 |
 | DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
 
------------------------------------------
 
 ## Sources for ExtraBlock Lite
 
@@ -59,10 +57,10 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | HaGeZi | [whitelist-referral.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt) | GPL-3.0 |
 | uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) | GPL-3.0 |
 
------------------------------------------
 
 ## Top-Domain Rankings
 > DISCLAIMER: No data from the Top-Domain ranking lists are made downloadable off this repo. All link point to the authors website.
+
 | Ranking | Source | License |
 | --- | --- | --- |
 | BuiltWith | [BuiltWith Website](https://builtwith.com/) | No license stated, free to use, no resale |
