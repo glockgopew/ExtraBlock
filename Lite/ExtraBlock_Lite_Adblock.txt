@@ -1,9 +1,9 @@
 ! ExtraBlock Lite List
-! Generated: 2026-12-05 06:03:33 UTC
+! Generated: 2026-12-05 06:46:27 UTC
 ! Sources merged: 6/6
-! Total domains parsed: 370,665
-! Total discarded (dupes, dead domains): 163,643
-! Remaining domains (output): 207,022
+! Total domains parsed: 370,673
+! Total discarded (dupes, dead domains): 163,652
+! Remaining domains (output): 207,021
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -175678,7 +175678,6 @@
 ||switchadhub.com^
 ||switchads.com^
 ||switchesangebote.de^
-||switchofers.com^
 ||switchpoker.com^
 ||switchtwentiesduty.com^
 ||swivingtaggers.top^
