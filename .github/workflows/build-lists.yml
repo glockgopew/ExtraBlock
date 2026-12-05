@@ -2,22 +2,22 @@
 # The builder (script, settings, helper) is in builder/. Private links come from the repository's
 # secrets (Settings > Secrets and variables > Actions) and are never committed or shown in logs.
 name: Build lists
- 
+
 on:
   schedule:
     # Every 6 hours at 17 past the hour, UTC: 1:17 and 7:17, AM and PM, Eastern Standard Time.
     # Minute 17 avoids the top of the hour, when GitHub delays scheduled runs the most.
     - cron: "17 */6 * * *"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
- 
+
 # Never run two builds at once: they would fight over the caches and the commit.
 concurrency:
   group: build-lists
   cancel-in-progress: false
- 
+
 permissions:
   contents: write # to commit the new lists
- 
+
 jobs:
   build:
     runs-on: ubuntu-24.04 # comes with Python 3.12; the script needs nothing else
@@ -27,11 +27,11 @@ jobs:
         working-directory: builder
     steps:
       - uses: actions/checkout@v6
- 
+
       - name: Pick today's date for the top-list cache
         id: day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
- 
+
       # Each run starts on a fresh machine, so the DNS cache and the downloaded blocklists
       # come back from the previous run here and are saved again at the end.
       - name: Restore DNS cache and blocklist downloads
@@ -42,7 +42,7 @@ jobs:
             builder/blocklists
           key: state-${{ github.run_id }}
           restore-keys: state-
- 
+
       # Top-domain lists are refreshed once a day, so they are cached by day.
       - name: Restore top-domain lists
         id: toplists
@@ -51,7 +51,7 @@ jobs:
           path: builder/offlinecheck
           key: toplists-${{ steps.day.outputs.day }}
           restore-keys: toplists-
- 
+
       # Optional, needs the CLOUDFLARE_RADAR_TOKEN secret. The file stays on this machine and in
       # the repository's cache; it is never committed (Cloudflare Radar data is CC BY-NC 4.0).
       - name: Download the Cloudflare Radar top 1M (once a day)
@@ -76,19 +76,19 @@ jobs:
             rm -f "$tmp"
             echo "::warning::Could not download the Cloudflare Radar list; the cached copy is used if there is one."
           fi
- 
+
       # config.json has ${NAME} placeholders instead of private links. They are filled from the
       # repository's secrets on this machine only, and the filled file is never committed.
       - name: Fill in private links from secrets
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
         run: python3 private_links.py fill config.json
- 
+
       - name: Build the lists
         id: build
         timeout-minutes: 150 # the first run checks every domain (about 1.5 hours); later runs take minutes
         run: python3 combine_blocklists.py -c config.json
- 
+
       - name: Publish the new lists
         working-directory: ${{ github.workspace }}
         run: |
@@ -136,7 +136,7 @@ jobs:
           done
           echo "::error::Could not push the new lists."
           exit 1
- 
+
       # always(): keep the DNS work even if the build failed or ran out of time.
       - name: Save DNS cache and blocklist downloads
         if: always()
@@ -146,25 +146,25 @@ jobs:
             builder/dns_cache.json
             builder/blocklists
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
- 
+
       - name: Save top-domain lists
         if: always() && steps.build.outcome == 'success' && steps.toplists.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: builder/offlinecheck
           key: toplists-${{ steps.day.outputs.day }}
- 
+
       - name: Remove private links from the log
         id: redact
         if: always()
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
         run: python3 private_links.py redact combine_blocklists.log
- 
+
       - name: Show the end of the log
         if: failure() && steps.redact.outcome == 'success'
         run: tail -n 40 combine_blocklists.log || true
- 
+
       - name: Keep the log for download (7 days)
         if: always() && steps.redact.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -173,4 +173,3 @@ jobs:
           path: builder/combine_blocklists.log
           retention-days: 7
           if-no-files-found: warn
- 
