@@ -1,9 +1,9 @@
 ! ExtraBlock Plus List
-! Generated: 2026-12-05 02:03:47 UTC
+! Generated: 2026-12-05 06:04:25 UTC
 ! Sources merged: 22/22
 ! Total domains parsed: 2,528,642
-! Total discarded (dupes, dead domains): 1,181,576
-! Remaining domains (output): 1,347,066
+! Total discarded (dupes, dead domains): 1,181,575
+! Remaining domains (output): 1,347,067
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -5234,6 +5234,7 @@
 ||1.lvshi567.com^
 ||1.maxscale.fsn01.d3al.systems^
 ||1.meshcdn.cc^
+||1.mgff.com^
 ||1.milad-bz.workers.dev^
 ||1.mojakarta.online^
 ||1.mxp.prod.canary.cname.sparta.redshift.aws.a2z.com^
