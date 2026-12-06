@@ -34,7 +34,7 @@ Full version with broad filtering for blocking advertising, metrics, tracking, m
 
 - **Downstream DNS**: It is recommended to set a custom downstream DNS server if you are running this list locally. I personally reccomend [NextDNS](https://nextdns.io) and [Adguard DNS](https://adguard-dns.io/en/public-dns.html). 
 
-- **Update frequency**: I will maintain the list on my own schedule, however I will attempt to update it at-least once a day. I will try to get a update pushed every 3 days at the minimum.
+- **Update frequency**: The updates are setup to a work off github workflows as of 12/6/2026, so there should be 2-3 updates a day. I will try to get a update pushed every 2-3 days at the minimum.
 
 ### Compatible Software
 
