@@ -1,13 +1,13 @@
-# Builds the ExtraBlock lists every 6 hours on GitHub's servers and commits them to Lite/ and Plus/.
+# Builds the ExtraBlock lists every 12 hours on GitHub's servers and commits them to Lite/ and Plus/.
 # The builder (script, settings, helper) is in builder/. Private links come from the repository's
 # secrets (Settings > Secrets and variables > Actions) and are never committed or shown in logs.
 name: Build lists
 
 on:
   schedule:
-    # Every 6 hours at 17 past the hour, UTC: 1:17 and 7:17, AM and PM, Eastern Standard Time.
+    # Every 12 hours at 17 past the hour, UTC (00:17 and 12:17): 7:17 PM and 7:17 AM Eastern Standard Time.
     # Minute 17 avoids the top of the hour, when GitHub delays scheduled runs the most.
-    - cron: "17 */6 * * *"
+    - cron: "17 */12 * * *"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
 
 # Never run two builds at once: they would fight over the caches and the commit.
@@ -21,7 +21,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04 # comes with Python 3.12; the script needs nothing else
-    timeout-minutes: 180
+    timeout-minutes: 240 # 4 hours for the whole job
     defaults:
       run:
         working-directory: builder
@@ -86,7 +86,8 @@ jobs:
 
       - name: Build the lists
         id: build
-        timeout-minutes: 150 # the first run checks every domain (about 1.5 hours); later runs take minutes
+        # Leaves about 15 minutes of the job's 4 hours to publish and save the DNS cache.
+        timeout-minutes: 225 # the first run checks every domain (several hours); later runs take minutes
         run: python3 combine_blocklists.py -c config.json
 
       - name: Publish the new lists
