@@ -36,6 +36,8 @@ Full version with broad filtering for blocking advertising, metrics, tracking, m
 
 - **Update frequency**: The updates are setup to a work off github workflows as of 12/6/2026, so there should be 2-3 updates a day. I will try to get a update pushed every 2-3 days at the minimum.
 
+- **Open-Source**: Don't trust me to make the list for you? Want to change it to your liking? Fork this repo and you can customize the ``config.json`` and ``combine_blocklists.py`` found in ``/builder`` to your liking. Find any issues? Make sure to create a issue in this repo and report it.
+
 ### Compatible Software
 
 - **Android**: [AdAway](https://adaway.org/), [Blokada](https://blokada.org/), [personalDNSfilter](https://www.zenz-solutions.de/personaldnsfilter-wp/), [RethinkDNS](https://rethinkfirewall.com/), [InviZible Pro](https://invizible.net/en/)
