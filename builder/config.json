@@ -226,7 +226,7 @@
   "dns_max_domains_per_sec": 60,
   "lite_output_file": "lite.txt",
   "plus_allowlists": [
-    "https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt"
+    "plus_allowlist.txt"
   ],
   "lite_allowlists": [
     "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt",
