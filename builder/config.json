@@ -88,12 +88,6 @@
       "enabled": true
     },
     {
-      "name": "hagezi/dns-blocklists (adblock/fake.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
-      "skip_dns_check": true,
-      "enabled": true
-    },
-    {
       "name": "hagezi/dns-blocklists (adblock/doh-vpn-proxy-bypass.txt)",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt",
       "enabled": true
@@ -117,16 +111,6 @@
       "name": "uBlockOrigin/uAssets (badware.txt)",
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt",
       "skip_dns_check": true,
-      "enabled": true
-    },
-    {
-      "name": "filters.adtidy.org (6.txt, German)",
-      "url": "https://filters.adtidy.org/extension/chromium/filters/6.txt",
-      "enabled": true
-    },
-    {
-      "name": "filters.adtidy.org (9.txt, Spanish/Portuguese)",
-      "url": "https://filters.adtidy.org/extension/chromium/filters/9.txt",
       "enabled": true
     },
     {
@@ -155,18 +139,8 @@
       "enabled": true
     },
     {
-      "name": "cjx82630/cjxlist (cjx-annoyance.txt)",
-      "url": "https://raw.githubusercontent.com/cjx82630/cjxlist/refs/heads/master/cjx-annoyance.txt",
-      "enabled": true
-    },
-    {
       "name": "DIGITALv7/MannyMan-AdBlock (MannyMan-AdBlock.txt)",
       "url": "https://raw.githubusercontent.com/DIGITALv7/MannyMan-AdBlock/refs/heads/main/MannyMan-AdBlock.txt",
-      "enabled": true
-    },
-    {
-      "name": "durablenapkin/block (streaming.txt)",
-      "url": "https://raw.githubusercontent.com/durablenapkin/block/refs/heads/master/streaming.txt",
       "enabled": true
     },
     {
@@ -204,11 +178,6 @@
     {
       "name": "ShadowWhisperer (tracking.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking",
-      "enabled": true
-    },
-    {
-      "name": "NoGitHubForYou/yafp (domains_ads)",
-      "url": "https://raw.githubusercontent.com/NoGitHubForYou/yafp/refs/heads/main/domains_ads",
       "enabled": true
     }
   ],
@@ -256,6 +225,9 @@
   ],
   "dns_max_domains_per_sec": 60,
   "lite_output_file": "lite.txt",
+  "plus_allowlists": [
+    "https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt"
+  ],
   "lite_allowlists": [
     "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt",
     "https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt",
@@ -295,11 +267,6 @@
       "enabled": true
     },
     {
-      "name": "hagezi/dns-blocklists (adblock/pro.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/pro.txt",
-      "enabled": true
-    },
-    {
       "name": "small.oisd.nl (small)",
       "url": "https://small.oisd.nl",
       "skip_top_check": true,
@@ -313,11 +280,6 @@
     {
       "name": "StevenBlack/hosts (data/StevenBlack/hosts)",
       "url": "https://raw.githubusercontent.com/StevenBlack/hosts/refs/heads/master/data/StevenBlack/hosts",
-      "enabled": true
-    },
-    {
-      "name": "AWAvenue Ads Rule (AWAvenue-Ads-Rule-Adguard.txt)",
-      "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/refs/heads/main/Filters/AWAvenue-Ads-Rule-Adguard.txt",
       "enabled": true
     },
     {
