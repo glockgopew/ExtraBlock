@@ -49,11 +49,13 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
 
 ### Allowlists
-> These allowlists are used locally during the build to filter ExtraBlock Plus and are never redistributed in the output. Any domain (or subdomain) from the blocklists above that matches an allowlist entry is removed from ExtraBlock Plus.
+> ExtraBlock Plus uses its own allowlist, [plus_allowlist.txt](https://github.com/glockgopew/ExtraBlock/blob/main/builder/plus_allowlist.txt), built from the Lite allowlists below. Only entries needed for things to work that do not allow tracking or ads are kept; affiliate/referral and click-tracking links, link shorteners, sites' own subdomains that point at trackers, ad and marketing hosts, consent platforms, fingerprinting bot checks and telemetry are left out. Any domain (or subdomain) from the blocklists above that matches an entry is removed from ExtraBlock Plus.
 
 | Source | List | License |
 | --- | --- | --- |
-| AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) | GPL-3.0 |
+| ShadowWhisperer | [whitelist.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist) (filtered) | [The Unlicense](https://unlicense.org/) |
+| AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) (filtered) | GPL-3.0 |
+| uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) (filtered) | GPL-3.0 |
 
 
 ## Sources for ExtraBlock Lite
