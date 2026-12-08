@@ -1,5 +1,3 @@
-"""Combine multiple open-source blocklists, deduplicate, and prune dead domains via 1.1.1.1."""
-
 from __future__ import annotations
 
 import argparse
@@ -517,6 +515,9 @@ def parse_exception_domains(
     Only plain domain exceptions are honoured. Exceptions that carry options
     outside accepted_options (e.g. $document, $generichide, $domain=) are
     ignored because they don't mean "never block this domain".
+
+    The DNS-filter forms ``@@||example.com^|`` and ``@@|example.com^|`` (an
+    exact host, as AdGuard's DNS exceptions write them) are honoured as well.
     """
     line = raw_line.strip()
     if not line.startswith("@@"):
@@ -524,6 +525,12 @@ def parse_exception_domains(
     rule = line[2:].strip().lower()
     if any(marker in rule for marker in COSMETIC_MARKERS):
         return []
+    address, sep, options = rule.partition("$")
+    if address.endswith("^|"):
+        address = address[:-1]
+    if address.startswith("|") and not address.startswith("||"):
+        address = "|" + address
+    rule = address + sep + options
     match = ADBLOCK_DOMAIN_RE.match(rule)
     if not match or not _options_acceptable(match.group(2), accepted_options):
         return []
@@ -3976,11 +3983,79 @@ def _run_combine_with_logger(
                     subdomains_collapsed, before_collapse, len(ordered_domains),
                 )
 
+    def _apply_allowlists(
+        domains: list[str], config_key: str, label: str
+    ) -> tuple[list[str], int]:
+        """Drop domains covered by the allowlists named in config[config_key]."""
+        raw_allows = config.get(config_key)
+        allow_sources = (
+            [str(x).strip() for x in raw_allows if str(x).strip()]
+            if isinstance(raw_allows, list)
+            else ([str(raw_allows).strip()] if isinstance(raw_allows, str) and raw_allows.strip() else [])
+        )
+        if not allow_sources:
+            return domains, 0
+        allow_exceptions: set[str] = set()
+        cache_prefix = f"{label.lower()}_allowlist"
+
+        def _fetch_allow(pair: tuple[int, str]) -> set[str]:
+            allow_idx, allow_src = pair
+            allow_lines, _ = fetch_source(
+                allow_src,
+                app_dir,
+                timeout=timeout_seconds,
+                retries=download_retries,
+                cache_dir=blocklists_cache_dir,
+                cache_max_age_hours=blocklist_cache_max_age_hours,
+                cache_name=f"{cache_prefix}_{allow_idx}",
+                stale_max_age_hours=stale_max_age_hours,
+            )
+            if any(ln.lstrip().startswith("@@") for ln in allow_lines):
+                return collect_exceptions(allow_lines, accepted_options=accepted_options)
+            plain_domains, _raw_hits, _line_count = parse_lines(
+                allow_lines,
+                strict_domain_only=True,
+                accepted_options=accepted_options,
+            )
+            return set(plain_domains)
+
+        with concurrent.futures.ThreadPoolExecutor(
+            max_workers=min(download_workers, len(allow_sources))
+        ) as allow_pool:
+            fut_to_src = {
+                allow_pool.submit(_fetch_allow, (allow_idx, allow_src)): allow_src
+                for allow_idx, allow_src in enumerate(allow_sources, start=1)
+            }
+            for fut in concurrent.futures.as_completed(fut_to_src):
+                allow_src = fut_to_src[fut]
+                try:
+                    allow_exceptions.update(fut.result())
+                except Exception as exc:
+                    logger.warning("%s allowlist failed [%s]: %s", label, allow_src, exc)
+                    print(
+                        f"  {UI.yellow('[WARN]')} {label} allowlist failed ({allow_src}): {exc}",
+                        file=sys.stderr,
+                    )
+        if not allow_exceptions:
+            return domains, 0
+        filtered, removed = apply_exceptions(domains, allow_exceptions)
+        logger.info(
+            "Applied %d %s allowlist rule(s): removed %d domains from %s list",
+            len(allow_exceptions), label.lower(), removed, label,
+        )
+        return filtered, removed
+
     allowlisted_removed: int | None = None
     if not skip_exceptions:
         ordered_domains, allowlisted_removed = apply_exceptions(
             ordered_domains, exceptions
         )
+
+    # Plus allowlists run before the DNS checks, so allowlisted domains are never looked up.
+    ordered_domains, plus_allow_removed = _apply_allowlists(ordered_domains, "plus_allowlists", "Plus")
+    if plus_allow_removed:
+        allowlisted_removed = (allowlisted_removed or 0) + plus_allow_removed
+        print(f"  Plus allowlists removed {plus_allow_removed:,} domains")
 
     dead_removed = 0
     dead_recheck_candidates: list[str] = []
@@ -4017,62 +4092,7 @@ def _run_combine_with_logger(
     ordered_allows: list[str] = []
 
     def _apply_lite_allowlists(domains: list[str]) -> tuple[list[str], int]:
-        raw_lite_allows = config.get("lite_allowlists")
-        lite_allow_sources = (
-            [str(x).strip() for x in raw_lite_allows if str(x).strip()]
-            if isinstance(raw_lite_allows, list)
-            else ([str(raw_lite_allows).strip()] if isinstance(raw_lite_allows, str) and raw_lite_allows.strip() else [])
-        )
-        if not lite_allow_sources:
-            return domains, 0
-        lite_allow_exceptions: set[str] = set()
-
-        def _fetch_lite_allow(pair: tuple[int, str]) -> set[str]:
-            allow_idx, allow_src = pair
-            allow_lines, _ = fetch_source(
-                allow_src,
-                app_dir,
-                timeout=timeout_seconds,
-                retries=download_retries,
-                cache_dir=blocklists_cache_dir,
-                cache_max_age_hours=blocklist_cache_max_age_hours,
-                cache_name=f"lite_allowlist_{allow_idx}",
-                stale_max_age_hours=stale_max_age_hours,
-            )
-            if any(ln.lstrip().startswith("@@") for ln in allow_lines):
-                return collect_exceptions(allow_lines, accepted_options=accepted_options)
-            plain_domains, _raw_hits, _line_count = parse_lines(
-                allow_lines,
-                strict_domain_only=True,
-                accepted_options=accepted_options,
-            )
-            return set(plain_domains)
-
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=min(download_workers, len(lite_allow_sources))
-        ) as allow_pool:
-            fut_to_src = {
-                allow_pool.submit(_fetch_lite_allow, (allow_idx, allow_src)): allow_src
-                for allow_idx, allow_src in enumerate(lite_allow_sources, start=1)
-            }
-            for fut in concurrent.futures.as_completed(fut_to_src):
-                allow_src = fut_to_src[fut]
-                try:
-                    lite_allow_exceptions.update(fut.result())
-                except Exception as exc:
-                    logger.warning("Lite allowlist failed [%s]: %s", allow_src, exc)
-                    print(
-                        f"  {UI.yellow('[WARN]')} Lite allowlist failed ({allow_src}): {exc}",
-                        file=sys.stderr,
-                    )
-        if not lite_allow_exceptions:
-            return domains, 0
-        filtered, removed = apply_exceptions(domains, lite_allow_exceptions)
-        logger.info(
-            "Applied %d lite allowlist rule(s): removed %d domains from Lite list",
-            len(lite_allow_exceptions), removed,
-        )
-        return filtered, removed
+        return _apply_allowlists(domains, "lite_allowlists", "Lite")
 
     lite_check_domains: list[str] = []
     lite_bypass_domains: list[str] = []
