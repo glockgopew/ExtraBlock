@@ -90,6 +90,7 @@
     {
       "name": "hagezi/dns-blocklists (adblock/doh-vpn-proxy-bypass.txt)",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt",
+      "skip_dns_check": true,
       "enabled": true
     },
     {
