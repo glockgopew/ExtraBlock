@@ -6,17 +6,17 @@ It takes time to find more sources that are compatible with this project, as suc
 
 Every license is different and I am no lawyer. If you are the maintainer of any list used below and you do not want your source to be used create a Github issue and I will remove your content.
 
-**Modifications:** Source lists are not redistributed as-is. They are merged, converted to adblock format, deduplicated, sorted, have subdomains collapsed and have dead domains removed. ExtraBlock Lite is further filtered using the allow-lists and top-domain rankings listed below.
+**Modifications:** Source lists are not redistributed as-is. They are merged, converted to adblock format, deduplicated, sorted, have subdomains collapsed and have dead domains removed. Both lists are filtered using the allowlists listed below, and ExtraBlock Lite is further filtered using the top-domain rankings.
 
 **Top Domain Ranking Lists:** The ranking datasets, their scores, and their ranks are never redistributed in this repository or in any published ExtraBlock output. They are queried locally during non-commercial builds solely to skip live DNS checks for known-active domains and to filter ExtraBlock Lite. Each dataset remains subject to its own license and terms of use listed below.
 
 
 ## Sources for ExtraBlock Plus
 
+### Blocklists
+
 | Source | List | License |
 | --- | --- | --- |
-| AdGuard | [6.txt](https://filters.adtidy.org/extension/chromium/filters/6.txt) | LGPL-3.0 / GPL-3.0 |
-| AdGuard | [9.txt](https://filters.adtidy.org/extension/chromium/filters/9.txt) | LGPL-3.0 / GPL-3.0 |
 | AdGuard | [14.txt](https://filters.adtidy.org/extension/chromium/filters/14.txt) | LGPL-3.0 / GPL-3.0 |
 | AdGuard | [15.txt](https://filters.adtidy.org/extension/chromium/filters/15.txt) | LGPL-3.0 / GPL-3.0 |
 | AdGuard | [16.txt](https://filters.adtidy.org/extension/chromium/filters/16.txt) | LGPL-3.0 / GPL-3.0 |
@@ -25,15 +25,12 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | ammnt/DeadEnd | [inclusions.txt](https://raw.githubusercontent.com/ammnt/DeadEnd/refs/heads/main/inclusions.txt) | GPL-3.0 |
 | BadBlock | [badblock_plus.txt](https://badblock.celenity.dev/abp/badblock_plus.txt) | GPL-3.0-or-later |
 | cbuijs/accomplist | [anti-track/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt) | GPL-3.0 |
-| cjx82630/cjxlist | [cjx-annoyance.txt](https://raw.githubusercontent.com/cjx82630/cjxlist/refs/heads/master/cjx-annoyance.txt) | LGPL-3.0 |
 | DIGITALv7 | [MannyMan-AdBlock.txt](https://raw.githubusercontent.com/DIGITALv7/MannyMan-AdBlock/refs/heads/main/MannyMan-AdBlock.txt) | GPL-3.0 |
 | DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
-| durablenapkin | [streaming.txt](https://raw.githubusercontent.com/durablenapkin/block/refs/heads/master/streaming.txt) | MIT |
 | Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Firebog | [Admiral.txt](https://v.firebog.net/hosts/Admiral.txt) | MIT |
 | FutaGuard | [LowTechFilter hosts.txt](https://raw.githubusercontent.com/FutaGuard/LowTechFilter/refs/heads/master/hosts.txt) | Apache-2.0 |
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
-| HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
 | HaGeZi | [tif.medium.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | GPL-3.0 |
 | HaGeZi (cbuijs) | [ultimate/domains.adblock](https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/lists/ultimate/domains.adblock) | GPL-3.0 |
 | ion-lane | [adlist](https://raw.githubusercontent.com/ion-lane/AdGuard_adlist/refs/heads/main/adlist) | MIT |
@@ -50,7 +47,13 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | ShadowWhisperer | [tracking.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking) | [The Unlicense](https://unlicense.org/) |
 | StevenBlack | [data/StevenBlack/hosts](https://raw.githubusercontent.com/StevenBlack/hosts/refs/heads/master/data/StevenBlack/hosts) | MIT |
 | uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
-| yafp | [domains_ads](https://raw.githubusercontent.com/NoGitHubForYou/yafp/refs/heads/main/domains_ads) | [The Unlicense](https://unlicense.org/) |
+
+### Allowlists
+> These allowlists are used locally during the build to filter ExtraBlock Plus and are never redistributed in the output. Any domain (or subdomain) from the blocklists above that matches an allowlist entry is removed from ExtraBlock Plus.
+
+| Source | List | License |
+| --- | --- | --- |
+| AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) | GPL-3.0 |
 
 
 ## Sources for ExtraBlock Lite
@@ -61,14 +64,12 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | --- | --- | --- |
 | FutaGuard | [LowTechFilter hosts.txt](https://raw.githubusercontent.com/FutaGuard/LowTechFilter/refs/heads/master/hosts.txt) | Apache-2.0 |
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
-| HaGeZi | [pro.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/pro.txt) | GPL-3.0 |
 | OISD | [small](https://small.oisd.nl) | GPL-3.0 |
 | ShadowWhisperer | [ads.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads) | [The Unlicense](https://unlicense.org/) |
 | ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
 | ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
 | ShadowWhisperer | [tracking.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking) | [The Unlicense](https://unlicense.org/) |
 | StevenBlack | [data/StevenBlack/hosts](https://raw.githubusercontent.com/StevenBlack/hosts/refs/heads/master/data/StevenBlack/hosts) | MIT |
-| TG-Twilight (AWAvenue) | [AWAvenue-Ads-Rule-Adguard.txt](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/refs/heads/main/Filters/AWAvenue-Ads-Rule-Adguard.txt) | GPL-3.0 |
 | uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
 
 ### Allowlists
