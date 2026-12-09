@@ -58,6 +58,22 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) (filtered) | GPL-3.0 |
 
 
+## Sources for ExtraBlock TIF
+
+Security only: malware, phishing, scams, fake shops and other threats. No ad or tracking lists.
+
+| Source | List | License |
+| --- | --- | --- |
+| DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
+| HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
+| HaGeZi | [tif.medium.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | GPL-3.0 |
+| NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| PolishFiltersTeam | [KADhosts.txt](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
+| ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
+| uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
+
+
 ## Sources for ExtraBlock Lite
 
 ### Blocklists
