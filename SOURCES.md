@@ -1,116 +1,39 @@
-# Sources
+# ExtraBlock
 
-Below is a laid-out list of the sources used.
+A (semi) maintained replacement for [1Hosts](https://github.com/badmojr/1Hosts) for blocking advertising, tracking and malicious websites. I personally do not maintain any of the lists that were combined for this project, please report false blocks to the upstream lists.
 
-It takes time to find more sources that are compatible with this project, as such, this will expand and contract with time and suggestions. Note that some sources have certain terms that prohibit me from just giving the .txt/file such as NetAPI which requires posting the `https://netapi.com/compromised-urls/` link instead of the actual file under their CC BY 4.0 license. Some were also a grey area so I chose to take the safe side.
+Two versions are available depending on how aggressive you want your blocking to be, plus a security-only TIF list:
 
-Every license is different and I am no lawyer. If you are the maintainer of any list used below and you do not want your source to be used create a Github issue and I will remove your content.
+## Extra Lite
 
-**Modifications:** Source lists are not redistributed as-is. They are merged, converted to adblock format, deduplicated, sorted, have subdomains collapsed and have dead domains removed. Both lists are filtered using the allowlists listed below, and ExtraBlock Lite is further filtered using the top-domain rankings.
+Light version of Extra, less aggressive blocking and a integrated allow-list. It uses different, less-aggressive filters and a allow-list to prevent breakages on websites. Extra Lite does **not** block tracking or affiliate links (such as those in emails,) if you want those capabilities use Extra Plus or add [HaGeZi's Referral Blocklist](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/blocklist-referral-native.txt). Lite is better if you want care-free blocking or a smaller list. **You *may* need to maintain your own allow-list.**
 
-**Top Domain Ranking Lists:** The ranking datasets, their scores, and their ranks are never redistributed in this repository or in any published ExtraBlock output. They are queried locally during non-commercial builds solely to skip live DNS checks for known-active domains and to filter ExtraBlock Lite. Each dataset remains subject to its own license and terms of use listed below.
+| Format | File | Compatible Clients | 
+| ----- | ----- | ----- | 
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Hosts.txt) | Listed | 
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Domain.txt) | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Adblock.txt) | Listed | 
 
+## Extra Plus
 
-## Sources for ExtraBlock Plus
+Full version with broad filtering for blocking advertising, metrics, tracking, malicious websites, various NSFW sites and other crap. This list includes broad blocking of TLDs (the ".com" of a website). I am willing to remove TLDs as requested. Expect to find false-positives, high memory usage and website breaks. **You must maintain your own allow-list.**
 
-### Blocklists
+| Format | File | Compatible Clients | 
+| ----- | ----- | ----- | 
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Hosts.txt) | Listed | 
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Domain.txt) | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Adblock.txt) | Listed | 
 
-| Source | List | License |
-| --- | --- | --- |
-| AdGuard | [14.txt](https://filters.adtidy.org/extension/chromium/filters/14.txt) | LGPL-3.0 / GPL-3.0 |
-| AdGuard | [15.txt](https://filters.adtidy.org/extension/chromium/filters/15.txt) | LGPL-3.0 / GPL-3.0 |
-| AdGuard | [16.txt](https://filters.adtidy.org/extension/chromium/filters/16.txt) | LGPL-3.0 / GPL-3.0 |
-| AdGuard | [combined_disguised_ads.txt](https://raw.githubusercontent.com/AdguardTeam/cname-trackers/refs/heads/master/data/combined_disguised_ads.txt) | MIT |
-| AdVoid | [AdVoid.Core.txt](https://raw.githubusercontent.com/the-advoid/ad-void/refs/heads/main/AdVoid.Core.txt) | GPL-3.0-or-later |
-| ammnt/DeadEnd | [inclusions.txt](https://raw.githubusercontent.com/ammnt/DeadEnd/refs/heads/main/inclusions.txt) | GPL-3.0 |
-| BadBlock | [badblock_plus.txt](https://badblock.celenity.dev/abp/badblock_plus.txt) | GPL-3.0-or-later |
-| cbuijs/accomplist | [anti-track/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt) | GPL-3.0 |
-| DIGITALv7 | [MannyMan-AdBlock.txt](https://raw.githubusercontent.com/DIGITALv7/MannyMan-AdBlock/refs/heads/main/MannyMan-AdBlock.txt) | GPL-3.0 |
-| DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
-| Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| Firebog | [Admiral.txt](https://v.firebog.net/hosts/Admiral.txt) | MIT |
-| FutaGuard | [LowTechFilter hosts.txt](https://raw.githubusercontent.com/FutaGuard/LowTechFilter/refs/heads/master/hosts.txt) | Apache-2.0 |
-| HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
-| HaGeZi | [tif.medium.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | GPL-3.0 |
-| HaGeZi (cbuijs) | [ultimate/domains.adblock](https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/lists/ultimate/domains.adblock) | GPL-3.0 |
-| ion-lane | [adlist](https://raw.githubusercontent.com/ion-lane/AdGuard_adlist/refs/heads/main/adlist) | MIT |
-| NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| nolovia | [hosts-nolovia.txt](https://raw.githubusercontent.com/parseword/nolovia/refs/heads/master/skel/hosts-nolovia.txt) | Apache-2.0 |
-| OISD | [big](https://big.oisd.nl) | GPL-3.0 |
-| OISD | [nsfw-small](https://nsfw-small.oisd.nl) | GPL-3.0 |
-| Peter Lowe | [pgl.yoyo.org](https://pgl.yoyo.org/adservers/) | [McRae General Public License](https://pgl.yoyo.org/license/) |
-| ph00lt0 | [pihole-blocklist.txt](https://raw.githubusercontent.com/ph00lt0/blocklist/refs/heads/master/pihole-blocklist.txt) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| PolishFiltersTeam | [KADhosts.txt](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| ShadowWhisperer | [ads.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [tracking.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking) | [The Unlicense](https://unlicense.org/) |
-| StevenBlack | [data/StevenBlack/hosts](https://raw.githubusercontent.com/StevenBlack/hosts/refs/heads/master/data/StevenBlack/hosts) | MIT |
-| uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
+## Extra TIF
 
-### Allowlists
-> ExtraBlock Plus uses its own allowlist, [plus_allowlist.txt](https://github.com/glockgopew/ExtraBlock/blob/main/builder/plus_allowlist.txt), built from the Lite allowlists below. Only entries needed for things to work that do not allow tracking or ads are kept; affiliate/referral and click-tracking links, link shorteners, sites' own subdomains that point at trackers, ad and marketing hosts, consent platforms, fingerprinting bot checks and telemetry are left out. Any domain (or subdomain) from the blocklists above that matches an entry is removed from ExtraBlock Plus.
+Security-only threat intelligence feed (TIF): malware, phishing, scams, fake shops, cryptojacking, stalkerware and other threats. It contains **no** ad or tracking lists, so it is safe to run alongside another ad blocker or on networks where you only want protection, not ad blocking. New sources are checked to be actively updated and GPL-3.0 compatible; see [SOURCES.md](https://github.com/glockgopew/ExtraBlock/blob/main/SOURCES.md#sources-for-extrablock-tif). Some large sources skip the dead-domain check, so expect a larger list than Lite. This list is more-so a experiment, so if you want a updated list I'd go to the source.
 
-| Source | List | License |
-| --- | --- | --- |
-| ShadowWhisperer | [whitelist.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist) (filtered) | [The Unlicense](https://unlicense.org/) |
-| AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) (filtered) | GPL-3.0 |
-| uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) (filtered) | GPL-3.0 |
+| Format | File | Compatible Clients | 
+| ----- | ----- | ----- | 
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Hosts.txt) | Listed | 
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Domain.txt) | Listed | 
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Adblock.txt) | Listed | 
 
+## Usage Notes
 
-## Sources for ExtraBlock TIF
-
-Security only: malware, phishing, scams, fake shops and other threats. No ad or tracking lists.
-
-| Source | List | License |
-| --- | --- | --- |
-| DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
-| HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
-| HaGeZi | [tif.medium.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | GPL-3.0 |
-| NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| PolishFiltersTeam | [KADhosts.txt](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
-| uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
-
-
-## Sources for ExtraBlock Lite
-
-### Blocklists
-
-| Source | List | License |
-| --- | --- | --- |
-| FutaGuard | [LowTechFilter hosts.txt](https://raw.githubusercontent.com/FutaGuard/LowTechFilter/refs/heads/master/hosts.txt) | Apache-2.0 |
-| HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
-| OISD | [small](https://small.oisd.nl) | GPL-3.0 |
-| ShadowWhisperer | [ads.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
-| ShadowWhisperer | [tracking.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking) | [The Unlicense](https://unlicense.org/) |
-| StevenBlack | [data/StevenBlack/hosts](https://raw.githubusercontent.com/StevenBlack/hosts/refs/heads/master/data/StevenBlack/hosts) | MIT |
-| uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
-
-### Allowlists
-> These allowlists are used locally during the build to filter ExtraBlock Lite and are never redistributed in the output. Any domain (or subdomain) from the blocklists above that matches an allowlist entry is removed from ExtraBlock Lite.
-
-| Source | List | License |
-| --- | --- | --- |
-| AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) | GPL-3.0 |
-| HaGeZi | [whitelist-referral.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt) | GPL-3.0 |
-| uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) | GPL-3.0 |
-| ShadowWhisperer | [whitelist.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist) | [The Unlicense](https://unlicense.org/) |
-
-
-## Top-Domain Rankings
-> DISCLAIMER: No data from the Top-Domain ranking lists are made downloadable off this repo. All links point to the authors website or upstream sources.
-
-| Ranking | Source | License |
-| --- | --- | --- |
-| BuiltWith | [BuiltWith Website](https://builtwith.com/) | No license stated, free to use, no resale |
-| Chrome | [current.csv.gz](https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global/current.csv.gz) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (CrUX) |
-| Majestic | [majestic_million.csv](https://downloads.majestic.com/majestic_million.csv) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| NetAPI | [netapi_top1mln.csv](https://netapi.com/netapi_top1mln.csv) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Open Page Rank (Keywords Everywhere) | [Open Page Rank Top Domains](https://keywordseverywhere.com/openpagerank/top-domains) | No data license stated |
-| Tranco | [Tranco Website](https://tranco-list.eu/) | No license stated, built from other rankings with their own terms |
-| Umbrella | [Cisco Umbrella](https://umbrella.cisco.com/) | No license stated, free of charge |
-| Cloudflare | [Cloudflare Radar](https://radar.cloudflare.com/domains) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+- **Which one to pick**:
