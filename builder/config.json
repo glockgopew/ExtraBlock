@@ -334,6 +334,166 @@
       "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
       "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt",
       "enabled": true
+    },
+    {
+      "name": "APT Watch (aptw-apt-domains-plain.txt)",
+      "url": "https://aptwatch.org/blocklists/aptw-apt-domains-plain.txt",
+      "enabled": true
+    },
+    {
+      "name": "CERT Polska Warning List (domains.txt)",
+      "url": "https://hole.cert.pl/domains/v2/domains.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "tweedge Emerging Threats (malicious.txt)",
+      "url": "https://hosts.tweedge.net/malicious.txt",
+      "enabled": true
+    },
+    {
+      "name": "Inkrex-dev/SI-CERT-PiHole (blocklist_domains.txt)",
+      "url": "https://raw.githubusercontent.com/Inkrex-dev/SI-CERT-PiHole/refs/heads/main/blocklist_domains.txt",
+      "enabled": true
+    },
+    {
+      "name": "LanikSJ/ubo-filters (malware-domains.txt)",
+      "url": "https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/malware-domains.txt",
+      "enabled": true
+    },
+    {
+      "name": "PhishIndex/phishindex-blocklist (all_domains.txt)",
+      "url": "https://raw.githubusercontent.com/PhishIndex/phishindex-blocklist/refs/heads/main/Data/Malicious%20Domains/txt/all_domains.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "Phishing-Database/Phishing.Database (phishing-domains-ACTIVE.txt)",
+      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "Phishing-Database/phishing (domains.list)",
+      "url": "https://raw.githubusercontent.com/Phishing-Database/phishing/refs/heads/master/additions/permanent/domains.list",
+      "enabled": true
+    },
+    {
+      "name": "Zaczero/pihole-phishtank (hosts.txt)",
+      "url": "https://raw.githubusercontent.com/Zaczero/pihole-phishtank/main/hosts.txt",
+      "enabled": true
+    },
+    {
+      "name": "bigdargon/hostsVN (threat/hosts)",
+      "url": "https://raw.githubusercontent.com/bigdargon/hostsVN/master/extensions/threat/hosts",
+      "enabled": true
+    },
+    {
+      "name": "black-fox-pl/blocklist (malware_blocklist.txt)",
+      "url": "https://raw.githubusercontent.com/black-fox-pl/blocklist/refs/heads/master/malware_blocklist.txt",
+      "enabled": true
+    },
+    {
+      "name": "cbuijs/ut1 (cryptojacking/domains)",
+      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/cryptojacking/domains",
+      "enabled": true
+    },
+    {
+      "name": "cbuijs/ut1 (malware/domains)",
+      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/malware/domains",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "cbuijs/ut1 (phishing/domains)",
+      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/phishing/domains",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "cbuijs/ut1 (stalkerware/domains)",
+      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/stalkerware/domains",
+      "enabled": true
+    },
+    {
+      "name": "chainapsis/phishing-block-list (block-list.txt)",
+      "url": "https://raw.githubusercontent.com/chainapsis/phishing-block-list/refs/heads/main/block-list.txt",
+      "enabled": true
+    },
+    {
+      "name": "didikw/hashbd (jud0ll.txt)",
+      "url": "https://raw.githubusercontent.com/didikw/hashbd/refs/heads/main/jud0ll.txt",
+      "enabled": true
+    },
+    {
+      "name": "durablenapkin/scamblocklist (hosts.txt)",
+      "url": "https://raw.githubusercontent.com/durablenapkin/scamblocklist/master/hosts.txt",
+      "enabled": true
+    },
+    {
+      "name": "elliotwutingfeng/USOM-Blocklists (urls_pihole.txt)",
+      "url": "https://raw.githubusercontent.com/elliotwutingfeng/USOM-Blocklists/refs/heads/main/urls_pihole.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "elliotwutingfeng/Ukrainian-EMA-blocklist (urls-pihole.txt)",
+      "url": "https://raw.githubusercontent.com/elliotwutingfeng/Ukrainian-EMA-blocklist/main/urls-pihole.txt",
+      "enabled": true
+    },
+    {
+      "name": "ensmingera/infoblox-tif-blocklist (infoblox-tif-domains.txt)",
+      "url": "https://raw.githubusercontent.com/ensmingera/infoblox-tif-blocklist/main/lists/infoblox-tif-domains.txt",
+      "enabled": true
+    },
+    {
+      "name": "gorkemgun/sgb-blocklist (domains.txt)",
+      "url": "https://raw.githubusercontent.com/gorkemgun/sgb-blocklist/refs/heads/main/domains.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "iam-py-test/my_filters_001 (antimalware_domains_nopups.txt)",
+      "url": "https://raw.githubusercontent.com/iam-py-test/my_filters_001/refs/heads/main/Alternative%20list%20formats/antimalware_domains_nopups.txt",
+      "enabled": true
+    },
+    {
+      "name": "marco-acorte/antispam-it (antispam-it.txt)",
+      "url": "https://raw.githubusercontent.com/marco-acorte/antispam-it/main/antispam-it.txt",
+      "enabled": true
+    },
+    {
+      "name": "oo12/SMBBB (blocklist.txt)",
+      "url": "https://raw.githubusercontent.com/oo12/SMBBB/refs/heads/master/blocklist.txt",
+      "enabled": true
+    },
+    {
+      "name": "phishdestroy/destroylist (blocklist.txt)",
+      "url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "phishdestroy/destroylist (list.txt)",
+      "url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "romainmarcoux/malicious-domains (full-domains-aa.txt)",
+      "url": "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-aa.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "romainmarcoux/malicious-domains (full-domains-ab.txt)",
+      "url": "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-ab.txt",
+      "enabled": true
+    },
+    {
+      "name": "spmedia/Crypto-Scam-and-Crypto-Phishing-Threat-Intel-Feed (detected_urls.txt)",
+      "url": "https://raw.githubusercontent.com/spmedia/Crypto-Scam-and-Crypto-Phishing-Threat-Intel-Feed/refs/heads/main/detected_urls.txt",
+      "enabled": true
     }
   ]
 }
