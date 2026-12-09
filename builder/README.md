@@ -1,7 +1,7 @@
 # ExtraBlock builder
 
 `combine_blocklists.py` builds the ExtraBlock lists. The **Build lists** workflow
-(`.github/workflows/build-lists.yml`) runs it every 6 hours on GitHub and commits the results
+(`.github/workflows/build-lists.yml`) runs it every 12 hours on GitHub and commits the results
 to `Lite/` and `Plus/`.
 
 ## Private links
