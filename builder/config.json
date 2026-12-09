@@ -289,5 +289,51 @@
       "skip_top_check": true,
       "enabled": true
     }
+  ],
+  "tif_blocklists": [
+    {
+      "name": "hagezi/dns-blocklists (heads/main/adblock/tif.medium.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt",
+      "enabled": true
+    },
+    {
+      "name": "NetAPI TIF",
+      "url": "${NETAPI_TIF_URL}",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "DNSBunker CTI (adblock.txt)",
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
+      "enabled": true
+    },
+    {
+      "name": "ShadowWhisperer (malware.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "ShadowWhisperer (scam.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "uBlockOrigin/uAssets (badware.txt)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt",
+      "skip_dns_check": true,
+      "enabled": true
+    },
+    {
+      "name": "hagezi/dns-blocklists (adblock/fake.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
+      "enabled": true
+    },
+    {
+      "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
+      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt",
+      "enabled": true
+    }
   ]
 }
