@@ -1,4 +1,4 @@
-# Builds the ExtraBlock lists from builder/ and commits them to Lite/ and Plus/.
+# Builds the ExtraBlock lists from builder/ and commits them to Lite/, Plus/ and TIF/.
 name: Build lists
 
 on:
@@ -92,7 +92,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           lists=(Lite/ExtraBlock_Lite_Adblock.txt Lite/ExtraBlock_Lite_Domain.txt Lite/ExtraBlock_Lite_Hosts.txt
-                 Plus/ExtraBlock_Plus_Adblock.txt Plus/ExtraBlock_Plus_Domain.txt Plus/ExtraBlock_Plus_Hosts.txt)
+                 Plus/ExtraBlock_Plus_Adblock.txt Plus/ExtraBlock_Plus_Domain.txt Plus/ExtraBlock_Plus_Hosts.txt
+                 TIF/ExtraBlock_TIF_Adblock.txt TIF/ExtraBlock_TIF_Domain.txt TIF/ExtraBlock_TIF_Hosts.txt)
           for attempt in 1 2 3; do
             git fetch --depth=1 origin "$GITHUB_REF_NAME"
             git reset --hard FETCH_HEAD
