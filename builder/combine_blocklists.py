@@ -3417,6 +3417,28 @@ def _normalize_plus_entries(raw_entries: list) -> list[tuple[str, str, bool]]:
     return entries
 
 
+def select_tif_domains(
+    domains: list[str],
+    bypass: set[str],
+    plus_final: set[str],
+    plus_checked: set[str],
+) -> tuple[list[str], list[str]]:
+    """Sort TIF domains by what the Plus build already knows about them.
+
+    Returns (keep, unknown): keep holds domains from a TIF source that skips the DNS check,
+    or that are in the final Plus list; unknown holds domains Plus never looked up, which
+    still need a DNS check. Domains Plus looked up and dropped are dead and are in neither.
+    """
+    keep: list[str] = []
+    unknown: list[str] = []
+    for domain in domains:
+        if domain in bypass or domain in plus_final:
+            keep.append(domain)
+        elif domain not in plus_checked:
+            unknown.append(domain)
+    return keep, unknown
+
+
 def _normalize_lite_entries(raw_entries: list) -> list[tuple[str, str, bool]]:
     """Normalize lite_blocklists entries into (name, url_or_path, skip_top_check)."""
     entries: list[tuple[str, str, bool]] = []
@@ -3857,6 +3879,30 @@ def _run_combine_with_logger(
             )
         return idx, name, parsed, None, byte_count, raw_hits, line_count, exc_set, regexes, time.monotonic() - t0
 
+    # TIF: a third, security-only list built from config["tif_blocklists"]. A TIF source that
+    # is also a Plus source reuses the Plus download; its own skip_dns_check setting applies.
+    tif_entries = _normalize_plus_entries(config.get("tif_blocklists", []))
+    plus_url_by_idx = {idx: source for idx, (_name, source) in enumerate(entries, start=1)}
+    tif_skip_by_url: dict[str, bool] = {}
+    for _tif_name, tif_url, tif_skip in tif_entries:
+        tif_skip_by_url[tif_url] = tif_skip_by_url.get(tif_url, False) or tif_skip
+    tif_raw: set[str] = set()
+    tif_bypass: set[str] = set()
+    tif_regexes: dict = {}
+    tif_loaded_urls: set[str] = set()
+    tif_raw_hits = 0
+    tif_plus_checked: set[str] = set()
+
+    def _add_tif(url: str, parsed: set[str], raw_hits: int, regexes: dict) -> None:
+        nonlocal tif_raw_hits
+        tif_raw.update(parsed)
+        if tif_skip_by_url.get(url, False):
+            tif_bypass.update(parsed)
+        if regexes:
+            tif_regexes.update(regexes)
+        tif_raw_hits += raw_hits
+        tif_loaded_urls.add(url)
+
     indexed_entries = [(idx, name, source) for idx, (name, source) in enumerate(entries, start=1)]
     worker_pool_size = min(download_workers, len(indexed_entries))
     dl_started = time.monotonic()
@@ -3880,6 +3926,9 @@ def _run_combine_with_logger(
         skip_dns = skip_dns_map.get(idx, False)
         if skip_dns:
             bypass_dns_set.update(parsed)
+        plus_url = plus_url_by_idx.get(idx)
+        if plus_url in tif_skip_by_url:
+            _add_tif(plus_url, parsed, raw_hits, regexes)
         before_count = len(combined_domains)
         combined_domains.update(parsed)
         added = len(combined_domains) - before_count
@@ -3932,6 +3981,30 @@ def _run_combine_with_logger(
             f"missing from the output: {', '.join(failed_sources)}",
             file=sys.stderr,
         )
+
+    # TIF sources that are not Plus sources are downloaded here. They never go into Plus.
+    plus_urls = set(plus_url_by_idx.values())
+    tif_only = [
+        (idx, name, url)
+        for idx, (name, url, _skip) in enumerate(tif_entries, start=1)
+        if url not in plus_urls
+    ]
+    if tif_only:
+        with concurrent.futures.ThreadPoolExecutor(
+            max_workers=min(download_workers, len(tif_only))
+        ) as tif_pool:
+            for (_i, _n, tif_url), res in zip(tif_only, tif_pool.map(_fetch_and_parse, tif_only)):
+                _idx, name, parsed, err, byte_count, raw_hits, line_count, _exc, regexes, dl_elapsed = res
+                if err is not None or parsed is None:
+                    logger.warning("TIF source failed [%s]: %s (%.2fs)", name, err, dl_elapsed)
+                    print(f"  {UI.yellow('[WARN]')} TIF source failed: {name}", file=sys.stderr)
+                    continue
+                _add_tif(tif_url, parsed, raw_hits, regexes)
+                logger.info(
+                    "Fetched TIF source [%s] %.2f MB | %d lines | %d domains%s in %.2fs",
+                    name, byte_count / (1024 * 1024), line_count, raw_hits,
+                    " (skip DNS)" if tif_skip_by_url.get(tif_url) else "", dl_elapsed,
+                )
 
     unique_parsed_count = len(combined_domains)
     duplicates_removed = total_raw_domains - unique_parsed_count
@@ -4248,6 +4321,8 @@ def _run_combine_with_logger(
             bypass_dns_set.clear()
             dns_candidate_domains = ordered_domains
         domains_for_dns = dns_candidate_domains
+        if tif_entries and check_dead_domains:
+            tif_plus_checked = set(dns_candidate_domains)
         known_alive: list[str] = []
         offline_dir = _resolve_confined_path(app_dir, OFFLINE_CHECK_DIR_NAME, label="offlinecheck")
         offline_dir.mkdir(parents=True, exist_ok=True)
@@ -4647,7 +4722,90 @@ def _run_combine_with_logger(
     output_path, output_bytes = plus_written_files[format_idx]
     header_lines = [""] * 9 if include_header else []
 
-    bundle_files = sorted([p for p, _ in lite_written_files] + [p for p, _ in plus_written_files])
+    tif_written_files: list[tuple[Path, int]] = []
+    tif_ok = sum(1 for _name, url, _skip in tif_entries if url in tif_loaded_urls)
+    if tif_entries and tif_ok:
+        if collapse_subdomains:
+            tif_domains, _tif_collapsed = collapse_redundant_subdomains(sorted(tif_raw))
+        else:
+            tif_domains = sorted(tif_raw)
+        tif_raw.clear()
+        tif_domains, _tif_allow_removed = _apply_allowlists(tif_domains, "tif_allowlists", "TIF")
+        if check_dead_domains:
+            tif_domains, tif_unknown = select_tif_domains(
+                tif_domains, tif_bypass, set(ordered_domains), tif_plus_checked
+            )
+            if tif_unknown:
+                # Domains Plus never looked up: TIF-only sources, or folded into a non-TIF parent in Plus.
+                tif_cached_alive: list[str] = []
+                if dns_cache.enabled:
+                    tif_cached_alive, tif_unknown = dns_cache.split(tif_unknown)
+                if dns_cache.dead_enabled:
+                    _tif_cached_dead, tif_unknown = dns_cache.split_dead(tif_unknown)
+                tif_dns_alive: list[str] = []
+                tif_errored: list[str] = []
+                if tif_unknown:
+                    print(f"\n  TIF: checking {len(tif_unknown):,} domains the Plus check did not cover...")
+                    try:
+                        tif_dns_alive, _tif_dead, _tif_err = filter_dead_domains(
+                            tif_unknown,
+                            dns_server=dns_server,
+                            dns_fallback_server=dns_fallback_server or None,
+                            dns_resolvers=dns_resolvers,
+                            dns_failover_threshold=dns_failover_threshold,
+                            dns_port=dns_port,
+                            dns_mode=resolved_dns_mode,
+                            concurrency=dns_concurrency,
+                            workers=dns_workers,
+                            timeout=effective_dns_timeout,
+                            dns_retries=dns_retries,
+                            keep_on_error=dns_keep_on_error,
+                            drop_nodata=dns_drop_nodata,
+                            dns_confirm_dead_count=dns_confirm_dead_count,
+                            dns_delay_ms=dns_delay_ms,
+                            dns_max_domains_per_sec=dns_max_domains_per_sec,
+                            enable_apex_short_circuit=not collapse_subdomains,
+                            errored_out=tif_errored,
+                            step_label=None,
+                            on_verified=dns_cache.mark_alive if dns_cache.enabled else None,
+                        )
+                    finally:
+                        dns_cache.save(force=True)
+                    if dead_recheck_cache is not None:
+                        not_dead = set(tif_dns_alive)
+                        not_dead.update(tif_errored)
+                        dead_recheck_candidates.extend(d for d in tif_unknown if d not in not_dead)
+                tif_domains.extend(tif_cached_alive)
+                tif_domains.extend(tif_dns_alive)
+            if sort_output:
+                tif_domains.sort()
+        tif_written_files = _write_extrablock_formats(
+            output_dir_path,
+            "TIF",
+            tif_domains,
+            include_header=include_header,
+            timestamp=timestamp,
+            successful_sources=tif_ok,
+            total_sources=len(tif_entries),
+            total_raw_domains=tif_raw_hits,
+            total_discarded=max(0, tif_raw_hits - len(tif_domains)),
+            regex_rules=(sorted(tif_regexes) if sort_output else list(tif_regexes)) or None,
+        )
+        print(f"  TIF list: {len(tif_domains):,} domains from {tif_ok}/{len(tif_entries)} sources")
+        logger.info(
+            "Wrote TIF lists (%d domains from %d/%d sources): %s",
+            len(tif_domains), tif_ok, len(tif_entries),
+            ", ".join(p.name for p, _ in tif_written_files),
+        )
+    elif tif_entries:
+        logger.warning("TIF list not written: none of its %d source(s) could be loaded", len(tif_entries))
+        print(f"  {UI.yellow('[WARN]')} TIF list not written: none of its sources could be loaded.", file=sys.stderr)
+
+    bundle_files = sorted(
+        [p for p, _ in lite_written_files]
+        + [p for p, _ in plus_written_files]
+        + [p for p, _ in tif_written_files]
+    )
     if bundle_files:
         zip_bundle_path = _resolve_confined_path(output_dir_path, "ExtraBlock.zip", label="ExtraBlock.zip")
         tmp_zip = zip_bundle_path.with_name(f"{zip_bundle_path.name}.{threading.get_ident()}.tmp")
