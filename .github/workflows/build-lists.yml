@@ -1,27 +1,27 @@
-# Builds the ExtraBlock lists every 12 hours on GitHub's servers and commits them to Lite/ and Plus/.
-# The builder (script, settings, helper) is in builder/. Private links come from the repository's
-# secrets (Settings > Secrets and variables > Actions) and are never committed or shown in logs.
+# Builds the ExtraBlock lists from builder/ and commits them to Lite/ and Plus/.
 name: Build lists
 
 on:
   schedule:
-    # Every 12 hours at 17 past the hour, UTC (00:17 and 12:17): 7:17 PM and 7:17 AM Eastern Standard Time.
-    # Minute 17 avoids the top of the hour, when GitHub delays scheduled runs the most.
     - cron: "17 */12 * * *"
-  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+  workflow_dispatch:
+    inputs:
+      allow_big_shrink:
+        description: "Publish even if a list shrinks by more than 20% (only after removing sources on purpose)"
+        type: boolean
+        default: false
 
-# Never run two builds at once: they would fight over the caches and the commit.
 concurrency:
   group: build-lists
   cancel-in-progress: false
 
 permissions:
-  contents: write # to commit the new lists
+  contents: write
 
 jobs:
   build:
-    runs-on: ubuntu-24.04 # comes with Python 3.12; the script needs nothing else
-    timeout-minutes: 240 # 4 hours for the whole job
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: builder
@@ -32,8 +32,6 @@ jobs:
         id: day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
 
-      # Each run starts on a fresh machine, so the DNS cache and the downloaded blocklists
-      # come back from the previous run here and are saved again at the end.
       - name: Restore DNS cache and blocklist downloads
         uses: actions/cache/restore@v6
         with:
@@ -43,7 +41,6 @@ jobs:
           key: state-${{ github.run_id }}
           restore-keys: state-
 
-      # Top-domain lists are refreshed once a day, so they are cached by day.
       - name: Restore top-domain lists
         id: toplists
         uses: actions/cache/restore@v6
@@ -52,8 +49,7 @@ jobs:
           key: toplists-${{ steps.day.outputs.day }}
           restore-keys: toplists-
 
-      # Optional, needs the CLOUDFLARE_RADAR_TOKEN secret. The file stays on this machine and in
-      # the repository's cache; it is never committed (Cloudflare Radar data is CC BY-NC 4.0).
+      # Optional. Never committed: Cloudflare Radar data is CC BY-NC 4.0.
       - name: Download the Cloudflare Radar top 1M (once a day)
         if: steps.toplists.outputs.cache-hit != 'true'
         env:
@@ -77,8 +73,6 @@ jobs:
             echo "::warning::Could not download the Cloudflare Radar list; the cached copy is used if there is one."
           fi
 
-      # config.json has ${NAME} placeholders instead of private links. They are filled from the
-      # repository's secrets on this machine only, and the filled file is never committed.
       - name: Fill in private links from secrets
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
@@ -86,12 +80,13 @@ jobs:
 
       - name: Build the lists
         id: build
-        # Leaves about 15 minutes of the job's 4 hours to publish and save the DNS cache.
-        timeout-minutes: 225 # the first run checks every domain (several hours); later runs take minutes
+        timeout-minutes: 225 # leaves 15 minutes to publish and save the cache
         run: python3 combine_blocklists.py -c config.json
 
       - name: Publish the new lists
         working-directory: ${{ github.workspace }}
+        env:
+          ALLOW_BIG_SHRINK: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_big_shrink }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -99,7 +94,6 @@ jobs:
           lists=(Lite/ExtraBlock_Lite_Adblock.txt Lite/ExtraBlock_Lite_Domain.txt Lite/ExtraBlock_Lite_Hosts.txt
                  Plus/ExtraBlock_Plus_Adblock.txt Plus/ExtraBlock_Plus_Domain.txt Plus/ExtraBlock_Plus_Hosts.txt)
           for attempt in 1 2 3; do
-            # Start from the newest commit, in case something was pushed during the build.
             git fetch --depth=1 origin "$GITHUB_REF_NAME"
             git reset --hard FETCH_HEAD
             for list in "${lists[@]}"; do
@@ -111,10 +105,14 @@ jobs:
               if [ -f "$list" ]; then
                 old_lines=$(wc -l < "$list")
                 new_lines=$(wc -l < "$new")
-                # A list that lost more than a fifth of its lines usually means sources failed.
+                # Over 20% smaller usually means sources failed.
                 if [ $((new_lines * 5)) -lt $((old_lines * 4)) ]; then
-                  echo "::error::$list would shrink from $old_lines to $new_lines lines, so nothing was published. Check the log."
-                  exit 1
+                  if [ "$ALLOW_BIG_SHRINK" = "true" ]; then
+                    echo "::warning::$list shrinks from $old_lines to $new_lines lines; publishing anyway because this run allows a big shrink."
+                  else
+                    echo "::error::$list would shrink from $old_lines to $new_lines lines, so nothing was published. Check the log, or if you removed sources on purpose, run the workflow by hand with 'Publish even if a list shrinks' ticked."
+                    exit 1
+                  fi
                 fi
               fi
             done
@@ -138,7 +136,6 @@ jobs:
           echo "::error::Could not push the new lists."
           exit 1
 
-      # always(): keep the DNS work even if the build failed or ran out of time.
       - name: Save DNS cache and blocklist downloads
         if: always()
         uses: actions/cache/save@v6
