@@ -36,6 +36,11 @@
       "enabled": true
     },
     {
+      "name": "hagezi/dns-blocklists (adblock/fake.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
+      "enabled": true
+    },
+    {
       "name": "ShadowWhisperer (tracking.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking",
       "enabled": true
@@ -118,6 +123,11 @@
     {
       "name": "filters.adtidy.org (15.txt)",
       "url": "https://filters.adtidy.org/extension/chromium/filters/15.txt",
+      "enabled": true
+    },
+    {
+      "name": "AdguardTeam/AdguardFilters (SpywareFilter/sections/tracking_servers.txt)",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt",
       "enabled": true
     },
     {
