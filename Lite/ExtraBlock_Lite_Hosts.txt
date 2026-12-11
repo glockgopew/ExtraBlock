@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-11 05:57:11 UTC
+# Generated: 2026-12-11 22:51:33 UTC
 # Sources merged: 6/6
-# Total domains parsed: 143,609
+# Total domains parsed: 143,580
 # Total discarded (dupes, dead domains): 27,647
-# Remaining domains (output): 115,962
+# Remaining domains (output): 115,933
 # Format: hosts
 # License: GPL-3.0
 
@@ -14981,7 +14981,6 @@
 0.0.0.0 alleyeloins.cyou
 0.0.0.0 alleymoreoverboring.com
 0.0.0.0 allezmahalla.click
-0.0.0.0 allforyourlife.org
 0.0.0.0 allfree.me
 0.0.0.0 allfreecounter.com
 0.0.0.0 allgamesinone.com
@@ -16837,7 +16836,6 @@
 0.0.0.0 anmorqach.in
 0.0.0.0 annabac.com
 0.0.0.0 annabenevolentburka.com
-0.0.0.0 annafachgeschaft.com
 0.0.0.0 annafieldonlineshop.de
 0.0.0.0 annafieldshop.de
 0.0.0.0 annaijofficial.shop
@@ -21667,7 +21665,6 @@
 0.0.0.0 bestenwahl.de
 0.0.0.0 bestepargne.com
 0.0.0.0 bestepreis.com
-0.0.0.0 besterkajak.com
 0.0.0.0 bestermarkt.com
 0.0.0.0 bestes-brennholz-pellets.de
 0.0.0.0 bestes-produkt.com
@@ -21764,7 +21761,6 @@
 0.0.0.0 beststreamsearch.com
 0.0.0.0 bestsupport.pro
 0.0.0.0 bestsystemav.xyz
-0.0.0.0 besttoyspielzeug.com
 0.0.0.0 besttrackings.com
 0.0.0.0 bestwassertechnik.com
 0.0.0.0 bestwayanimalremoval.com
@@ -22499,7 +22495,6 @@
 0.0.0.0 bitcoin-cashcard.com
 0.0.0.0 bitcoin-pharmacy.com
 0.0.0.0 bitcoin-xact.fr
-0.0.0.0 bitcoin360ai.com
 0.0.0.0 bitcoineer.ai
 0.0.0.0 bitcoinera.app
 0.0.0.0 bitcoinera.com
@@ -24787,7 +24782,6 @@
 0.0.0.0 butlercountytoday.com
 0.0.0.0 butlerdrugstore.com
 0.0.0.0 butlerrecast.com
-0.0.0.0 butlersneu.com
 0.0.0.0 butlersonlineshop.com
 0.0.0.0 butlerssalestore.com
 0.0.0.0 butomuskainah.com
@@ -35274,6 +35268,7 @@
 0.0.0.0 dekalbtimes.com
 0.0.0.0 dekeifblwjuou.online
 0.0.0.0 deketodiet.com
+0.0.0.0 dekhujoshop.com
 0.0.0.0 dekingcossack.top
 0.0.0.0 deko-traum.shop
 0.0.0.0 dekoartikelrabatt.de
@@ -38923,7 +38918,6 @@
 0.0.0.0 e-vignette.cz
 0.0.0.0 e-visible.lk
 0.0.0.0 e-volution.ai
-0.0.0.0 e-youbikes.com
 0.0.0.0 e.ajak.app
 0.0.0.0 e.armandgonczol.com
 0.0.0.0 e.askdoozy.com
@@ -42312,6 +42306,7 @@
 0.0.0.0 events.codainfra.com
 0.0.0.0 events.demoup.com
 0.0.0.0 events.devcycle.com
+0.0.0.0 events.easyterra.com
 0.0.0.0 events.elev.io
 0.0.0.0 events.engager.ecbsn.com
 0.0.0.0 events.flagship.io
@@ -42500,7 +42495,6 @@
 0.0.0.0 ewhbhpsapnlhz.site
 0.0.0.0 ewhonsmnejjpe.website
 0.0.0.0 ewhrmecyfrawl.space
-0.0.0.0 ewigerbund.org
 0.0.0.0 ewivrcxnqyaym.space
 0.0.0.0 ewljkkutvnvhl.site
 0.0.0.0 ewlquufmakbne.website
@@ -43545,13 +43539,10 @@
 0.0.0.0 fahrradsparwelt24.de
 0.0.0.0 fahrradstromkreis.com
 0.0.0.0 fahrradteileladen.com
-0.0.0.0 fahrradteilesoldes.com
 0.0.0.0 fahrradverleih-binz.de
 0.0.0.0 fahrradwerkzeuge-de.com
 0.0.0.0 fahrradzentrum.com
-0.0.0.0 fahrradzubehor-neu.com
 0.0.0.0 fahrradzubehor-prada.com
-0.0.0.0 fahrradzubehor.com
 0.0.0.0 fahrradzubehorschritte.com
 0.0.0.0 fahrspab.com
 0.0.0.0 fahrtechnikteile.com
@@ -44962,7 +44953,6 @@
 0.0.0.0 finishingrex.com
 0.0.0.0 finkerkette.de
 0.0.0.0 finmaxbo.com
-0.0.0.0 finnflarede.shop
 0.0.0.0 finovesta-france.com
 0.0.0.0 finpari.com
 0.0.0.0 finprofm.com
@@ -45729,7 +45719,6 @@
 0.0.0.0 foldedsituation.com
 0.0.0.0 folderappealinformant.com
 0.0.0.0 folderenius.com
-0.0.0.0 foldingboxesstore.com
 0.0.0.0 foldingcutleryhelium.com
 0.0.0.0 foldthings.xyz
 0.0.0.0 foliesacantha.cyou
@@ -47362,6 +47351,7 @@
 0.0.0.0 gain-deals.de
 0.0.0.0 gainedtelephone.com
 0.0.0.0 gainexo.com
+0.0.0.0 gainful-markets.com
 0.0.0.0 gaingeneratorpro.de
 0.0.0.0 gainicely.com
 0.0.0.0 gainingpartyyoga.com
@@ -47632,7 +47622,6 @@
 0.0.0.0 gartenbedarf-online.com
 0.0.0.0 gartenbiliger.com
 0.0.0.0 gartenbillig.com
-0.0.0.0 gartenbnke.com
 0.0.0.0 gartenbotde.com
 0.0.0.0 gartendekoprada.de
 0.0.0.0 gartenderelemente.de
@@ -51599,7 +51588,6 @@
 0.0.0.0 hausdampf.com
 0.0.0.0 hausgeek.com
 0.0.0.0 hausgerat.com
-0.0.0.0 hausgerateshop.com
 0.0.0.0 haushalt-jansen.net
 0.0.0.0 haushalt-plan.com
 0.0.0.0 haushalt-store.com
@@ -59862,7 +59850,6 @@
 0.0.0.0 katprost.pro
 0.0.0.0 katuhus.com
 0.0.0.0 katzende.de
-0.0.0.0 katzenweltde.com
 0.0.0.0 katzenweltde.de
 0.0.0.0 katzenzeithavelland.de
 0.0.0.0 kauaisun.com
@@ -60167,7 +60154,6 @@
 0.0.0.0 kettletogether.com
 0.0.0.0 ketubadush.com
 0.0.0.0 ketuladistus.com
-0.0.0.0 keucoverkauf.com
 0.0.0.0 kevancoerce.rest
 0.0.0.0 kevel.co
 0.0.0.0 kevel.com
@@ -61671,7 +61657,6 @@
 0.0.0.0 laceokay.com
 0.0.0.0 lacerateclimaxthrow.com
 0.0.0.0 lacertrotter.com
-0.0.0.0 laceupboots-sale.com
 0.0.0.0 lacewell-us.com
 0.0.0.0 lacewigsbuy.com
 0.0.0.0 lachesessenic.com
@@ -65667,7 +65652,6 @@
 0.0.0.0 maleinsider.org
 0.0.0.0 malekstoreksa.com
 0.0.0.0 malentestheaterpalast.de
-0.0.0.0 malerbedarf-sales.com
 0.0.0.0 malergeschaft.com
 0.0.0.0 malewait.com
 0.0.0.0 maliciouscolognehorrid.com
@@ -68608,7 +68592,6 @@
 0.0.0.0 milono.de
 0.0.0.0 milotree.com
 0.0.0.0 milouamsterdam.nl
-0.0.0.0 miloujewelrys.com
 0.0.0.0 milpwnjupaqxd.site
 0.0.0.0 milseyratfink.qpon
 0.0.0.0 miltonsfamilyfarms.com
@@ -72893,7 +72876,6 @@
 0.0.0.0 nn125.com
 0.0.0.0 nn1cw.2kf8i5nfucl5fyw6rgw7o6.cyou
 0.0.0.0 nnacfikowpsjw.online
-0.0.0.0 nnaipkns.shop
 0.0.0.0 nnakbqdeqeqyv.site
 0.0.0.0 nnblhywxxvofw.space
 0.0.0.0 nndauituswshm.space
@@ -77218,7 +77200,6 @@
 0.0.0.0 pajemwhejthll.space
 0.0.0.0 pajockpomme.com
 0.0.0.0 pajrazrabr.in
-0.0.0.0 pakkcheck.com
 0.0.0.0 palaceunlituntouched.com
 0.0.0.0 palaeicgriper.com
 0.0.0.0 palamounty.com
@@ -78293,7 +78274,6 @@
 0.0.0.0 perfumed-development.com
 0.0.0.0 perfumedsecret.com
 0.0.0.0 perfunctoryrail.com
-0.0.0.0 pergolarabatt.com
 0.0.0.0 pergus-data.de
 0.0.0.0 perhapsdetermination.com
 0.0.0.0 perhoj.no
@@ -85389,7 +85369,6 @@
 0.0.0.0 relatumrorid.com
 0.0.0.0 relavomedical.com
 0.0.0.0 relaxafford.com
-0.0.0.0 relaxliegenxa.com
 0.0.0.0 relaxtime24.biz
 0.0.0.0 relay-event.talkie-ai.com
 0.0.0.0 relay.artdecoded.app
@@ -92832,7 +92811,6 @@
 0.0.0.0 smartsmokeshop.com
 0.0.0.0 smartspeedtest.com
 0.0.0.0 smartsrch.com
-0.0.0.0 smartsteamershop.com
 0.0.0.0 smartstream.tv
 0.0.0.0 smartstreamsearch.com
 0.0.0.0 smarttds.org
@@ -93243,7 +93221,6 @@
 0.0.0.0 softsign.pro
 0.0.0.0 softsunpath.com
 0.0.0.0 softtreebridge.com
-0.0.0.0 software-onsale.com
 0.0.0.0 softwarebilliger1.de
 0.0.0.0 softwareinaccessiblestone.com
 0.0.0.0 softwarepin.com
@@ -94584,7 +94561,6 @@
 0.0.0.0 srxapahdausas.space
 0.0.0.0 srycudtrohuc.in
 0.0.0.0 srydpfeufugyr.website
-0.0.0.0 srylab.bio
 0.0.0.0 srzwbetxwdkpt.online
 0.0.0.0 ss.azuremagazine.com
 0.0.0.0 ss.bradulescu.ro
@@ -96898,7 +96874,6 @@
 0.0.0.0 sundhopen.site
 0.0.0.0 sundoa.com
 0.0.0.0 sundriestore.com
-0.0.0.0 sunflex-de.com
 0.0.0.0 sunflowercross.com
 0.0.0.0 sunflowergiganticcheerfully.com
 0.0.0.0 sunflowerstatenews.com
@@ -105630,7 +105605,6 @@
 0.0.0.0 vaitotoo.net
 0.0.0.0 vak345.com
 0.0.0.0 vakesskiaxvho.online
-0.0.0.0 vakkxnze.shop
 0.0.0.0 vakogid.com
 0.0.0.0 valassis.com
 0.0.0.0 valassisdigital.com
@@ -109000,7 +108974,6 @@
 0.0.0.0 welikemilk.nl
 0.0.0.0 welimiscast.com
 0.0.0.0 well.fltplan.com
-0.0.0.0 wellacooler.com
 0.0.0.0 welldanius.com
 0.0.0.0 wellensteynjacke.de
 0.0.0.0 wellensteynshopde.com
@@ -109699,7 +109672,6 @@
 0.0.0.0 wildlifeanimalstrade.com
 0.0.0.0 wildlingschuh.com
 0.0.0.0 wildlingschuhe.com
-0.0.0.0 wildlingschuhede.com
 0.0.0.0 wildlingshoes-nl.com
 0.0.0.0 wildlingshoes.cc
 0.0.0.0 wildlingshoescanada.com
@@ -109708,7 +109680,6 @@
 0.0.0.0 wildlyzonereseptivereseptive.com
 0.0.0.0 wildsidecreations.net
 0.0.0.0 wildtangent.com
-0.0.0.0 wildundfreide.com
 0.0.0.0 wilecrrlefaxq.space
 0.0.0.0 wilfridcompass.com
 0.0.0.0 wilhelm-daume-gmbh.myshopify.com
