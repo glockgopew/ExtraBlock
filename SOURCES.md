@@ -23,7 +23,6 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | BadBlock | [badblock_plus.txt](https://badblock.celenity.dev/abp/badblock_plus.txt) | GPL-3.0-or-later |
 | cbuijs/accomplist | [anti-track/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt) | GPL-3.0 |
 | cbuijs/accomplist | [malicious-dom/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt) | No license stated |
-| DIGITALv7 | [MannyMan-AdBlock.txt](https://raw.githubusercontent.com/DIGITALv7/MannyMan-AdBlock/refs/heads/main/MannyMan-AdBlock.txt) | GPL-3.0 |
 | Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Firebog | [Admiral.txt](https://v.firebog.net/hosts/Admiral.txt) | MIT |
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
