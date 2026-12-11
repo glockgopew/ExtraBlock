@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-11 04:24:34 UTC
+# Generated: 2026-12-11 05:57:11 UTC
 # Sources merged: 6/6
-# Total domains parsed: 143,466
-# Total discarded (dupes, dead domains): 27,528
-# Remaining domains (output): 115,938
+# Total domains parsed: 143,609
+# Total discarded (dupes, dead domains): 27,647
+# Remaining domains (output): 115,962
 # Format: hosts
 # License: GPL-3.0
 
@@ -257,6 +257,7 @@
 0.0.0.0 07ab456fe8.com
 0.0.0.0 07b5ec4fa6.com
 0.0.0.0 07b8a721ec.com
+0.0.0.0 07c225f3.online
 0.0.0.0 07c6b39b80.com
 0.0.0.0 07d056b487.com
 0.0.0.0 07e3965bbd.com
@@ -2303,6 +2304,7 @@
 0.0.0.0 2ka41vagh.com
 0.0.0.0 2kbmdtlgme.com
 0.0.0.0 2kn40j226.de
+0.0.0.0 2ktraffic.com
 0.0.0.0 2kvhrgxfor4bir5hbi2wt6qrhf2jp9e6pfcnm.cyou
 0.0.0.0 2lcdjyf37f.com
 0.0.0.0 2leep.com
@@ -3719,6 +3721,7 @@
 0.0.0.0 52ab122f24.com
 0.0.0.0 52aoteman.com
 0.0.0.0 52baa5963b.com
+0.0.0.0 52bba41f4c0e048df22235447f6050b1.r2.cloudflarestorage.com
 0.0.0.0 52c9f48b14.com
 0.0.0.0 52cg5n8jjd.com
 0.0.0.0 52ee3dc5fe.com
@@ -5404,6 +5407,7 @@
 0.0.0.0 7y50wscnc8.com
 0.0.0.0 7yy69rrqpz.com
 0.0.0.0 7z3mn9x7i.com
+0.0.0.0 7zew4rv5fvpp4f.cfd
 0.0.0.0 7zip-arhive.ru
 0.0.0.0 7zivoy6qs.com
 0.0.0.0 7zo6kln9fchzh6x.cyou
@@ -9939,6 +9943,7 @@
 0.0.0.0 adolescentfish.com
 0.0.0.0 adomantra.com
 0.0.0.0 adomic.com
+0.0.0.0 adone.yicha.jp
 0.0.0.0 adonly.com
 0.0.0.0 adonspot.com
 0.0.0.0 adonweb.ru
@@ -14307,6 +14312,7 @@
 0.0.0.0 ahtplqvbxkule.online
 0.0.0.0 ahtxpxfxjv.com
 0.0.0.0 ahufgpp.com
+0.0.0.0 ahuramazda.org
 0.0.0.0 ahvhtwzaugnwm.online
 0.0.0.0 ahvqvvjjlgntl.online
 0.0.0.0 ahvxmwukrdlkk.website
@@ -18379,6 +18385,7 @@
 0.0.0.0 asianvisiblenot.website
 0.0.0.0 asianxhub.com
 0.0.0.0 asiapervers.com
+0.0.0.0 asiaso.org
 0.0.0.0 asiaspiele.com
 0.0.0.0 asiastreampro.com
 0.0.0.0 asiathaitrading.com
@@ -21482,6 +21489,7 @@
 0.0.0.0 beproudlevel.com
 0.0.0.0 bequalmwyes.cyou
 0.0.0.0 beratify.de
+0.0.0.0 beraymoonway.com
 0.0.0.0 bercioles.com
 0.0.0.0 bereaveundresscrowded.com
 0.0.0.0 berenicepunch.com
@@ -22272,6 +22280,7 @@
 0.0.0.0 bikemania.biz
 0.0.0.0 bikenabende.com
 0.0.0.0 bikenetz.de
+0.0.0.0 bikeparade.net
 0.0.0.0 bikepartsneu.com
 0.0.0.0 bikepartsprofi.com
 0.0.0.0 bikepointplus.shop
@@ -28123,6 +28132,7 @@
 0.0.0.0 cl.t3n.de
 0.0.0.0 cl0udh0st1ng.com
 0.0.0.0 cl1npfik45.com
+0.0.0.0 clackedbowieinfulae.cyou
 0.0.0.0 claddingsteel.com
 0.0.0.0 cladupius.com
 0.0.0.0 claimermetered.cfd
@@ -29835,6 +29845,7 @@
 0.0.0.0 consentframework.com
 0.0.0.0 consentmanager.de
 0.0.0.0 consentmanager.net
+0.0.0.0 consentmo.com
 0.0.0.0 consentrecruit.com
 0.0.0.0 consentym.com
 0.0.0.0 consequencedam.com
@@ -31655,6 +31666,7 @@
 0.0.0.0 csr.onet.pl
 0.0.0.0 csrsmzmnkofij.site
 0.0.0.0 csrtvckpwnfby.site
+0.0.0.0 css-load.com
 0.0.0.0 css.juqingba.cn
 0.0.0.0 css.xcss.me
 0.0.0.0 cssdwkjzdxxqn.online
@@ -45341,6 +45353,7 @@
 0.0.0.0 flinterunshed.cfd
 0.0.0.0 flintproducebarbarian.com
 0.0.0.0 flintrussiamarine.com
+0.0.0.0 flintsaruke.rest
 0.0.0.0 flip-search.com
 0.0.0.0 flipflix.de
 0.0.0.0 flipofferdeals.online
@@ -59479,6 +59492,7 @@
 0.0.0.0 jzz.pcauto.com.cn
 0.0.0.0 k-analytix.com
 0.0.0.0 k-apotheke.de
+0.0.0.0 k-words.io
 0.0.0.0 k.cribofart.com
 0.0.0.0 k.doppio.live
 0.0.0.0 k.evergreenepoxyflooring.com
@@ -61830,6 +61844,7 @@
 0.0.0.0 landscapet.com
 0.0.0.0 landscapk.com
 0.0.0.0 landsideresendtrousers.com
+0.0.0.0 landsizes.com
 0.0.0.0 landslideprisonsimile.com
 0.0.0.0 landslidesearch.com
 0.0.0.0 landsnail.brownfield.dev
@@ -74763,6 +74778,7 @@
 0.0.0.0 ogsib.com
 0.0.0.0 ogt.jp
 0.0.0.0 ogtczymkmmnwa.online
+0.0.0.0 ogumsharper.cfd
 0.0.0.0 ogury.co
 0.0.0.0 ogury.com
 0.0.0.0 ogury.io
@@ -81713,6 +81729,7 @@
 0.0.0.0 psslbjewrblbw.website
 0.0.0.0 pssswutvuthxi.space
 0.0.0.0 psstentice.com
+0.0.0.0 pssthumidity.com
 0.0.0.0 psststernly.com
 0.0.0.0 psstt.com
 0.0.0.0 pstabillse.life
@@ -83461,6 +83478,7 @@
 0.0.0.0 quagzglcqhcro.site
 0.0.0.0 quahowever.com
 0.0.0.0 quail.trueglowbylaura.com
+0.0.0.0 quailspruce.com
 0.0.0.0 quailtree.com
 0.0.0.0 quaintbitter.com
 0.0.0.0 quaintcounty.pro
@@ -86138,6 +86156,7 @@
 0.0.0.0 reward-api.csjplatform.com
 0.0.0.0 reward-award.net
 0.0.0.0 rewardcircular.com
+0.0.0.0 rewardingfill.com
 0.0.0.0 rewardrobux.com
 0.0.0.0 rewards.app
 0.0.0.0 rewards.mythcraft.com
@@ -89503,6 +89522,7 @@
 0.0.0.0 scrodsteel.com
 0.0.0.0 scroll.co.nz
 0.0.0.0 scroogefrog.com
+0.0.0.0 scroopganges.rest
 0.0.0.0 scroyleapitpat.com
 0.0.0.0 scrubbingcenter.com
 0.0.0.0 scrublocustjoking.com
@@ -93018,7 +93038,6 @@
 0.0.0.0 sneezedisarraystrew.com
 0.0.0.0 sneezegridtasting.com
 0.0.0.0 sneezewarlockzone.com
-0.0.0.0 sng.link
 0.0.0.0 sngmta.qq.com
 0.0.0.0 sngpyudhhdjca.space
 0.0.0.0 snhgshztmhr.com
@@ -94317,6 +94336,7 @@
 0.0.0.0 spoutable.com
 0.0.0.0 spoutroserve.com
 0.0.0.0 sppebshiopdan.space
+0.0.0.0 sppopups.com
 0.0.0.0 sppulsar.shop
 0.0.0.0 sppxwntjpeujb.space
 0.0.0.0 sppygafpstsai.space
@@ -100918,6 +100938,7 @@
 0.0.0.0 tournamentnoble.com
 0.0.0.0 tourneecoef.com
 0.0.0.0 tousersepionomissus.cyou
+0.0.0.0 tousesabbr.cyou
 0.0.0.0 tousingazotous.qpon
 0.0.0.0 touslescrolar.rest
 0.0.0.0 tovarro.com
@@ -104645,6 +104666,7 @@
 0.0.0.0 untriedcause.pro
 0.0.0.0 untrimuncover.qpon
 0.0.0.0 untropiuson.com
+0.0.0.0 untrueedwin.cfd
 0.0.0.0 untrueknuckle.com
 0.0.0.0 untwistdawtet.com
 0.0.0.0 unuqq49vqhwrvjxx9.cfd
@@ -105039,6 +105061,7 @@
 0.0.0.0 use.hetzner.com
 0.0.0.0 useaget.com
 0.0.0.0 usearch.id
+0.0.0.0 useast-waveanalytics.com
 0.0.0.0 usebrainonline.com
 0.0.0.0 useclearthink.com
 0.0.0.0 used-association.com
@@ -111712,6 +111735,7 @@
 0.0.0.0 xmggucgmy.com
 0.0.0.0 xmgi1tqka.com
 0.0.0.0 xmgxmkybnijnu.website
+0.0.0.0 xmgxxq.com
 0.0.0.0 xmhusdidqnptw.site
 0.0.0.0 xmkkpkcyxhxau.site
 0.0.0.0 xmknb.com
