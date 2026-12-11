@@ -18,6 +18,7 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | Source | List | License |
 | --- | --- | --- |
 | AdGuard | [15.txt](https://filters.adtidy.org/extension/chromium/filters/15.txt) | LGPL-3.0 / GPL-3.0 |
+| AdGuard | [tracking_servers.txt](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt) | GPL-3.0 |
 | AdVoid | [AdVoid.Core.txt](https://raw.githubusercontent.com/the-advoid/ad-void/refs/heads/main/AdVoid.Core.txt) | GPL-3.0-or-later |
 | BadBlock | [badblock_plus.txt](https://badblock.celenity.dev/abp/badblock_plus.txt) | GPL-3.0-or-later |
 | cbuijs/accomplist | [anti-track/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt) | GPL-3.0 |
@@ -26,6 +27,7 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Firebog | [Admiral.txt](https://v.firebog.net/hosts/Admiral.txt) | MIT |
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
+| HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
 | HaGeZi (cbuijs) | [combo/alt-suggested-mini/domains.adblock](https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/combo/alt-suggested-mini/domains.adblock) | GPL-3.0 |
 | NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | nolovia | [hosts-nolovia.txt](https://raw.githubusercontent.com/parseword/nolovia/refs/heads/master/skel/hosts-nolovia.txt) | Apache-2.0 |
