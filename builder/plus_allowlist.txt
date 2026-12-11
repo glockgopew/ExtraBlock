@@ -577,3 +577,5 @@
 ! ---- From uBlock Origin unbreak.txt (https://github.com/uBlockOrigin/uAssets), GPL-3.0: 1 entries
 @@||coral.coralproject.net^
  
+! ---- Custom entries
+@@||googleapis.com^
