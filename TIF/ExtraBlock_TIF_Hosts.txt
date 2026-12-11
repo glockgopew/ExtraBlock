@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-11 01:51:06 UTC
+# Generated: 2026-12-11 04:34:45 UTC
 # Sources merged: 38/38
 # Total domains parsed: 5,211,770
-# Total discarded (dupes, dead domains): 2,611,605
-# Remaining domains (output): 2,600,165
+# Total discarded (dupes, dead domains): 2,611,129
+# Remaining domains (output): 2,600,641
 # Format: hosts
 # License: GPL-3.0
 
@@ -22909,6 +22909,7 @@
 0.0.0.0 179-proposal-prjx.pages.dev
 0.0.0.0 179-reallocate-flare.pages.dev
 0.0.0.0 179-stonkbroker-clutchmarkets.pages.dev
+0.0.0.0 179.248.3.202.ll.sta.mana.pf
 0.0.0.0 179.43.175.22.nip.io
 0.0.0.0 1790044.com
 0.0.0.0 17901.xyz
@@ -51821,6 +51822,7 @@
 0.0.0.0 338877v.com
 0.0.0.0 338888guoji.com
 0.0.0.0 338899c.com
+0.0.0.0 3389.space
 0.0.0.0 33894.co
 0.0.0.0 3389671-coinspot.com
 0.0.0.0 338975.com
@@ -84647,6 +84649,7 @@
 0.0.0.0 636773bckfridydehoje.com
 0.0.0.0 63678986365.com
 0.0.0.0 63683.co
+0.0.0.0 6368331160.my.id
 0.0.0.0 636835-coinbase.com
 0.0.0.0 63686v.com
 0.0.0.0 63687p.com
@@ -129001,6 +129004,7 @@
 0.0.0.0 abehsain.com
 0.0.0.0 abeillenoire.ch
 0.0.0.0 abeillesjura.ch
+0.0.0.0 abeitari.sandbox.lifedesignanalysis.dev
 0.0.0.0 abejezemene16-tech.github.io
 0.0.0.0 abejiwo.com
 0.0.0.0 abejsf.help
@@ -152690,6 +152694,7 @@
 0.0.0.0 admin.verifypluscenter.xyz
 0.0.0.0 admin.verticalga.com
 0.0.0.0 admin.vipa16z.cc
+0.0.0.0 admin.vm19.ix01.xen.hk
 0.0.0.0 admin.vroomlocal.com
 0.0.0.0 admin.web3-gate.xyz
 0.0.0.0 admin.webdigital.com
@@ -167925,6 +167930,7 @@
 0.0.0.0 ahfqsz.com
 0.0.0.0 ahftkvk.shop
 0.0.0.0 ahg-benefits.org
+0.0.0.0 ahg.ykj.temp-bh.newfold-dev.site
 0.0.0.0 ahg1.co
 0.0.0.0 ahga4-1o7-j3tq-5h5jv-01122026-aa.pages.dev
 0.0.0.0 ahgasc.info
@@ -168519,6 +168525,7 @@
 0.0.0.0 ahp-japan.com
 0.0.0.0 ahp-management.com
 0.0.0.0 ahp-office.com
+0.0.0.0 ahp.fat.temp-bh.newfold-dev.site
 0.0.0.0 ahp.vyannjan.com
 0.0.0.0 ahpa.fr
 0.0.0.0 ahperwpqxs.mlczaag.presse.ci
@@ -175327,6 +175334,7 @@
 0.0.0.0 aiproiplex.org
 0.0.0.0 aiprojectinvest.net
 0.0.0.0 aiprojx.com
+0.0.0.0 aipromo.it
 0.0.0.0 aipromptbar.store
 0.0.0.0 aiprompttask.com
 0.0.0.0 aipros.top
@@ -185689,6 +185697,7 @@
 0.0.0.0 ajrobloxgfx.org
 0.0.0.0 ajrservicesng.com
 0.0.0.0 ajs-c.com
+0.0.0.0 ajs-ise2-admin-sec.azteca.tvazteca.com.mx
 0.0.0.0 ajs.co.pt
 0.0.0.0 ajs.july.cc
 0.0.0.0 ajs.sociocast.com
@@ -215365,6 +215374,7 @@
 0.0.0.0 alpha-trade-ai.top
 0.0.0.0 alpha-tradesol.com
 0.0.0.0 alpha-trustwallet.com
+0.0.0.0 alpha-us-west-2.musicmaker.kids-play.amazon.co.jp
 0.0.0.0 alpha-veda.xyz
 0.0.0.0 alpha-verasity.com
 0.0.0.0 alpha-wallet.com
@@ -215379,6 +215389,7 @@
 0.0.0.0 alpha.airsdropalerts.lol
 0.0.0.0 alpha.altlayerrewards.com
 0.0.0.0 alpha.amenotiou.com
+0.0.0.0 alpha.api.gme.prime.amazon.dev
 0.0.0.0 alpha.boostblitz.com
 0.0.0.0 alpha.com.qa
 0.0.0.0 alpha.dortoninsuranceagency.com
@@ -215397,6 +215408,7 @@
 0.0.0.0 alpha.partlcie.trade
 0.0.0.0 alpha.ppe-monitoring.com
 0.0.0.0 alpha.scalia.events
+0.0.0.0 alpha.us-west-2.api.amazonphysicalstores.com
 0.0.0.0 alpha1-01media.forum
 0.0.0.0 alpha101advisory.sbs
 0.0.0.0 alpha101code.click
@@ -251257,6 +251269,7 @@
 0.0.0.0 api.anaehler.com
 0.0.0.0 api.analyticsearch.org
 0.0.0.0 api.androidwebsys.com
+0.0.0.0 api.angmance-coo.ps.dev.editorial.dcs.devices.amazon.dev
 0.0.0.0 api.ant-mine.online
 0.0.0.0 api.anterris.com
 0.0.0.0 api.aokichina.com
@@ -251440,6 +251453,7 @@
 0.0.0.0 api.evabunt.link
 0.0.0.0 api.evdevlab.ru
 0.0.0.0 api.evoting.online
+0.0.0.0 api.express.dev.globalpayments.com
 0.0.0.0 api.ezilax.com
 0.0.0.0 api.faceb00k.25march.com
 0.0.0.0 api.fairswap.finance
@@ -251489,6 +251503,7 @@
 0.0.0.0 api.googlevv.com
 0.0.0.0 api.googlserves.com
 0.0.0.0 api.gotoallfiles.com
+0.0.0.0 api.goujiash-noh.ps.dev.editorial.dcs.devices.amazon.dev
 0.0.0.0 api.growmatik.ai
 0.0.0.0 api.gueijsyw.com
 0.0.0.0 api.halleftechnologies.com
@@ -251715,6 +251730,7 @@
 0.0.0.0 api.r0csgo.com
 0.0.0.0 api.radar-network.com
 0.0.0.0 api.raisetgb.com
+0.0.0.0 api.rajatmh-abs.ps.dev.editorial.dcs.devices.amazon.dev
 0.0.0.0 api.rastreiocorreios.com
 0.0.0.0 api.raydiumexpro.com
 0.0.0.0 api.realproheros.com
@@ -251771,6 +251787,7 @@
 0.0.0.0 api.session-telegram.org
 0.0.0.0 api.seterahdahlu.com
 0.0.0.0 api.seupwa.com.br
+0.0.0.0 api.shopify.next.govisibly.xyz
 0.0.0.0 api.shopmall168.top
 0.0.0.0 api.siasencard.co.jp-auth-screen-na.kgitjra.cn
 0.0.0.0 api.simtaru.pupr.sulbarprov.go.id
@@ -251800,6 +251817,7 @@
 0.0.0.0 api.stellars.app
 0.0.0.0 api.stg.sublink.cxops-llc.com
 0.0.0.0 api.stg.teesa.aei.gdiotsuite.com
+0.0.0.0 api.stores.guessbymarciano.guess.com
 0.0.0.0 api.strugaservices.com
 0.0.0.0 api.subiz.com.vn
 0.0.0.0 api.superset-ci.coinbase-mail.biz
@@ -251857,6 +251875,7 @@
 0.0.0.0 api.uploads.winhomesky.com
 0.0.0.0 api.uplogconfig.com
 0.0.0.0 api.upnp.top
+0.0.0.0 api.us-east-1.bellatti.readyoncall.ai2.aws.dev
 0.0.0.0 api.useriapp.com
 0.0.0.0 api.usersystem.dev.sunclient.fr
 0.0.0.0 api.utfgop.com
@@ -266039,6 +266058,8 @@
 0.0.0.0 app.v4aave.com
 0.0.0.0 app.vader-ai.xyz
 0.0.0.0 app.valartis.xyz
+0.0.0.0 app.valid.clinicalink.com
+0.0.0.0 app.validation.jp.buoysoftware.com
 0.0.0.0 app.validatorimport.com
 0.0.0.0 app.vallidao.xyz
 0.0.0.0 app.vapornodes.org
@@ -274575,6 +274596,7 @@
 0.0.0.0 approval-revoke.cash
 0.0.0.0 approval-revoke.com
 0.0.0.0 approval-santsuk.com
+0.0.0.0 approval-sv.us-east-1.mw.data-discovery.fsoufi.people.aws.dev
 0.0.0.0 approval-sync.com
 0.0.0.0 approval-trezor.io
 0.0.0.0 approval.click
@@ -302462,6 +302484,7 @@
 0.0.0.0 assets.sbogomuk.club
 0.0.0.0 assets.sec-view0nlineat0aus.info
 0.0.0.0 assets.springbot.com
+0.0.0.0 assets.stores.guessbymarciano.guess.com
 0.0.0.0 assets.tokec.im
 0.0.0.0 assets.trophee.xyz
 0.0.0.0 assets.true-fortune-uk.com
@@ -331877,6 +331900,7 @@
 0.0.0.0 auto.americansmartfinance.com
 0.0.0.0 auto.buyjp.ru.com
 0.0.0.0 auto.buyjp.shop
+0.0.0.0 auto.cdn.gamma.live.meetex.enterprise-engineering.aws.dev
 0.0.0.0 auto.chatgptown.cn
 0.0.0.0 auto.chuney.shop
 0.0.0.0 auto.coprikompatt.com
@@ -337676,6 +337700,7 @@
 0.0.0.0 avmhemenal.com
 0.0.0.0 avmhgsm.com
 0.0.0.0 avmhizliislem.com
+0.0.0.0 avmikhli.dev-dive.us-east-1.dive.inventory.pharmacy.amazon.dev
 0.0.0.0 avmkampanyasi.com
 0.0.0.0 avmkgmbrchgsblgi.ddnsgeek.com
 0.0.0.0 avmkom.xyz
@@ -347878,6 +347903,7 @@
 0.0.0.0 b2bsol.com
 0.0.0.0 b2bsolution24.com
 0.0.0.0 b2bstore.eu
+0.0.0.0 b2btest.bbva.com.uy
 0.0.0.0 b2btools.info
 0.0.0.0 b2builders.space
 0.0.0.0 b2bwi-biaaa-aaaaj-qnmdq-cai.icp0.io
@@ -376946,6 +376972,7 @@
 0.0.0.0 bchymwqcuruzjppo-dot-millinium.ey.r.appspot.com
 0.0.0.0 bci-invest.com
 0.0.0.0 bci-invest.online
+0.0.0.0 bci.ahj.temp-bh.newfold-dev.site
 0.0.0.0 bci.bond
 0.0.0.0 bci.edu.bd
 0.0.0.0 bci.events
@@ -378597,6 +378624,7 @@
 0.0.0.0 bdhujnmkp.cfd
 0.0.0.0 bdhutsiqvzvtaubh-dot-millinium.ey.r.appspot.com
 0.0.0.0 bdi-mfghs.wasmer.app
+0.0.0.0 bdi.cdc.temp-bh.newfold-dev.site
 0.0.0.0 bdi7bucket621-038.s3.au-syd.cloud-object-storage.appdomain.cloud
 0.0.0.0 bdicbanco-corp.com
 0.0.0.0 bdicbanco-groupe.com
@@ -378682,6 +378710,7 @@
 0.0.0.0 bdkysqagyxnymeou-dot-millinium.ey.r.appspot.com
 0.0.0.0 bdkzwhs.com
 0.0.0.0 bdl-covid.com
+0.0.0.0 bdl.ulo.temp-bh.newfold-dev.site
 0.0.0.0 bdl55polisi155.online
 0.0.0.0 bdl55polisi155l.online
 0.0.0.0 bdl55polisil155.online
@@ -378916,6 +378945,7 @@
 0.0.0.0 bdlyycvzdzzxbruyjentghrlmt-dot-gleowayel400503.uc.r.appspot.com
 0.0.0.0 bdm-betcasino.fr
 0.0.0.0 bdm-stag-app.vsourz.biz
+0.0.0.0 bdm.jdq.temp-bh.newfold-dev.site
 0.0.0.0 bdm.omni-signage.com
 0.0.0.0 bdm20.com
 0.0.0.0 bdm6tzk.top
@@ -379818,6 +379848,7 @@
 0.0.0.0 beacon-y1j9.vercel.app
 0.0.0.0 beacon.af
 0.0.0.0 beacon.kraynov.org
+0.0.0.0 beacon.v2.dev.l7.lilly.com
 0.0.0.0 beaconadhesives.shop
 0.0.0.0 beaconassociate.info
 0.0.0.0 beaconaureus.live
@@ -381428,6 +381459,7 @@
 0.0.0.0 bebzzstr.com
 0.0.0.0 bec-uverify.ddns.net
 0.0.0.0 bec-uverify.redirectme.net
+0.0.0.0 bec.ehb.temp-bh.newfold-dev.site
 0.0.0.0 bec06fe864.com
 0.0.0.0 bec365.net
 0.0.0.0 beca8b593bef31b5.com
@@ -395454,6 +395486,7 @@
 0.0.0.0 beta.about.daorel.ch
 0.0.0.0 beta.admin.brand.magiceden.me
 0.0.0.0 beta.apeznet.xyz
+0.0.0.0 beta.api.knowledge.advertising.amazon.dev
 0.0.0.0 beta.app.scalabs.ai
 0.0.0.0 beta.apple-mystore-parter-portal.com
 0.0.0.0 beta.approvals.helis.amazon.dev
@@ -395468,10 +395501,12 @@
 0.0.0.0 beta.christmas
 0.0.0.0 beta.ckasterz.xyz
 0.0.0.0 beta.cleavlandclinic.org
+0.0.0.0 beta.codis.eu.mataveri.amazon.dev
 0.0.0.0 beta.comconintl.com
 0.0.0.0 beta.deliveryzone.ae
 0.0.0.0 beta.devward.com
 0.0.0.0 beta.dhlafricacup.com
+0.0.0.0 beta.eu.srs-insight-service.seller-reimbursement.fba.amazon.dev
 0.0.0.0 beta.fe.srs-insight-service.seller-reimbursement.fba.amazon.dev
 0.0.0.0 beta.fliock.xyz
 0.0.0.0 beta.flockz.xyz
@@ -395479,6 +395514,7 @@
 0.0.0.0 beta.flowcardano.org
 0.0.0.0 beta.formationalstatisticesdomainnameservers3.pages.dev
 0.0.0.0 beta.get-wallet-coinbase.com
+0.0.0.0 beta.govcloudwnp.qasr.aws.dev
 0.0.0.0 beta.gulfnour.com
 0.0.0.0 beta.gururepair.com
 0.0.0.0 beta.guustav.com
@@ -395504,6 +395540,7 @@
 0.0.0.0 beta.mindignitionchannel.com
 0.0.0.0 beta.monpetitpotager.fr
 0.0.0.0 beta.mysql.race-queen-fetish.com
+0.0.0.0 beta.na.delivery-areas.last-mile.amazon.dev
 0.0.0.0 beta.nesa.digital
 0.0.0.0 beta.nesa.network
 0.0.0.0 beta.nnnnxxxx.com
@@ -427376,6 +427413,7 @@
 0.0.0.0 bitxlucky.vip
 0.0.0.0 bitxmusk.com
 0.0.0.0 bitxnax.com
+0.0.0.0 bitxneo.com
 0.0.0.0 bitxofxoption.com
 0.0.0.0 bitxoin.org
 0.0.0.0 bitxol.com
@@ -446402,6 +446440,7 @@
 0.0.0.0 bmo.gr.com
 0.0.0.0 bmo.homestationapp.com
 0.0.0.0 bmo.tfcum.com
+0.0.0.0 bmo.ztc.temp-bh.newfold-dev.site
 0.0.0.0 bmo1-account.estiloinsano.com
 0.0.0.0 bmo1-center.com
 0.0.0.0 bmo1-onlinebanking.com
@@ -446567,6 +446606,7 @@
 0.0.0.0 bms.coinbasesabms.cc
 0.0.0.0 bms.colnbaseopu.com
 0.0.0.0 bms.electroweb.in
+0.0.0.0 bms.jdq.temp-bh.newfold-dev.site
 0.0.0.0 bms.shwesu.me
 0.0.0.0 bms.vectororg.com
 0.0.0.0 bmsabahlaricll.com
@@ -448521,6 +448561,7 @@
 0.0.0.0 bnc.beefyapp.cfd
 0.0.0.0 bnc.beefyapp.sbs
 0.0.0.0 bnc.beefyhub.lat
+0.0.0.0 bnc.ear.temp-bh.newfold-dev.site
 0.0.0.0 bnc.gurukulkalyan.com
 0.0.0.0 bnc.klkhds.click
 0.0.0.0 bnc.services
@@ -460173,6 +460214,7 @@
 0.0.0.0 bordscan.com
 0.0.0.0 borduncloud.digital
 0.0.0.0 borduurstudioijmuiden.com
+0.0.0.0 bore-coil.123ddns.com
 0.0.0.0 bore-dape-yachtklub.online
 0.0.0.0 bore-ska.cc
 0.0.0.0 bore.pub
@@ -461227,6 +461269,7 @@
 0.0.0.0 bos-onboarding.co.uk
 0.0.0.0 bos-rolling.space
 0.0.0.0 bos.chriskendall.media
+0.0.0.0 bos.kzg.temp-bh.newfold-dev.site
 0.0.0.0 bos.loniluekegerman.com
 0.0.0.0 bos.webserver5.com
 0.0.0.0 bos138.net
@@ -499732,6 +499775,7 @@
 0.0.0.0 byoutique.com
 0.0.0.0 byowner.fr
 0.0.0.0 byozmenstone.com
+0.0.0.0 byp.ljd.temp-bh.newfold-dev.site
 0.0.0.0 bypass.cn
 0.0.0.0 bypass.m0nad.cfd
 0.0.0.0 bypass.xyz
@@ -500303,6 +500347,7 @@
 0.0.0.0 byuunmlcel.net
 0.0.0.0 byuyozlj.sbs
 0.0.0.0 byuzx1408.com
+0.0.0.0 byv.ehb.temp-bh.newfold-dev.site
 0.0.0.0 byv1zxqa4a.pages.dev
 0.0.0.0 byvaza.com
 0.0.0.0 byvcceltl.com
@@ -504555,6 +504600,7 @@
 0.0.0.0 cabybobo.network
 0.0.0.0 cabycbsvzwuhzsrn-dot-millinium.ey.r.appspot.com
 0.0.0.0 cac.landsagenciaweb.com.br
+0.0.0.0 cac.mjt.temp-bh.newfold-dev.site
 0.0.0.0 cac.programtts.top
 0.0.0.0 cac01a.garden
 0.0.0.0 cac48bddec.com
@@ -531523,6 +531569,7 @@
 0.0.0.0 cc-anglican.org
 0.0.0.0 cc-annualreturn.com
 0.0.0.0 cc-aprovado.vercel.app
+0.0.0.0 cc-atpam-notprod-1.np.internal.core.homeoffice.gov.uk
 0.0.0.0 cc-attivazione.com
 0.0.0.0 cc-bian.com.cn
 0.0.0.0 cc-binance-bh.cn
@@ -531571,6 +531618,7 @@
 0.0.0.0 cc-okx.net.cn
 0.0.0.0 cc-okx.sh.cn
 0.0.0.0 cc-paysbilurien.fr
+0.0.0.0 cc-pmppoc-notprod-1.np.internal.core.homeoffice.gov.uk
 0.0.0.0 cc-poolz.com
 0.0.0.0 cc-ragetrade.com
 0.0.0.0 cc-regionbeaujeu.fr
@@ -531578,6 +531626,7 @@
 0.0.0.0 cc-security-inc.email
 0.0.0.0 cc-shopyy.com
 0.0.0.0 cc-slon3.ru
+0.0.0.0 cc-spcr-notprod-1.np.internal.core.homeoffice.gov.uk
 0.0.0.0 cc-suiwallet.teachable.com
 0.0.0.0 cc-trust.org
 0.0.0.0 cc-ubrr.ru
@@ -534233,6 +534282,7 @@
 0.0.0.0 cdn.sweep-spin.com
 0.0.0.0 cdn.sys-update.online
 0.0.0.0 cdn.teachable.com
+0.0.0.0 cdn.test-ems.enity.io
 0.0.0.0 cdn.tkeswain-cdn2.cc
 0.0.0.0 cdn.trackcycle.vip
 0.0.0.0 cdn.traost.com
@@ -534606,6 +534656,8 @@
 0.0.0.0 cdpsaver.com
 0.0.0.0 cdpsmn.top
 0.0.0.0 cdpzeyeaqroimjos-dot-millinium.ey.r.appspot.com
+0.0.0.0 cdq-presign-dev.dq.cp.collibra.dev
+0.0.0.0 cdq-serverless-dev.dq.cp.collibra.dev
 0.0.0.0 cdq-standalone-fips-dev.dq.cp.collibra.dev
 0.0.0.0 cdq.addictgirl.site
 0.0.0.0 cdqawrqakkagczql-dot-millinium.ey.r.appspot.com
@@ -543971,6 +544023,7 @@
 0.0.0.0 cfx-airdrop.com
 0.0.0.0 cfx-fin.com
 0.0.0.0 cfx-re.org
+0.0.0.0 cfx.ehb.temp-bh.newfold-dev.site
 0.0.0.0 cfxaplkxinyaibxch.net
 0.0.0.0 cfxd.co.uk
 0.0.0.0 cfxd3omk5uitu80hvkb9x1h2l3ud2wzex5sf27-cg1108s.vercel.app
@@ -544274,6 +544327,7 @@
 0.0.0.0 cgmjlo.asia
 0.0.0.0 cgmprqbpjo.com
 0.0.0.0 cgmsde.com
+0.0.0.0 cgn.lka.temp-bh.newfold-dev.site
 0.0.0.0 cgn.overdezuki.fun
 0.0.0.0 cgna.shop
 0.0.0.0 cgnacha.com
@@ -550757,6 +550811,7 @@
 0.0.0.0 chat.chaturbate.lu
 0.0.0.0 chat.checkmygame.live
 0.0.0.0 chat.chrischro.me
+0.0.0.0 chat.conncen.test.ic1.statefarm
 0.0.0.0 chat.consensys-solutions.net
 0.0.0.0 chat.consultation.com.im
 0.0.0.0 chat.coujidan1.pp.ua
@@ -585199,6 +585254,7 @@
 0.0.0.0 clalmzircult.com
 0.0.0.0 clalnim.network
 0.0.0.0 clamadisim.autos
+0.0.0.0 clamav.tools.dawinci.com
 0.0.0.0 clambatlas.digital
 0.0.0.0 clamdapp.pages.dev
 0.0.0.0 clamdeeep.info
@@ -588108,6 +588164,7 @@
 0.0.0.0 cli-whatsapp-soap.xyz
 0.0.0.0 cli.bz
 0.0.0.0 cli.re
+0.0.0.0 cli.ylz.temp-bh.newfold-dev.site
 0.0.0.0 cli06l4i.top
 0.0.0.0 cli115.ultrawhats.com.br
 0.0.0.0 cliaim-stakenftpro.firebaseapp.com
@@ -597104,6 +597161,7 @@
 0.0.0.0 cnp-makimono-premint.xyz
 0.0.0.0 cnp-okx.com.cn
 0.0.0.0 cnp-opensea.revoke.jp
+0.0.0.0 cnp.drp.temp-bh.newfold-dev.site
 0.0.0.0 cnp.learn.com
 0.0.0.0 cnp.wl-nft.xyz
 0.0.0.0 cnpaam.info
@@ -598192,6 +598250,7 @@
 0.0.0.0 coazoa.com
 0.0.0.0 coazuv08.top
 0.0.0.0 cob-bacegsignin.gitbook.io
+0.0.0.0 cob.rnx.temp-bh.newfold-dev.site
 0.0.0.0 coba-aktualisierung.com
 0.0.0.0 coba-lagii.tk
 0.0.0.0 coba-office.com
@@ -625260,6 +625319,7 @@
 0.0.0.0 com-markets.net
 0.0.0.0 com-master.cn
 0.0.0.0 com-matrix.shop
+0.0.0.0 com-maxis.my.id
 0.0.0.0 com-maxis.shop
 0.0.0.0 com-mb.info
 0.0.0.0 com-mbduhg.top
@@ -641398,6 +641458,7 @@
 0.0.0.0 connexion-bnc.ca
 0.0.0.0 connexion-bnc.com
 0.0.0.0 connexion-bnc.info
+0.0.0.0 connexion-bnpparibas.fr
 0.0.0.0 connexion-boursorama.fr
 0.0.0.0 connexion-chainbnb-network.com
 0.0.0.0 connexion-coinbase.com
@@ -646606,6 +646667,7 @@
 0.0.0.0 coolkid98.ddns.net
 0.0.0.0 coolkidswalk.xyz
 0.0.0.0 coollab.digital
+0.0.0.0 coollab.vistec.ac.th
 0.0.0.0 coollab53.shop
 0.0.0.0 coollanguage.com
 0.0.0.0 coolleccttwalllet.gitbook.io
@@ -652330,7 +652392,6 @@
 0.0.0.0 cosmos-atom-mixer.com
 0.0.0.0 cosmos-blockchain.network
 0.0.0.0 cosmos-drop.net
-0.0.0.0 cosmos-estagio.stg.mpt.mp.br
 0.0.0.0 cosmos-event.live
 0.0.0.0 cosmos-event.network
 0.0.0.0 cosmos-giveaway.online
@@ -684718,6 +684779,7 @@
 0.0.0.0 cylwex.com
 0.0.0.0 cylx.cc
 0.0.0.0 cym-line.com
+0.0.0.0 cym.fat.temp-bh.newfold-dev.site
 0.0.0.0 cym.pe
 0.0.0.0 cymaespace.click
 0.0.0.0 cymage-media.com
@@ -702925,6 +702987,7 @@
 0.0.0.0 data-volfed.firebaseapp.com
 0.0.0.0 data-volfed.web.app
 0.0.0.0 data-walletconnect.com
+0.0.0.0 data-webwatcherdata-alb-1451089636.us-west-2.elb.amazonaws.com
 0.0.0.0 data-whatsapp.com.ph
 0.0.0.0 data-whatsapp.hk.cn
 0.0.0.0 data-whatssapp.hl.cn
@@ -705181,6 +705244,7 @@
 0.0.0.0 davinci-gniezno.mom
 0.0.0.0 davinci-jeremie.crypto-list.org
 0.0.0.0 davinci-presale.com
+0.0.0.0 davinci-project.info
 0.0.0.0 davinci-resolve-is-free.com
 0.0.0.0 davinci-resolve.co.com
 0.0.0.0 davinci-resolve.org
@@ -708543,6 +708607,7 @@
 0.0.0.0 ddntoutlet.info
 0.0.0.0 ddnweb3.com
 0.0.0.0 ddo-google.com.cn
+0.0.0.0 ddo.jno.temp-bh.newfold-dev.site
 0.0.0.0 ddobnajanu.club
 0.0.0.0 ddoborguild.com
 0.0.0.0 ddocexulldld.online
@@ -735341,6 +735406,8 @@
 0.0.0.0 dev--my-new-project.durathermcure.autocode.gg
 0.0.0.0 dev--my-new-project.nipenanwr.autocode.gg
 0.0.0.0 dev--my-new-project.wozamoya.autocode.gg
+0.0.0.0 dev-01.ai.external.identra.ai
+0.0.0.0 dev-01.api.external.identra.ai
 0.0.0.0 dev-1.extracarryindining.com
 0.0.0.0 dev-24.ru
 0.0.0.0 dev-360cyber.click
@@ -735669,6 +735736,7 @@
 0.0.0.0 dev.api.cal.ukpbj.codelogic.id
 0.0.0.0 dev.api.deebcorealestate.com
 0.0.0.0 dev.api.hsbc-tradebanking-support-us.ph
+0.0.0.0 dev.api.misterrestaurant.io
 0.0.0.0 dev.api.mtacp.info
 0.0.0.0 dev.api.raccoonsearch.com
 0.0.0.0 dev.api.theraptorproject.com
@@ -735703,6 +735771,7 @@
 0.0.0.0 dev.blastfurnace.com.au
 0.0.0.0 dev.bluebirdsfx.com
 0.0.0.0 dev.bobkwan.com
+0.0.0.0 dev.boi.dtcros.com
 0.0.0.0 dev.bokingcodubai.webflow.io
 0.0.0.0 dev.briansk.trade-house.ru
 0.0.0.0 dev.brokercoinbase.us
@@ -735903,6 +735972,7 @@
 0.0.0.0 dev.parcelforcedeliveryservice.com
 0.0.0.0 dev.planetdruck.de
 0.0.0.0 dev.platform.proveint.com
+0.0.0.0 dev.playlist-generator.fr.umgapps.com
 0.0.0.0 dev.portal.islamhorizon.com
 0.0.0.0 dev.pproton-vpn.com
 0.0.0.0 dev.preview.race-queen-fetish.com
@@ -735988,6 +736058,7 @@
 0.0.0.0 dev.verifications-coinbase.com
 0.0.0.0 dev.vessel.elxa.io
 0.0.0.0 dev.visualize-staging.race-queen-fetish.com
+0.0.0.0 dev.waterinsight.openveda.cloud
 0.0.0.0 dev.webarq.net
 0.0.0.0 dev.weblogies.tech
 0.0.0.0 dev.websiteexperts.com
@@ -736383,6 +736454,7 @@
 0.0.0.0 develop-whatsapp.com.cn
 0.0.0.0 develop.admin.sellia.ai
 0.0.0.0 develop.am
+0.0.0.0 develop.api-opedxpf.masterscope.jp
 0.0.0.0 develop.com.mx
 0.0.0.0 develop.danielscohen.me
 0.0.0.0 develop.ecoind.ro
@@ -783741,6 +783813,7 @@
 0.0.0.0 dpdlocaxs.top
 0.0.0.0 dpdlocaxt.shop
 0.0.0.0 dpdlocaya.shop
+0.0.0.0 dpdlocayc.shop
 0.0.0.0 dpdlocayd.shop
 0.0.0.0 dpdlocaye.autos
 0.0.0.0 dpdlocaye.cyou
@@ -801014,6 +801087,7 @@
 0.0.0.0 dyuwroehgd.xyz
 0.0.0.0 dyv-info-kaiyun.com
 0.0.0.0 dyv.ehb.temp-bh.newfold-dev.site
+0.0.0.0 dyv.ljd.temp-bh.newfold-dev.site
 0.0.0.0 dyv2.cc
 0.0.0.0 dyvck35.top
 0.0.0.0 dyvemd3q.cc
@@ -811036,6 +811110,7 @@
 0.0.0.0 eadalettc.org
 0.0.0.0 eadapt.life
 0.0.0.0 eadaptx.life
+0.0.0.0 eadb5409-76bc-4a0a-a0f9-7d3d38eecd8a-com.oha.ear.temp-bh.newfold-dev.site
 0.0.0.0 eadblock.com
 0.0.0.0 eadcorretorainvesting.com
 0.0.0.0 eaddly.club
@@ -817524,6 +817599,7 @@
 0.0.0.0 ecareer.sunrisestudy.com
 0.0.0.0 ecareerflare.pages.dev
 0.0.0.0 ecarge.com
+0.0.0.0 ecaripiuw.my.id
 0.0.0.0 ecarriedandwh.com
 0.0.0.0 ecarship.net
 0.0.0.0 ecarte-actualisations.com
@@ -850234,6 +850310,7 @@
 0.0.0.0 en.nexusfreights.com
 0.0.0.0 en.nodetotal.com
 0.0.0.0 en.noralinexus.shop
+0.0.0.0 en.notiandfolk.com.au
 0.0.0.0 en.novaspringsave.pro
 0.0.0.0 en.onlineanimalclinic.com
 0.0.0.0 en.palando.store
@@ -855114,6 +855191,7 @@
 0.0.0.0 enn-trezor-live-cdn.typedream.app
 0.0.0.0 enn-trust-wallet.pages.dev
 0.0.0.0 enn.aralikyilsonubasvurulari-prokampanyasi.com
+0.0.0.0 enn.fgw.temp-bh.newfold-dev.site
 0.0.0.0 ennachocolate.mom
 0.0.0.0 ennaeir.icu
 0.0.0.0 ennamehost.xyz
@@ -879426,6 +879504,7 @@
 0.0.0.0 etlwithssis.pro
 0.0.0.0 etm-4434.click
 0.0.0.0 etm-tietze.com
+0.0.0.0 etm.ljd.temp-bh.newfold-dev.site
 0.0.0.0 etmal-marine-prime.base44.app
 0.0.0.0 etmal-marine.base44.app
 0.0.0.0 etmaltwdheu.store
@@ -882095,6 +882174,7 @@
 0.0.0.0 eureka.autos
 0.0.0.0 eureka007.tk
 0.0.0.0 eurekaconsultants.co.ke
+0.0.0.0 eurekacreekbrahmans.com.au
 0.0.0.0 eurekaforbes-k.com
 0.0.0.0 eurekaledger.xyz
 0.0.0.0 eurekalogistics.co.id
@@ -882888,6 +882968,7 @@
 0.0.0.0 eusportsequipment.com
 0.0.0.0 euspsv.link
 0.0.0.0 eustachuspyotr.zapto.org
+0.0.0.0 eustat9.kasm.cursosdedesarrollo.com
 0.0.0.0 eustylejssync.appspot.com
 0.0.0.0 eusuchian.com
 0.0.0.0 eusveti.com
@@ -903143,6 +903224,7 @@
 0.0.0.0 ezhzxywnitjrudyxhdfcuvotob-dot-gloff849483.uk.r.appspot.com
 0.0.0.0 ezi-koapteka.pl
 0.0.0.0 ezi-trade.com
+0.0.0.0 ezi.ljd.temp-bh.newfold-dev.site
 0.0.0.0 ezi3epp.cc
 0.0.0.0 ezi88.locker
 0.0.0.0 ezicbu-82k3-yyqqiq-vao1d.pages.dev
@@ -919459,6 +919541,7 @@
 0.0.0.0 fastslots-casino.fr
 0.0.0.0 fastslots-casino1.com
 0.0.0.0 fastslots-enligne.fr
+0.0.0.0 fastslots-france.fr
 0.0.0.0 fastslots-france.org
 0.0.0.0 fastslots.mobi
 0.0.0.0 fastslots1.fr
@@ -929714,6 +929797,7 @@
 0.0.0.0 fenzoria.com
 0.0.0.0 fenzy.pl
 0.0.0.0 feo-verse.xyz
+0.0.0.0 feo.msz.temp-bh.newfold-dev.site
 0.0.0.0 feodal.bounceme.net
 0.0.0.0 feodax.com
 0.0.0.0 feodba.life
@@ -931174,6 +931258,7 @@
 0.0.0.0 fetx.shop
 0.0.0.0 fetxhr5s9gnrxm.pages.dev
 0.0.0.0 fetyemcangezdence.site
+0.0.0.0 feu.ehb.temp-bh.newfold-dev.site
 0.0.0.0 feu0.cc
 0.0.0.0 feuageepitoke.com
 0.0.0.0 feuchtigkeits.de
@@ -931466,6 +931551,7 @@
 0.0.0.0 fey.claims
 0.0.0.0 fey.com.au
 0.0.0.0 fey.cpajan.top
+0.0.0.0 fey.msz.temp-bh.newfold-dev.site
 0.0.0.0 fey71he01.help
 0.0.0.0 feyadoma.ru
 0.0.0.0 feyapmekanik.com
@@ -932584,6 +932670,7 @@
 0.0.0.0 ffwfda.click
 0.0.0.0 ffwin-01.com
 0.0.0.0 ffworkout.com
+0.0.0.0 ffx.fat.temp-bh.newfold-dev.site
 0.0.0.0 ffx6t82j.storage.googleapis.com
 0.0.0.0 ffxahun.dns.army
 0.0.0.0 ffxbit.top
@@ -932726,6 +932813,7 @@
 0.0.0.0 fgcxvvv.mypi.co
 0.0.0.0 fgcz.net
 0.0.0.0 fgd-9de.pages.dev
+0.0.0.0 fgd.ehb.temp-bh.newfold-dev.site
 0.0.0.0 fgdbciea.click
 0.0.0.0 fgdbip.dermals.org
 0.0.0.0 fgdcvedf.ddns.net
@@ -994548,6 +994636,7 @@
 0.0.0.0 fw-static.nashbashracing.org
 0.0.0.0 fw-whats-app.com.cn
 0.0.0.0 fw-ydc-whatsapp.com.cn
+0.0.0.0 fw.lab-08.labs.mpic.de
 0.0.0.0 fw.nroplus.top
 0.0.0.0 fw.rnbt.id.au
 0.0.0.0 fw.seala.top
@@ -1003365,13 +1003454,24 @@
 0.0.0.0 gamma.alexplorer.atx.tax.a2z.com
 0.0.0.0 gamma.ametrine.plexus.kuiper.amazon.dev
 0.0.0.0 gamma.ap-east-1.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.ap-northeast-1.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-northeast-2.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.ap-northeast-3.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-south-1.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.ap-south-2.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-southeast-2.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-southeast-3.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.api.ice.fintech.amazon.dev
 0.0.0.0 gamma.api.knowledge.advertising.amazon.dev
+0.0.0.0 gamma.ca-west-1.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.eu-central-2.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.evals.ads-agent.ads.amazon.dev
 0.0.0.0 gamma.gift
+0.0.0.0 gamma.sa-east-1.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.sietch.mentat.nae.aws.dev
+0.0.0.0 gamma.us-east-1.genesis.aws.dev
+0.0.0.0 gamma.us-east-1.label-engine.pharmacy-lite.pharmacy.amazon.dev
+0.0.0.0 gamma.us-east-1.permissions.taxpayments.amazon.dev
 0.0.0.0 gamma101c-ore.buzz
 0.0.0.0 gamma101consulting.click
 0.0.0.0 gamma101core.click
@@ -1010251,6 +1010351,7 @@
 0.0.0.0 gateway.pinata.cloud
 0.0.0.0 gateway.qumquat.vip
 0.0.0.0 gateway.reclwoodbank.co.uk
+0.0.0.0 gateway.sahanau-was.dev.genesis-primitives.aws.dev
 0.0.0.0 gateway.tenderly.co
 0.0.0.0 gateway.twitter-events22.com
 0.0.0.0 gateway001kir.com
@@ -1038964,6 +1039065,7 @@
 0.0.0.0 glb-neweventcampaignschecking.net
 0.0.0.0 glb-ramazankampanyan.net
 0.0.0.0 glb-ramazankampanyasi.net
+0.0.0.0 glb-stg-people.epm-dce.projects.epam.com
 0.0.0.0 glbal-exchangeuae.shop
 0.0.0.0 glbal-sizinicinfirsatlaribizden.com
 0.0.0.0 glbalcekilisfirsatisizlerle.life
@@ -1043748,6 +1043850,7 @@
 0.0.0.0 gmn-logn.godaddysites.com
 0.0.0.0 gmn.952155.xyz
 0.0.0.0 gmn.dvrcam.info
+0.0.0.0 gmn.htd.temp-bh.newfold-dev.site
 0.0.0.0 gmn.stuinx.eu.org
 0.0.0.0 gmn4b1d.github.io
 0.0.0.0 gmnafbukzqcztidzphsmzkfjhy-dot-gloff849483.uk.r.appspot.com
@@ -1044327,6 +1044430,7 @@
 0.0.0.0 gmyzb.cn
 0.0.0.0 gmyzov.asia
 0.0.0.0 gmz.cc
+0.0.0.0 gmz.rim.temp-bh.newfold-dev.site
 0.0.0.0 gmza.top
 0.0.0.0 gmzdaily.com
 0.0.0.0 gmzgb.cn
@@ -1044619,6 +1044723,7 @@
 0.0.0.0 gnhtv.blogspot.fi
 0.0.0.0 gnhxtda.musicbuy.club
 0.0.0.0 gnhxtda.spaintell.club
+0.0.0.0 gni.fat.temp-bh.newfold-dev.site
 0.0.0.0 gniakk.asia
 0.0.0.0 gnibba.de
 0.0.0.0 gnicekilis.net
@@ -1048345,6 +1048450,7 @@
 0.0.0.0 gold-spinia-casino.fr
 0.0.0.0 gold-spinia.fr
 0.0.0.0 gold-spiniacasino.fr
+0.0.0.0 gold-spins.fr
 0.0.0.0 gold-standard.top
 0.0.0.0 gold-star-4m.public-shoot.in.net
 0.0.0.0 gold-stargate.com
@@ -1048381,6 +1048487,7 @@
 0.0.0.0 gold.goldflowpath.de
 0.0.0.0 gold.kyo-ka.shop
 0.0.0.0 gold.misoya.shop
+0.0.0.0 gold.no.openpos.tech
 0.0.0.0 gold.ooguy.com
 0.0.0.0 gold.stonegoldmoonmotion.de
 0.0.0.0 gold.to
@@ -1059149,6 +1059256,7 @@
 0.0.0.0 gov.nfkspwgha.qpon
 0.0.0.0 gov.nic-in.com
 0.0.0.0 gov.nigreyjcg.bond
+0.0.0.0 gov.np.webproxy.to
 0.0.0.0 gov.onemotorlng.cc
 0.0.0.0 gov.onemotoryng.cc
 0.0.0.0 gov.onl
@@ -1063610,6 +1063718,7 @@
 0.0.0.0 gqvcoin.com
 0.0.0.0 gqvdz.playmean.club
 0.0.0.0 gqw-wetfw-wefgw-ewgfr.space
+0.0.0.0 gqw.ehb.temp-bh.newfold-dev.site
 0.0.0.0 gqw1x.top
 0.0.0.0 gqwbaymuwxnokpyixkmqbkksep-dot-gl9393jan.uk.r.appspot.com
 0.0.0.0 gqwdbar.com
@@ -1075379,6 +1075488,7 @@
 0.0.0.0 gsbvka.click-heree.my.id
 0.0.0.0 gsbyyq.com
 0.0.0.0 gsc-outlet.com
+0.0.0.0 gsc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 gsc.gr
 0.0.0.0 gscamilo.xyz
 0.0.0.0 gscarceai.top
@@ -1075438,6 +1075548,7 @@
 0.0.0.0 gsdsjckmambgueoy-dot-millinium.ey.r.appspot.com
 0.0.0.0 gsdtechnology.net
 0.0.0.0 gsdv.toysin.sbs
+0.0.0.0 gse.msz.temp-bh.newfold-dev.site
 0.0.0.0 gsearch.io
 0.0.0.0 gsearch.mobi
 0.0.0.0 gsearch4you.com
@@ -1075578,6 +1075689,7 @@
 0.0.0.0 gsjxycs.com
 0.0.0.0 gsjygm.com
 0.0.0.0 gsk-ch.com
+0.0.0.0 gsk.npv.temp-bh.newfold-dev.site
 0.0.0.0 gsk160906.github.io
 0.0.0.0 gsk801201hh.com
 0.0.0.0 gskdk.com
@@ -1076506,6 +1076618,7 @@
 0.0.0.0 gtcwc.cfd
 0.0.0.0 gtcxtaitqbkbcavf-dot-millinium.ey.r.appspot.com
 0.0.0.0 gtczr.monkeygold.shop
+0.0.0.0 gtd.msz.temp-bh.newfold-dev.site
 0.0.0.0 gtdban.net
 0.0.0.0 gtdbwktagbrjvbuc-dot-millinium.ey.r.appspot.com
 0.0.0.0 gtdcredit.fr
@@ -1087679,6 +1087792,8 @@
 0.0.0.0 h2.etox.click
 0.0.0.0 h2.farm777slot.com
 0.0.0.0 h2.gotriphotel.com
+0.0.0.0 h2.ipv4.badbots.incaptest.co
+0.0.0.0 h2.ipv6.badbots.incaptest.co
 0.0.0.0 h2.onlineautao.ink
 0.0.0.0 h2.sdvu.click
 0.0.0.0 h2.spendex.click
@@ -1099060,6 +1099175,7 @@
 0.0.0.0 haooss.com
 0.0.0.0 haopasar.com
 0.0.0.0 haopex.com
+0.0.0.0 haopool.com
 0.0.0.0 haoppmof.com
 0.0.0.0 haoqi.one
 0.0.0.0 haoqiebike.de
@@ -1106794,6 +1106910,7 @@
 0.0.0.0 hcfq.kidsself.club
 0.0.0.0 hcfqothpwixryvmv-dot-millinium.ey.r.appspot.com
 0.0.0.0 hcftttsropde.space
+0.0.0.0 hcg.fat.temp-bh.newfold-dev.site
 0.0.0.0 hcg.hwi.temp-bh.newfold-dev.site
 0.0.0.0 hcg8eb7vw.top
 0.0.0.0 hcga-p1mk-t.firebaseapp.com
@@ -1118802,6 +1118919,7 @@
 0.0.0.0 help.copyrightsupporters.com
 0.0.0.0 help.core-whatapps.com
 0.0.0.0 help.cpcontacts.ingenova.com.au
+0.0.0.0 help.desk.comoacqua.it
 0.0.0.0 help.dexfix.io
 0.0.0.0 help.eigendlayer.xyz
 0.0.0.0 help.emerrge.com
@@ -1119267,6 +1119385,7 @@
 0.0.0.0 helpdesk-abv.weebly.com
 0.0.0.0 helpdesk-access-manages.pages.dev
 0.0.0.0 helpdesk-access.com
+0.0.0.0 helpdesk-agentic-ai-lb-e1.est.k8s.prod.search.aws.spctrm.net
 0.0.0.0 helpdesk-agentic-ai-lb-e2.est.k8s.prod.search.aws.spctrm.net
 0.0.0.0 helpdesk-alert.co
 0.0.0.0 helpdesk-amazon.co.jp-verifyaccount-online-itservice.mhbvadhuvar.com
@@ -1130686,6 +1130805,7 @@
 0.0.0.0 hgszxsorgulama.online
 0.0.0.0 hgszyuklemzi.co.vu
 0.0.0.0 hgszzleriniz.com
+0.0.0.0 hgt.fex.temp-bh.newfold-dev.site
 0.0.0.0 hgtbluegrass.com
 0.0.0.0 hgtesting.net
 0.0.0.0 hgtfcf.blogspot.ba
@@ -1143510,6 +1143630,7 @@
 0.0.0.0 hogysw.top
 0.0.0.0 hogzfs13.top
 0.0.0.0 hoh-homecare.com
+0.0.0.0 hoh1.ead.net0.com
 0.0.0.0 hoh2u.cc
 0.0.0.0 hoh2u.space
 0.0.0.0 hohadaaisu.com
@@ -1152035,6 +1152156,7 @@
 0.0.0.0 hopeswithin.de
 0.0.0.0 hopetherapy10.wixsite.com
 0.0.0.0 hopeungear.com
+0.0.0.0 hopevalleygardencentre.dashboard.easitill.co.uk
 0.0.0.0 hopevaultfinance.com
 0.0.0.0 hopevolunteer.org
 0.0.0.0 hopewellfishandgame.club
@@ -1161273,6 +1161395,7 @@
 0.0.0.0 htc-com-x.square.site
 0.0.0.0 htc-sales.com
 0.0.0.0 htc-sante-versailles.fr
+0.0.0.0 htc.qxe.temp-bh.newfold-dev.site
 0.0.0.0 htc2025.com
 0.0.0.0 htcaddicts.com
 0.0.0.0 htcartstudio.com
@@ -1161373,6 +1161496,7 @@
 0.0.0.0 htfxgo.com
 0.0.0.0 htfxk.com
 0.0.0.0 htfxo.net
+0.0.0.0 htg.ehb.temp-bh.newfold-dev.site
 0.0.0.0 htgdgj.com
 0.0.0.0 htgedm.info
 0.0.0.0 htggxjig.click
@@ -1161392,6 +1161516,7 @@
 0.0.0.0 hth-win-live.com.cn
 0.0.0.0 hth.com
 0.0.0.0 hth.ink
+0.0.0.0 hth.kfj.temp-bh.newfold-dev.site
 0.0.0.0 hth1g.mangaadsnetwork.pics
 0.0.0.0 hth259.it
 0.0.0.0 hth268.cn
@@ -1161659,6 +1161784,7 @@
 0.0.0.0 htqufgrthipuzjau-dot-millinium.ey.r.appspot.com
 0.0.0.0 htqx-mu9hg-aqhpz-rfjaw-paoe.pages.dev
 0.0.0.0 htr-fdsw.wasmer.app
+0.0.0.0 htr.ces.temp-bh.newfold-dev.site
 0.0.0.0 htr001.pages.dev
 0.0.0.0 htrackallpackages.com
 0.0.0.0 htrackerpackages.com
@@ -1167890,6 +1168016,7 @@
 0.0.0.0 huwek.eventsinindonesia.com.68-183-233-188.cprapid.com
 0.0.0.0 huwemnkhus.com
 0.0.0.0 huwenosuexholdings.click
+0.0.0.0 huwenxih.us-east-1.test.tundra.dcf.aws.dev
 0.0.0.0 huwex.com
 0.0.0.0 huwie.cn
 0.0.0.0 huwjk.xyz
@@ -1168828,6 +1168955,7 @@
 0.0.0.0 hwxzolz.com
 0.0.0.0 hwy.jhyxdtbm.bond
 0.0.0.0 hwy.pages.dev
+0.0.0.0 hwy.qxs.temp-bh.newfold-dev.site
 0.0.0.0 hwy35and115.ca
 0.0.0.0 hwy407etr.com
 0.0.0.0 hwyey663.weebly.com
@@ -1168888,6 +1169016,7 @@
 0.0.0.0 hxasyklemzxcsa.net
 0.0.0.0 hxaxbyaq.xyz
 0.0.0.0 hxazhhxmycyldpur-dot-millinium.ey.r.appspot.com
+0.0.0.0 hxb.jdq.temp-bh.newfold-dev.site
 0.0.0.0 hxb5h9tjk1a6xq6xwsnt7u1.site
 0.0.0.0 hxb9tj2faxq6gxx7w.site
 0.0.0.0 hxb9tj2faxq6gxx7wsnt7l.site
@@ -1168963,6 +1169092,7 @@
 0.0.0.0 hxfqywciqpog.in
 0.0.0.0 hxfvuiyoiug.b-cdn.net
 0.0.0.0 hxfxzf.info
+0.0.0.0 hxg.ehb.temp-bh.newfold-dev.site
 0.0.0.0 hxgcsodemelermm.net
 0.0.0.0 hxgcsportsilex.net
 0.0.0.0 hxgdrfhfttgovgus-dot-millinium.ey.r.appspot.com
@@ -1169151,6 +1169281,7 @@
 0.0.0.0 hxlucb.asia
 0.0.0.0 hxlyxw.com
 0.0.0.0 hxlzxgecxxsgxt.net
+0.0.0.0 hxm.ehb.temp-bh.newfold-dev.site
 0.0.0.0 hxmbzody.com
 0.0.0.0 hxmgzczljsp.com
 0.0.0.0 hxmhcjmvgqqjbdp166.cn
@@ -1177972,6 +1178103,7 @@
 0.0.0.0 iam.ch
 0.0.0.0 iam.coca-colabottlingco.us
 0.0.0.0 iam.dev.optuminsightplatform.com
+0.0.0.0 iam.ers.chifen.people.amazon.dev
 0.0.0.0 iam.in-timocom.com
 0.0.0.0 iam.redirectme.net
 0.0.0.0 iam.ru.net
@@ -1189607,6 +1189739,7 @@
 0.0.0.0 iievietnam.org
 0.0.0.0 iiey.fr
 0.0.0.0 iieye.cc
+0.0.0.0 iif.ear.temp-bh.newfold-dev.site
 0.0.0.0 iifbtk.cc
 0.0.0.0 iifchina.com
 0.0.0.0 iifewle843hf34h348iifiii3dlliiililll.blogspot.com
@@ -1194037,6 +1194170,7 @@
 0.0.0.0 im-hk.fotitu.com
 0.0.0.0 im-imtoken.org
 0.0.0.0 im-imtoken.vip
+0.0.0.0 im-integration-bff.od-ninja.core-dev.kb4od.run
 0.0.0.0 im-internet.eu
 0.0.0.0 im-ken.top
 0.0.0.0 im-live.jp
@@ -1231111,6 +1231245,7 @@
 0.0.0.0 ion-oss.immobiliarenovelli.it
 0.0.0.0 ion-peak.com
 0.0.0.0 ion-usdc.com
+0.0.0.0 ion.msz.temp-bh.newfold-dev.site
 0.0.0.0 ion.wahmedicalcollege.edu.pk
 0.0.0.0 ion2.pages.dev
 0.0.0.0 iona.top
@@ -1232028,6 +1232163,7 @@
 0.0.0.0 ip165fgrmtirmbw.ddns.net
 0.0.0.0 ip167.ip-198-50-205.net
 0.0.0.0 ip167.ip-51-81-234.us
+0.0.0.0 ip168.208126180.westelsystems.com
 0.0.0.0 ip168.ip-164-132-92.eu
 0.0.0.0 ip170.ip-51-89-105.eu
 0.0.0.0 ip180.ip-164-132-92.eu
@@ -1233468,6 +1233604,7 @@
 0.0.0.0 iqexpresswithdraw.com
 0.0.0.0 iqezmqm.com
 0.0.0.0 iqf.cakitchen.shop
+0.0.0.0 iqf.npv.temp-bh.newfold-dev.site
 0.0.0.0 iqfair.com
 0.0.0.0 iqfaucet.com
 0.0.0.0 iqfeershiybb.bid
@@ -1233671,6 +1233808,7 @@
 0.0.0.0 iqtrqmhcatfnpjyw-dot-millinium.ey.r.appspot.com
 0.0.0.0 iqtuszhanggjitko-dot-millinium.ey.r.appspot.com
 0.0.0.0 iqtvupkalnttklaf-dot-millinium.ey.r.appspot.com
+0.0.0.0 iqu.nrc.temp-bh.newfold-dev.site
 0.0.0.0 iqualite.net
 0.0.0.0 iquantumflux.com
 0.0.0.0 iquatang.com
@@ -1238868,6 +1239006,7 @@
 0.0.0.0 ismico.org
 0.0.0.0 ismicrosoft365down.com
 0.0.0.0 ismilazimburaya.com
+0.0.0.0 ismile.uk.com
 0.0.0.0 ismiledentaloptometry.com
 0.0.0.0 ismili.shop
 0.0.0.0 ismim-yusuf-arda-kebude.app
@@ -1244333,6 +1244472,7 @@
 0.0.0.0 itkrduskavqysizkizuahecmau-dot-gle39404049.rj.r.appspot.com
 0.0.0.0 itksincroniza-s2.com
 0.0.0.0 itkysuyoyjlvdjibqgdxfdippl-dot-gleow2021ja.ue.r.appspot.com
+0.0.0.0 itl-0.eva.us-west-2.portal.kazemirk.people.amazon.dev
 0.0.0.0 itl-capital04set.ddns.net
 0.0.0.0 itl-gls.click
 0.0.0.0 itl-group.com.bd
@@ -1248845,6 +1248985,7 @@
 0.0.0.0 izktlqlqss.blogspot.com
 0.0.0.0 izkty.trafficbox.sbs
 0.0.0.0 izkz.info
+0.0.0.0 izl.ehb.temp-bh.newfold-dev.site
 0.0.0.0 izl.npv.temp-bh.newfold-dev.site
 0.0.0.0 izl.overdezuki.fun
 0.0.0.0 izl3v8fa.top
@@ -1251125,6 +1251266,7 @@
 0.0.0.0 izwqt.com
 0.0.0.0 izwrkarttkp2.net
 0.0.0.0 izwxmrkxrt.net
+0.0.0.0 izx.bre.temp-bh.newfold-dev.site
 0.0.0.0 izx.creditsay.shop
 0.0.0.0 izx1qwc.garden
 0.0.0.0 izx4h-5rw-t6sm-tl6in-21-09-2026-hh.pages.dev
@@ -1258516,6 +1258658,7 @@
 0.0.0.0 jbj-kuailian.com.cn
 0.0.0.0 jbj-live.com
 0.0.0.0 jbj.bwr.temp-bh.newfold-dev.site
+0.0.0.0 jbj.fat.temp-bh.newfold-dev.site
 0.0.0.0 jbjgnr.asia
 0.0.0.0 jbjhbkjhbjkhgjhgkiuytiuytdfgvbc.com
 0.0.0.0 jbjilicasino.com
@@ -1263964,6 +1264107,7 @@
 0.0.0.0 jhpsgaya.com
 0.0.0.0 jhpxa.com
 0.0.0.0 jhq.ehb.temp-bh.newfold-dev.site
+0.0.0.0 jhq.fat.temp-bh.newfold-dev.site
 0.0.0.0 jhqdxvib.com
 0.0.0.0 jhqdy-382-5awc-b2n3s-01-10-2026-hh.pages.dev
 0.0.0.0 jhqnano.com
@@ -1264633,6 +1264777,7 @@
 0.0.0.0 jiiuoikpopo.weeblysite.com
 0.0.0.0 jiivrkryfglm.online
 0.0.0.0 jij.autos
+0.0.0.0 jij.fat.temp-bh.newfold-dev.site
 0.0.0.0 jij6e396p0loljci93gf.pages.dev
 0.0.0.0 jijaubedbk.com
 0.0.0.0 jijefe.camdvr.org
@@ -1279678,6 +1279823,7 @@
 0.0.0.0 jtyxw.cc
 0.0.0.0 jtyxwid.cakitchen.shop
 0.0.0.0 jtyxy.cc
+0.0.0.0 jtz.ddq.temp-bh.newfold-dev.site
 0.0.0.0 jtzengineering.com
 0.0.0.0 jtzeqssc3owcu6r0.richardl.xyz
 0.0.0.0 jtzhg.bigmichael.shop
@@ -1305219,6 +1305365,7 @@
 0.0.0.0 kcmzsalipzrikmpnyalribsladixcynne.com
 0.0.0.0 kcmzsndifisratlarbrdaxcq1.com
 0.0.0.0 kcn.co.com
+0.0.0.0 kcn.ehb.temp-bh.newfold-dev.site
 0.0.0.0 kcn2n-yqaaa-aaaac-akgpq-cai.icp0.io
 0.0.0.0 kcnach.homes
 0.0.0.0 kcnefkwwoetyjigi-dot-millinium.ey.r.appspot.com
@@ -1305405,6 +1305552,7 @@
 0.0.0.0 kcsupremeteam.com
 0.0.0.0 kcswea356.xyz
 0.0.0.0 kct-autosprzedaz.com.pl
+0.0.0.0 kct.jno.temp-bh.newfold-dev.site
 0.0.0.0 kctacticalshop.com
 0.0.0.0 kctah.tradingtax.shop
 0.0.0.0 kctattoo.com
@@ -1305571,6 +1305719,7 @@
 0.0.0.0 kddt.net
 0.0.0.0 kddzqp.com
 0.0.0.0 kde.datafigure.sbs
+0.0.0.0 kde.ehb.temp-bh.newfold-dev.site
 0.0.0.0 kde.rentclient.xyz
 0.0.0.0 kde4142.cc
 0.0.0.0 kde55.agromeirelles.com.br
@@ -1306890,6 +1307039,7 @@
 0.0.0.0 kefuzhaimc.com
 0.0.0.0 kefybcxaduolgdxq-dot-millinium.ey.r.appspot.com
 0.0.0.0 kefzun6qor2vax8m.cfd
+0.0.0.0 keg.dev.data-tooling.ovotech.org.uk
 0.0.0.0 kegandclover.shop
 0.0.0.0 kegaqeusinvestments.digital
 0.0.0.0 kegeniyumsolutions.digital
@@ -1311760,6 +1311910,7 @@
 0.0.0.0 kfjt-k8.com
 0.0.0.0 kfjysy.com
 0.0.0.0 kfjyzoitkspprqct-dot-millinium.ey.r.appspot.com
+0.0.0.0 kfk.ear.temp-bh.newfold-dev.site
 0.0.0.0 kfk8winnerinstant.com
 0.0.0.0 kfkc.xyz
 0.0.0.0 kfkdfjhfkj.top
@@ -1311922,6 +1312073,7 @@
 0.0.0.0 kfxuc4hx2g.com
 0.0.0.0 kfxwq.com
 0.0.0.0 kfxyzzfy.biz
+0.0.0.0 kfy.kkv.temp-bh.newfold-dev.site
 0.0.0.0 kfy1.xyz
 0.0.0.0 kfyairs.xyz
 0.0.0.0 kfygw-k8.com
@@ -1312087,6 +1312239,7 @@
 0.0.0.0 kghoiutoyt.easy.co
 0.0.0.0 kghse.com
 0.0.0.0 kghsgov.top
+0.0.0.0 kgi.ehb.temp-bh.newfold-dev.site
 0.0.0.0 kgi74onxbvudvrwuetdk7ekkmj9.richardl.xyz
 0.0.0.0 kgifipq.cn
 0.0.0.0 kgikrd.click
@@ -1325826,6 +1325979,7 @@
 0.0.0.0 knowledee.com
 0.0.0.0 knowledg.cfd
 0.0.0.0 knowledgdrop-saharaai.com
+0.0.0.0 knowledge-assist-internal.dev.search.gcp.spctrm.net
 0.0.0.0 knowledge-atomi.readme.io
 0.0.0.0 knowledge-boss.com
 0.0.0.0 knowledge-desktop.wixstudio.com
@@ -1326542,6 +1326696,7 @@
 0.0.0.0 koc-finans.online
 0.0.0.0 koc-finans.sbs
 0.0.0.0 koc-hold.pro
+0.0.0.0 koc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 kocaagamakina.com
 0.0.0.0 kocabixatovo.com
 0.0.0.0 kocadehre.xyz
@@ -1332337,6 +1332492,7 @@
 0.0.0.0 kqxpfqza.bar
 0.0.0.0 kqxsvn.org
 0.0.0.0 kqxz.info
+0.0.0.0 kqy.jdq.temp-bh.newfold-dev.site
 0.0.0.0 kqy.shibadadao.my
 0.0.0.0 kqydgfuvieglxesixlvgihqawo-dot-gleowayel400503.uc.r.appspot.com
 0.0.0.0 kqyeacbj.bond
@@ -1344575,6 +1344731,16 @@
 0.0.0.0 ksasnad.com
 0.0.0.0 ksassf.no-ip.biz
 0.0.0.0 ksasurelndirimleray.blogdns.com
+0.0.0.0 ksat-bff.od-console-keycloak.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-hell.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-ichigo.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-kb4-leandro.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-khadgar.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-majin.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-ninja.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-selvanov.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-siren.core-dev.kb4od.run
+0.0.0.0 ksat-bff.od-uas-release.core-dev.kb4od.run
 0.0.0.0 ksatawjeh.com
 0.0.0.0 ksatcard.com
 0.0.0.0 ksatcard.org
@@ -1353751,6 +1353917,7 @@
 0.0.0.0 kzjmnbt.sbs
 0.0.0.0 kzjxmpos.shop
 0.0.0.0 kzjych.info
+0.0.0.0 kzk.fat.temp-bh.newfold-dev.site
 0.0.0.0 kzk919.com
 0.0.0.0 kzkbbb.top
 0.0.0.0 kzkhgss.com
@@ -1353771,6 +1353938,7 @@
 0.0.0.0 kzlvrw.com
 0.0.0.0 kzlwxkwxdawx.click
 0.0.0.0 kzlxnegtjodcmevc-dot-bunta-opla.ue.r.appspot.com
+0.0.0.0 kzm.fat.temp-bh.newfold-dev.site
 0.0.0.0 kzmconcert.com
 0.0.0.0 kzmgw.trafficbox.sbs
 0.0.0.0 kzmoto.laipihou.com
@@ -1353828,6 +1353996,7 @@
 0.0.0.0 kzsy.legalred.club
 0.0.0.0 kzsync.com
 0.0.0.0 kzsync.live
+0.0.0.0 kzt.cuw.temp-bh.newfold-dev.site
 0.0.0.0 kzt2afc1rp52.com
 0.0.0.0 kztime.ddns.net
 0.0.0.0 kztkraken.com
@@ -1361706,6 +1361875,7 @@
 0.0.0.0 lat.abatek.com
 0.0.0.0 lat.conglyan.com
 0.0.0.0 lat.ink
+0.0.0.0 lat.mrc.temp-bh.newfold-dev.site
 0.0.0.0 lat.vuelacolombia360.ru
 0.0.0.0 lat.vuelaconltm-colombia.info
 0.0.0.0 latabledefrance.shop
@@ -1385679,6 +1385849,7 @@
 0.0.0.0 lfknmqovagmzeqdb-dot-millinium.ey.r.appspot.com
 0.0.0.0 lfkr.eu.com
 0.0.0.0 lfkycsdatnyflqvb-dot-millinium.ey.r.appspot.com
+0.0.0.0 lfl.ehb.temp-bh.newfold-dev.site
 0.0.0.0 lflame.shop
 0.0.0.0 lflazz.info
 0.0.0.0 lflind-lcloud.us
@@ -1386242,6 +1386413,7 @@
 0.0.0.0 lgsx.pizzakeep.shop
 0.0.0.0 lgt-cs.com
 0.0.0.0 lgt.company
+0.0.0.0 lgt.ljd.temp-bh.newfold-dev.site
 0.0.0.0 lgtc.edu.pk
 0.0.0.0 lgtelifhakkidestek.com
 0.0.0.0 lgtelifhakkidestek.xyz
@@ -1395437,6 +1395609,7 @@
 0.0.0.0 link.lkttollfees.cc
 0.0.0.0 link.lktvehicleinvoices.cc
 0.0.0.0 link.lumina-app.com
+0.0.0.0 link.m.int.dlopez.eu.org
 0.0.0.0 link.m365cloud-microsoft.com
 0.0.0.0 link.mail-seguro.com
 0.0.0.0 link.mail.aigeonemails.com
@@ -1407836,6 +1408009,7 @@
 0.0.0.0 lmyvtnfhpq.top
 0.0.0.0 lmyvvoxnr.xyz
 0.0.0.0 lmz.europeback.top
+0.0.0.0 lmz.qza.temp-bh.newfold-dev.site
 0.0.0.0 lmzfcl.asia
 0.0.0.0 lmzksqzjjb.com
 0.0.0.0 lmzquant.org
@@ -1433096,6 +1433270,7 @@
 0.0.0.0 lvrrxgmnmnmn.net
 0.0.0.0 lvrsnap.pics
 0.0.0.0 lvrtual-processdesbl.com
+0.0.0.0 lvrv0gkspz.blob.core.windows.net
 0.0.0.0 lvrwop.info
 0.0.0.0 lvrz6l.cc
 0.0.0.0 lvs-hongkong.com
@@ -1433267,6 +1433442,7 @@
 0.0.0.0 lwdnxu.cn
 0.0.0.0 lwe-group.com
 0.0.0.0 lwe.de
+0.0.0.0 lwe.msz.temp-bh.newfold-dev.site
 0.0.0.0 lwe31m49hxj16f42dye61i25n50l68j66jxpxevly.com
 0.0.0.0 lweaddwlesidosweidoad.site
 0.0.0.0 lwebzoomworkspacemeeting-live-invitation-iz-3o8.pages.dev
@@ -1434169,6 +1434345,7 @@
 0.0.0.0 lykyfen.com
 0.0.0.0 lykynyj.com
 0.0.0.0 lykzx.weebly.com
+0.0.0.0 lyl.fwi.temp-bh.newfold-dev.site
 0.0.0.0 lyl17.com
 0.0.0.0 lylabshori-zon.click
 0.0.0.0 lylabsultra.sbs
@@ -1435471,6 +1435648,7 @@
 0.0.0.0 lzvmrvxmkrt.net
 0.0.0.0 lzvqsazzmrgdfhev-dot-millinium.ey.r.appspot.com
 0.0.0.0 lzvsv.com
+0.0.0.0 lzw.vdd.temp-bh.newfold-dev.site
 0.0.0.0 lzwefu.cyou
 0.0.0.0 lzwho25.garden
 0.0.0.0 lzwtkky4n.info
@@ -1478872,6 +1479050,7 @@
 0.0.0.0 mbsystems.shop
 0.0.0.0 mbt-outlet.fr
 0.0.0.0 mbt-rom.com
+0.0.0.0 mbt.kkv.temp-bh.newfold-dev.site
 0.0.0.0 mbt01fix.quest
 0.0.0.0 mbt09sec.com
 0.0.0.0 mbt3st3r1.com
@@ -1479910,8 +1480089,10 @@
 0.0.0.0 mcp-source.online
 0.0.0.0 mcp-ui.yeubrian-rub.dev.snap.ads.amazon.dev
 0.0.0.0 mcp-wrapper-dv360-feat-36-google-ads-pmax.lelab.staging.cospirit.com
+0.0.0.0 mcp.beta.omniscient-dsp-analytics.last-mile.amazon.dev
 0.0.0.0 mcp.casasbahiasp.com
 0.0.0.0 mcp.cdn-fast-whatsapp.com.ph
+0.0.0.0 mcp.gamma.omniscient-dsp-analytics.last-mile.amazon.dev
 0.0.0.0 mcp.getbeautyindex.com
 0.0.0.0 mcpaas.cloud
 0.0.0.0 mcpaeeftewgcezjphqqb.top
@@ -1528601,6 +1528782,7 @@
 0.0.0.0 mhua-yy.hl.cn
 0.0.0.0 mhuaeth.net
 0.0.0.0 mhuayingshi.hl.cn
+0.0.0.0 mhub.messagehub.approval.aws.my.seat
 0.0.0.0 mhuddleston.ultramedicinadiagnostica.com.br
 0.0.0.0 mhufuxgc.top
 0.0.0.0 mhume.com
@@ -1532893,6 +1533075,8 @@
 0.0.0.0 midvestpro.com
 0.0.0.0 midwaey.xyz
 0.0.0.0 midway-tactical.com
+0.0.0.0 midway.api.alpha.accounting.sorcerer.aws.dev
+0.0.0.0 midway.api.beta.accounting.sorcerer.aws.dev
 0.0.0.0 midwayammunition.com
 0.0.0.0 midwayboardwalk.com
 0.0.0.0 midwaycochusa.com
@@ -1589116,6 +1589300,7 @@
 0.0.0.0 muutuum.info
 0.0.0.0 muuudsaowis.shop
 0.0.0.0 muuxxu.com
+0.0.0.0 muv.msz.temp-bh.newfold-dev.site
 0.0.0.0 muv.mx
 0.0.0.0 muva.digitalgmt.club
 0.0.0.0 muvalplastic.com
@@ -1589537,6 +1589722,7 @@
 0.0.0.0 mvjfkakfkfkaiai.com
 0.0.0.0 mvjgnn.com
 0.0.0.0 mvjjpghgtalanlj.cn
+0.0.0.0 mvk.msz.temp-bh.newfold-dev.site
 0.0.0.0 mvk62-113vs-xjn39-113mj-0a4b8c-qtz15-113n.pages.dev
 0.0.0.0 mvk62-128dr-lpr47-128pl-0b9c3d-mvk62-128c.pages.dev
 0.0.0.0 mvk62-148dr-lpr47-148pl-0b1c5d-mvk62-148c.pages.dev
@@ -1589604,6 +1589790,7 @@
 0.0.0.0 mvndewmrrbwbsqrb-dot-millinium.ey.r.appspot.com
 0.0.0.0 mvnefs.info
 0.0.0.0 mvnigia.click
+0.0.0.0 mvno.sandbox.payjustnow.io
 0.0.0.0 mvnoicpaoqejio.weebly.com
 0.0.0.0 mvnrepo.net
 0.0.0.0 mvnsltglnnigytgm-dot-millinium.ey.r.appspot.com
@@ -1590577,6 +1590764,7 @@
 0.0.0.0 mxnstr.cloud
 0.0.0.0 mxnva.us-east-1.linodeobjects.com
 0.0.0.0 mxnwybcfdpqzv.pink
+0.0.0.0 mxo.jdq.temp-bh.newfold-dev.site
 0.0.0.0 mxo6yunwzhrxh6kjtlsy.mensmem.buzz
 0.0.0.0 mxoff-common-z-cgk-com.br-gru-1.linodeobjects.com
 0.0.0.0 mxoff-standard-o.us-iad-10.linodeobjects.com
@@ -1639764,6 +1639952,7 @@
 0.0.0.0 nfusubilgi.net
 0.0.0.0 nfuusdaire.net
 0.0.0.0 nfuwieiw.cn
+0.0.0.0 nfv.fat.temp-bh.newfold-dev.site
 0.0.0.0 nfv.nrw.temp-bh.newfold-dev.site
 0.0.0.0 nfvavewrxc.giize.com
 0.0.0.0 nfvfrmbyfvec.xyz
@@ -1640241,6 +1640430,7 @@
 0.0.0.0 ngo-center.or.kr
 0.0.0.0 ngo-turkey.com
 0.0.0.0 ngo.artsfocus.shop
+0.0.0.0 ngo.ehb.temp-bh.newfold-dev.site
 0.0.0.0 ngo4fm8dx.vectorguitars.com
 0.0.0.0 ngo88.net
 0.0.0.0 ngo999.com
@@ -1640448,6 +1640638,7 @@
 0.0.0.0 nguyenvanson191.github.io
 0.0.0.0 nguyesw.readsmartservices.com
 0.0.0.0 nguyetbaothinh.store
+0.0.0.0 ngv.ear.temp-bh.newfold-dev.site
 0.0.0.0 ngvcfrttgyu512vgv.net
 0.0.0.0 ngvcvg78.weeblysite.com
 0.0.0.0 ngvimsfirndgfalndvu.com
@@ -1640831,6 +1641022,7 @@
 0.0.0.0 nhftx.blogspot.sn
 0.0.0.0 nhfyxyk.com
 0.0.0.0 nhg.1001gacor.org
+0.0.0.0 nhg.btq.temp-bh.newfold-dev.site
 0.0.0.0 nhg.mojiko.ru.com
 0.0.0.0 nhg24.zapto.org
 0.0.0.0 nhgamb.com
@@ -1641063,6 +1641255,7 @@
 0.0.0.0 nhn-cafeview.com
 0.0.0.0 nhn-postsview.cafe
 0.0.0.0 nhn-rl-g-rn.myonlineportal.ch
+0.0.0.0 nhn.fat.temp-bh.newfold-dev.site
 0.0.0.0 nhnarticle-cafe.com
 0.0.0.0 nhnarticle.cafe
 0.0.0.0 nhnarticles.cafe
@@ -1641144,6 +1641337,7 @@
 0.0.0.0 nhssecureapp.com
 0.0.0.0 nhsvietnam.com.vn
 0.0.0.0 nht-whatsapp.com.cn
+0.0.0.0 nht.fat.temp-bh.newfold-dev.site
 0.0.0.0 nhtbfx.blogspot.fi
 0.0.0.0 nhtcf.blogspot.fi
 0.0.0.0 nhtcf.blogspot.ug
@@ -1641244,6 +1641438,7 @@
 0.0.0.0 nhyujq.work
 0.0.0.0 nhyyazilim.com.tr
 0.0.0.0 nhyzs.tanglescanner.com
+0.0.0.0 nhz.ehb.temp-bh.newfold-dev.site
 0.0.0.0 nhzep.com
 0.0.0.0 nhzlgqcfwtdzqxhs-dot-millinium.ey.r.appspot.com
 0.0.0.0 nhzn-ju8-gh5-64ls-gfewy-4vo.pages.dev
@@ -1647767,6 +1647962,7 @@
 0.0.0.0 nlgnes.ddns.cam
 0.0.0.0 nlgnes.myiphost.com
 0.0.0.0 nlgubcikmbbqgmye-dot-millinium.ey.r.appspot.com
+0.0.0.0 nlh.ldm.temp-bh.newfold-dev.site
 0.0.0.0 nlh.overdezuki.fun
 0.0.0.0 nlhdel.asia
 0.0.0.0 nlhgy.com
@@ -1647852,6 +1648048,7 @@
 0.0.0.0 nlmvsdsadrnndevuu.com
 0.0.0.0 nlmwhngp-managementticket.pages.dev
 0.0.0.0 nlmyudsi.shop
+0.0.0.0 nln.ehb.temp-bh.newfold-dev.site
 0.0.0.0 nlnail.by
 0.0.0.0 nlnbkdu.in
 0.0.0.0 nlng-customer.pages.dev
@@ -1648207,6 +1648404,7 @@
 0.0.0.0 nmfvx.mom
 0.0.0.0 nmfwffnmqw-fwqnmq1242-241421.site
 0.0.0.0 nmg-greencoal.com
+0.0.0.0 nmg.fat.temp-bh.newfold-dev.site
 0.0.0.0 nmg256.it
 0.0.0.0 nmg3j.cn
 0.0.0.0 nmgbx.net
@@ -1648363,6 +1648561,7 @@
 0.0.0.0 nmnstoocypxy.online
 0.0.0.0 nmnstoocypxy.space
 0.0.0.0 nmnvutq5.bond
+0.0.0.0 nmo.ehb.temp-bh.newfold-dev.site
 0.0.0.0 nmo.strateo.ru.com
 0.0.0.0 nmoam.bitbucket.io
 0.0.0.0 nmoawx.com
@@ -1658060,6 +1658259,7 @@
 0.0.0.0 notify.redeemflights.com
 0.0.0.0 notify.replyaccountsgoogle.com
 0.0.0.0 notify.rocks
+0.0.0.0 notify.rogersdc.co.nz
 0.0.0.0 notify.simmottis.fi
 0.0.0.0 notify.smoosic.com
 0.0.0.0 notify.solutions
@@ -1661540,6 +1661740,7 @@
 0.0.0.0 nppvnouohchdnrai-dot-millinium.ey.r.appspot.com
 0.0.0.0 nppwcpqvpsjvelzzjxpcaummcz-dot-gleow2021ja.ue.r.appspot.com
 0.0.0.0 nppykc.asia
+0.0.0.0 npq.ehb.temp-bh.newfold-dev.site
 0.0.0.0 npqam.com
 0.0.0.0 npqbx.frogsex.ru.com
 0.0.0.0 npqctzge.com
@@ -1662037,6 +1662238,7 @@
 0.0.0.0 nrgud.blogspot.fi
 0.0.0.0 nrgworldcup.com
 0.0.0.0 nrgyc.blogspot.hr
+0.0.0.0 nrh.ehb.temp-bh.newfold-dev.site
 0.0.0.0 nrhair.shop
 0.0.0.0 nrhgv.blogspot.sn
 0.0.0.0 nrhjv.blogspot.am
@@ -1662105,6 +1662307,7 @@
 0.0.0.0 nrlxb.top
 0.0.0.0 nrlynudjwxpftolh-dot-glexcel1.ue.r.appspot.com
 0.0.0.0 nrm.autos
+0.0.0.0 nrm.fat.temp-bh.newfold-dev.site
 0.0.0.0 nrm1q.com
 0.0.0.0 nrmaneamra.xyz
 0.0.0.0 nrmcnhdbjyzojwwr-dot-millinium.ey.r.appspot.com
@@ -1662119,6 +1662322,7 @@
 0.0.0.0 nrmzwk.online
 0.0.0.0 nrn-z3va.onrender.com
 0.0.0.0 nrn.ehb.temp-bh.newfold-dev.site
+0.0.0.0 nrn.fex.temp-bh.newfold-dev.site
 0.0.0.0 nrnall.work
 0.0.0.0 nrnbgxx-propiskanowpropiskanowpropiskanowprop-propiskanow.click
 0.0.0.0 nrncckn.life
@@ -1662606,6 +1662810,7 @@
 0.0.0.0 nsaxasdahdasd.cfd
 0.0.0.0 nsazasksa.net
 0.0.0.0 nsb-558p.vercel.app
+0.0.0.0 nsb.wvh.temp-bh.newfold-dev.site
 0.0.0.0 nsb16.top
 0.0.0.0 nsb927.com
 0.0.0.0 nsbadfair.com
@@ -1662844,6 +1663049,7 @@
 0.0.0.0 nsivw6zbwizg.berkasku.eu.org
 0.0.0.0 nsiygxd.shoesmogul.com
 0.0.0.0 nsj.pages.dev
+0.0.0.0 nsj.ulo.temp-bh.newfold-dev.site
 0.0.0.0 nsjago.com
 0.0.0.0 nsjagsnja.com
 0.0.0.0 nsjankwd.net
@@ -1663291,6 +1663497,7 @@
 0.0.0.0 ntc-govpk.servehalflife.com
 0.0.0.0 ntc-govpk.servehttp.com
 0.0.0.0 ntc-uber.ca
+0.0.0.0 ntc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 ntc2.com
 0.0.0.0 ntc22.app
 0.0.0.0 ntc22.org
@@ -1663681,6 +1663888,7 @@
 0.0.0.0 ntnzlu.top
 0.0.0.0 nto-whatsapp.com.cn
 0.0.0.0 nto.ac.th
+0.0.0.0 nto.fat.temp-bh.newfold-dev.site
 0.0.0.0 nto.homes
 0.0.0.0 ntoaqckyxdhmjjbe-dot-millinium.ey.r.appspot.com
 0.0.0.0 ntoddscjwqiesi.com
@@ -1668712,6 +1668920,7 @@
 0.0.0.0 nwkpykccvfzubbl.wwcoinbase.com
 0.0.0.0 nwkxijssossm.xyz
 0.0.0.0 nwkzambia.com
+0.0.0.0 nwl.ahj.temp-bh.newfold-dev.site
 0.0.0.0 nwl.soundestlink.com
 0.0.0.0 nwlabs18197.com
 0.0.0.0 nwlafrica.co.za
@@ -1668868,6 +1669077,7 @@
 0.0.0.0 nwurbanhomes.com
 0.0.0.0 nwurevzsa.com
 0.0.0.0 nwus.veritas.nossosupermercado.com
+0.0.0.0 nwv.npv.temp-bh.newfold-dev.site
 0.0.0.0 nwvalleytimes.com
 0.0.0.0 nwvcjf.cn
 0.0.0.0 nwvearly.com
@@ -1669641,6 +1669851,7 @@
 0.0.0.0 nygtnjn66h776gtfr.weebly.com
 0.0.0.0 nygvj27cvlk02cktf.com
 0.0.0.0 nyh-d6o-lnws-mhqj79-xf8nh.pages.dev
+0.0.0.0 nyh.fex.temp-bh.newfold-dev.site
 0.0.0.0 nyh3sru4zrt7oyk.sprazo.com
 0.0.0.0 nyhcl.com
 0.0.0.0 nyhcllc.com
@@ -1686830,6 +1687041,7 @@
 0.0.0.0 ola-ev.com
 0.0.0.0 ola-finance.com
 0.0.0.0 ola.bar
+0.0.0.0 ola.ehb.temp-bh.newfold-dev.site
 0.0.0.0 ola007.co
 0.0.0.0 ola1o1.net
 0.0.0.0 ola62.link
@@ -1689928,6 +1690140,7 @@
 0.0.0.0 omg-realty.com
 0.0.0.0 omg-zerkalo.icu
 0.0.0.0 omg.ciroc.pp.ua
+0.0.0.0 omg.ehb.temp-bh.newfold-dev.site
 0.0.0.0 omg.live
 0.0.0.0 omg.qxs.temp-bh.newfold-dev.site
 0.0.0.0 omg.videofcyoou.live
@@ -1691462,6 +1691675,7 @@
 0.0.0.0 omuuejavsiv.net
 0.0.0.0 omuzdaslik.com
 0.0.0.0 omv.carsfax.sbs
+0.0.0.0 omv.ylz.temp-bh.newfold-dev.site
 0.0.0.0 omvario.com
 0.0.0.0 omvb3u.info
 0.0.0.0 omverynet.site
@@ -1695737,6 +1695951,7 @@
 0.0.0.0 oniyo.com
 0.0.0.0 onized.com
 0.0.0.0 onizlemeyap.com
+0.0.0.0 onj.ehb.temp-bh.newfold-dev.site
 0.0.0.0 onj.xrp.temp-bh.newfold-dev.site
 0.0.0.0 onjabet-48478.top
 0.0.0.0 onjabet-50467.top
@@ -1695748,6 +1695963,7 @@
 0.0.0.0 onjourneydsfg.vercel.app
 0.0.0.0 onk-events.org
 0.0.0.0 onk.ehb.temp-bh.newfold-dev.site
+0.0.0.0 onk.qxs.temp-bh.newfold-dev.site
 0.0.0.0 onk7o.tyeegroup.com.cn
 0.0.0.0 onkar2104.github.io
 0.0.0.0 onkar404.github.io
@@ -1703686,6 +1703902,7 @@
 0.0.0.0 onlyyoursitebest.xyz
 0.0.0.0 onlyz.cn
 0.0.0.0 onlyzysk.com
+0.0.0.0 onm.ehb.temp-bh.newfold-dev.site
 0.0.0.0 onmail.top
 0.0.0.0 onmanectrictor.com
 0.0.0.0 onmantineer.com
@@ -1703990,6 +1704207,7 @@
 0.0.0.0 onqtr.yqwhibll.biz
 0.0.0.0 onquarryroads.site
 0.0.0.0 onque.net
+0.0.0.0 onr.ehb.temp-bh.newfold-dev.site
 0.0.0.0 onradar.network
 0.0.0.0 onradnedusd.online
 0.0.0.0 onrakle.com
@@ -1705359,6 +1705577,7 @@
 0.0.0.0 oop-sheets.rest
 0.0.0.0 oop-sheets.sbs
 0.0.0.0 oop.digitaloriginalstandard.org
+0.0.0.0 oop.kkj.temp-bh.newfold-dev.site
 0.0.0.0 oopae.icu
 0.0.0.0 oopas.xyz
 0.0.0.0 oopbuy-spreadsheets.autos
@@ -1705917,6 +1706136,7 @@
 0.0.0.0 op.egod.lat
 0.0.0.0 op.lepiceriedestoits.com
 0.0.0.0 op.localineting.net
+0.0.0.0 op.prod-mx-central-1.sparkui.gluestudio.aws.dev
 0.0.0.0 op00.biz
 0.0.0.0 op01.biz
 0.0.0.0 op02.biz
@@ -1715584,6 +1715804,7 @@
 0.0.0.0 oqskjhpgpczegrzqtsfuvyxcul-dot-gle39404049.rj.r.appspot.com
 0.0.0.0 oqsmwrmoqkluqsiukmsn.com
 0.0.0.0 oqssc.an1zf.xyz
+0.0.0.0 oqt.fat.temp-bh.newfold-dev.site
 0.0.0.0 oqtb.info
 0.0.0.0 oqtcbp.asia
 0.0.0.0 oqthd.com
@@ -1721980,6 +1722201,8 @@
 0.0.0.0 origin-usd.org
 0.0.0.0 origin-usdrewards.com
 0.0.0.0 origin-world.vercel.app
+0.0.0.0 origin.364634807789.gamma.enterprise.webapp.kuiper.amazon.dev
+0.0.0.0 origin.533535135661.gamma.enterprise.webapp.kuiper.amazon.dev
 0.0.0.0 origin.com
 0.0.0.0 origin.osero.digital
 0.0.0.0 origin.ott-staging.co.uk
@@ -1725023,6 +1725246,7 @@
 0.0.0.0 ostok.mx
 0.0.0.0 ostomscrib.cyou
 0.0.0.0 ostonovax.online
+0.0.0.0 ostools.prd.mpt.mp.br
 0.0.0.0 ostoratalmamlka.com
 0.0.0.0 ostoravoxa.online
 0.0.0.0 ostoto.com
@@ -1729989,6 +1730213,7 @@
 0.0.0.0 outyieldsafe.click
 0.0.0.0 ouu.cc
 0.0.0.0 ouu.ear.temp-bh.newfold-dev.site
+0.0.0.0 ouu.qza.temp-bh.newfold-dev.site
 0.0.0.0 ouuaumn5bm442juz.adamandco.co.uk
 0.0.0.0 ouue.oueamalie.xyz
 0.0.0.0 ouuejd.cn
@@ -1731866,6 +1732091,7 @@
 0.0.0.0 owhxvt.top
 0.0.0.0 owi-tech.pl
 0.0.0.0 owi-webapp-signon-account.web.app
+0.0.0.0 owi.lom.temp-bh.newfold-dev.site
 0.0.0.0 owiagbn.wmsistseg.com.br
 0.0.0.0 owibati.com
 0.0.0.0 owieghuioweuig.xyz
@@ -1733048,6 +1733274,7 @@
 0.0.0.0 oyhycvoqqdscrmox-dot-millinium.ey.r.appspot.com
 0.0.0.0 oyhzy-v6kvlc-hu74-6tuh-gvo.pages.dev
 0.0.0.0 oyi-oyi.com.cn
+0.0.0.0 oyi.fat.temp-bh.newfold-dev.site
 0.0.0.0 oyi.okx-okex.com.cn
 0.0.0.0 oyi9f1kbaj.com
 0.0.0.0 oyicaxo.com
@@ -1747196,6 +1747423,7 @@
 0.0.0.0 panel.darkcomet.space
 0.0.0.0 panel.dexmoji.com
 0.0.0.0 panel.duodoodles.com
+0.0.0.0 panel.equitypartners.com.ar
 0.0.0.0 panel.farhankamar.com
 0.0.0.0 panel.followcampaign.com
 0.0.0.0 panel.fontanero.de
@@ -1760079,6 +1760307,7 @@
 0.0.0.0 pauzasklep.pl
 0.0.0.0 pauzmrqbmqpbllup-dot-millinium.ey.r.appspot.com
 0.0.0.0 pav.elevatedpass.org
+0.0.0.0 pav.lln.temp-bh.newfold-dev.site
 0.0.0.0 pav.paypment.cc
 0.0.0.0 pav88b.xyz
 0.0.0.0 pava581.wixstudio.com
@@ -1760278,6 +1760507,7 @@
 0.0.0.0 paw-xyz.live
 0.0.0.0 paw.jerat.top
 0.0.0.0 paw.launchpadex.com
+0.0.0.0 paw.mrn.temp-bh.newfold-dev.site
 0.0.0.0 paw.wf
 0.0.0.0 pawabettz.app
 0.0.0.0 pawan-chaurasia.github.io
@@ -1768238,6 +1768468,7 @@
 0.0.0.0 pdau.cashnote.club
 0.0.0.0 pdauk-pnj5-fjtit-7pqdd-wgu.pages.dev
 0.0.0.0 pdaustpty.store
+0.0.0.0 pdb.xrp.temp-bh.newfold-dev.site
 0.0.0.0 pdbarea.com
 0.0.0.0 pdbevr5.cn
 0.0.0.0 pdbigv.com
@@ -1768713,6 +1768944,7 @@
 0.0.0.0 pdlpmn.wxrfvh.click
 0.0.0.0 pdltstuhxkxi.xyz
 0.0.0.0 pdm-uber.ca
+0.0.0.0 pdm.qxs.temp-bh.newfold-dev.site
 0.0.0.0 pdma.io
 0.0.0.0 pdma.top
 0.0.0.0 pdmbhe.top
@@ -1780622,6 +1780854,7 @@
 0.0.0.0 pgav.womenuse.sbs
 0.0.0.0 pgb-sigdogznv5dbjfv4.xssaw.solutions
 0.0.0.0 pgb-whatsapp.com.cn
+0.0.0.0 pgb.ydo.temp-bh.newfold-dev.site
 0.0.0.0 pgbar.mobi
 0.0.0.0 pgbazillou.com
 0.0.0.0 pgbest.bond
@@ -1780824,6 +1781057,7 @@
 0.0.0.0 pgirt.ca
 0.0.0.0 pgirxo.asia
 0.0.0.0 pgj-whatsapp.com.cn
+0.0.0.0 pgj.ehb.temp-bh.newfold-dev.site
 0.0.0.0 pgj755.it
 0.0.0.0 pgja3.com
 0.0.0.0 pgjjphghmnos.xyz
@@ -1786762,6 +1786996,7 @@
 0.0.0.0 phish.compromised.website
 0.0.0.0 phish.fan
 0.0.0.0 phishdestroysuckdick.xyz
+0.0.0.0 phisher-bff.od-jx-bao.core-dev.kb4od.run
 0.0.0.0 phishing-client.vercel.app
 0.0.0.0 phishing-google.com
 0.0.0.0 phishing-instagram-log-in-page.vercel.app
@@ -1796941,7 +1797176,9 @@
 0.0.0.0 pjmrcpxpgrhdvibsztygfmwscr-dot-gloff849483.uk.r.appspot.com
 0.0.0.0 pjmtpyf-rcgkhr.baby
 0.0.0.0 pjn-1-reward.pages.dev
+0.0.0.0 pjn-6480.sandbox.payjustnow.io
 0.0.0.0 pjn-9199.sandbox.payjustnow.io
+0.0.0.0 pjn-9233.sandbox.payjustnow.io
 0.0.0.0 pjn-whatsapp.com.cn
 0.0.0.0 pjn.overdezuki.fun
 0.0.0.0 pjn6etpki8.3014.chesham-bridleways.org.uk
@@ -1803228,6 +1803465,7 @@
 0.0.0.0 playground-dymension.xyz
 0.0.0.0 playground-nexus-zk.link
 0.0.0.0 playground.carl.icu
+0.0.0.0 playground.int.dlopez.eu.org
 0.0.0.0 playground.sofacrib.accountant
 0.0.0.0 playground.u8wins.com
 0.0.0.0 playgroundarc.com
@@ -1808309,6 +1808547,7 @@
 0.0.0.0 poc-notlinkedin.com
 0.0.0.0 poc-rewards-program-c2dfc.web.app
 0.0.0.0 poc-tinybase-cloudflare-client.pages.dev
+0.0.0.0 poc.dx.real-net.jp
 0.0.0.0 poc.fis.girsmbreg.com.ng
 0.0.0.0 poc.fsad.pics
 0.0.0.0 poc.mitisecurity.com
@@ -1829471,6 +1829710,7 @@
 0.0.0.0 pp.one
 0.0.0.0 pp.pfd66.shop
 0.0.0.0 pp.pynconsulting.com
+0.0.0.0 pp.support.link.granular.ag
 0.0.0.0 pp.theimportantnotice.org
 0.0.0.0 pp.whatsappuk.cc
 0.0.0.0 pp04323.com
@@ -1834506,6 +1834746,7 @@
 0.0.0.0 prerelivedextool.pages.dev
 0.0.0.0 prerelivemigracxz.pages.dev
 0.0.0.0 prerelivemigraczx.pages.dev
+0.0.0.0 prerender.dev.ehdokaskone.fi
 0.0.0.0 prerepedal.store
 0.0.0.0 preresrvbookiedirctly.com
 0.0.0.0 preretenta.cyou
@@ -1840735,8 +1840976,15 @@
 0.0.0.0 priv-sertifik-portgr.myonlineportal.ch
 0.0.0.0 priv-toplam-hizmet.myonlineportal.eu
 0.0.0.0 priv-whatsapp.com.ph
+0.0.0.0 priv.45c0-ap-northeast-1.prod.galactus.pop.kuiper.amazon.dev
+0.0.0.0 priv.4900-sa-east-1.prod.galactus.pop.kuiper.amazon.dev
+0.0.0.0 priv.4d41-eu-west-1.prod.galactus.pop.kuiper.amazon.dev
+0.0.0.0 priv.4e40-ca-west-1.prod.galactus.pop.kuiper.amazon.dev
+0.0.0.0 priv.4f80-us-west-1.prod.galactus.pop.kuiper.amazon.dev
 0.0.0.0 priv.cash
 0.0.0.0 priv.inteleksys.com
+0.0.0.0 priv.stripe-00-us-west-2.prod.galactus.pop.kuiper.amazon.dev
+0.0.0.0 priv.stripe-03-eu-west-2.prod.galactus.pop.kuiper.amazon.dev
 0.0.0.0 priv0.com
 0.0.0.0 priv112.com
 0.0.0.0 priv8offshore.shop
@@ -1841203,6 +1841451,7 @@
 0.0.0.0 private.jeft-experts.net
 0.0.0.0 private.kusherp.com
 0.0.0.0 private.mudskipper.io
+0.0.0.0 private.niletrustandsafetyconsole.aksriv.people.amazon.dev
 0.0.0.0 private.quilter-ltd.biz
 0.0.0.0 private.royalnas.com
 0.0.0.0 private.safaria.travel
@@ -1843928,11 +1844177,13 @@
 0.0.0.0 prod.cozybp.com
 0.0.0.0 prod.deepaul.co
 0.0.0.0 prod.dfcserwan.net
+0.0.0.0 prod.dm.aws.spctrm.net
 0.0.0.0 prod.drfqopmnlight.com
 0.0.0.0 prod.eatrgrise.com
 0.0.0.0 prod.egenlayer.pro
 0.0.0.0 prod.eigentlayer.xyz
 0.0.0.0 prod.ewqewmokgfd.com
+0.0.0.0 prod.fe.ncts.network-commingling-transfer.fba.amazon.dev
 0.0.0.0 prod.hujkr.com
 0.0.0.0 prod.iethereum.xyz
 0.0.0.0 prod.jslibrary.sbs
@@ -1843942,6 +1844193,7 @@
 0.0.0.0 prod.tomo.inc
 0.0.0.0 prod.turanantitheft.com
 0.0.0.0 prod.ufuopo.com
+0.0.0.0 prod.us-west-2.cim.selling-partners.amazon.dev
 0.0.0.0 prod.utfgop.com
 0.0.0.0 prod.vvkdio.com
 0.0.0.0 prod.waterwinkxy.com
@@ -1872662,6 +1872914,7 @@
 0.0.0.0 q-eth.com
 0.0.0.0 q-eth.net
 0.0.0.0 q-event.org
+0.0.0.0 q-extension.enzohan-gid.personal.odyssey.cloudwatch.aws.dev
 0.0.0.0 q-facebook.blogspot.com
 0.0.0.0 q-feiji.com.cn
 0.0.0.0 q-fiduriunhandel.com
@@ -1873497,6 +1873750,7 @@
 0.0.0.0 qaftpya.fit
 0.0.0.0 qafve.com
 0.0.0.0 qafvfrqiaxwntrnu1v.com
+0.0.0.0 qag.ces.temp-bh.newfold-dev.site
 0.0.0.0 qag.overdezuki.fun
 0.0.0.0 qagajiuscapital.sbs
 0.0.0.0 qagamb.at
@@ -1874915,6 +1875169,7 @@
 0.0.0.0 qcuz6q.info
 0.0.0.0 qcuziqnkzebgrofmeunwnqvymp-dot-gl9393jan.uk.r.appspot.com
 0.0.0.0 qcuzir.cyou
+0.0.0.0 qcv.pww.temp-bh.newfold-dev.site
 0.0.0.0 qcv5kedf0.supersurvey.com
 0.0.0.0 qcvard.top
 0.0.0.0 qcvbf.blogspot.is
@@ -1875122,6 +1875377,7 @@
 0.0.0.0 qdlongshun.com
 0.0.0.0 qdluukbvquxxrriv-dot-millinium.ey.r.appspot.com
 0.0.0.0 qdlytk.com
+0.0.0.0 qdm.fat.temp-bh.newfold-dev.site
 0.0.0.0 qdm.hl.cn
 0.0.0.0 qdm91.com
 0.0.0.0 qdmagva5.space
@@ -1881792,6 +1882048,7 @@
 0.0.0.0 qq99.vip
 0.0.0.0 qq992.cc
 0.0.0.0 qq998.co
+0.0.0.0 qqa.fat.temp-bh.newfold-dev.site
 0.0.0.0 qqaaddfdonline.top
 0.0.0.0 qqadebiyati.uz
 0.0.0.0 qqaegwhehdupsatcahntxniuoy-dot-gloff100000000.ue.r.appspot.com
@@ -1882090,6 +1882347,7 @@
 0.0.0.0 qquqrbohkvqf.online
 0.0.0.0 qqussrvvelsw.space
 0.0.0.0 qquuophold-uk-lokkgin.godaddysites.com
+0.0.0.0 qqv.fat.temp-bh.newfold-dev.site
 0.0.0.0 qqvagirisgrntonizlemenutr.space
 0.0.0.0 qqvareklarngirisdijitall80yil.space
 0.0.0.0 qqvc.melksdesigns.best
@@ -1882479,6 +1882737,7 @@
 0.0.0.0 qrmwduvasxgrvcj.shop
 0.0.0.0 qrmwhzdy.diabetes-sport.de
 0.0.0.0 qrmzxod.hockeytech.biz
+0.0.0.0 qrn.ear.temp-bh.newfold-dev.site
 0.0.0.0 qrn542.topupglobaluc.com
 0.0.0.0 qrnesign.com
 0.0.0.0 qrnigroup.xyz
@@ -1882737,6 +1882996,7 @@
 0.0.0.0 qscub.blogspot.li
 0.0.0.0 qscub.blogspot.tw
 0.0.0.0 qscyykjffoxffyxq-dot-millinium.ey.r.appspot.com
+0.0.0.0 qsd.npv.temp-bh.newfold-dev.site
 0.0.0.0 qsd2xjpzfky.site
 0.0.0.0 qsd65qhhg5gab.com
 0.0.0.0 qsdabd.com
@@ -1882788,6 +1883048,7 @@
 0.0.0.0 qsgwb.com
 0.0.0.0 qsgwp.babythree.sbs
 0.0.0.0 qsgwp.exchangeat.sbs
+0.0.0.0 qsh.ehb.temp-bh.newfold-dev.site
 0.0.0.0 qshegon.ga
 0.0.0.0 qshgyy.com
 0.0.0.0 qshhqhshqhhdjq-hqshqjdjwdq.icu
@@ -1882853,6 +1883114,7 @@
 0.0.0.0 qsmsi.com
 0.0.0.0 qsmz.nycact.biz
 0.0.0.0 qsmzcev.com
+0.0.0.0 qsn.jno.temp-bh.newfold-dev.site
 0.0.0.0 qsnbl.com
 0.0.0.0 qsnfpogzjoqo6ajtgc8j.pages.dev
 0.0.0.0 qsnsafety.com.sg
@@ -1882944,6 +1883206,7 @@
 0.0.0.0 qsvps.ddns.net
 0.0.0.0 qsvrkifa.shop
 0.0.0.0 qsvyowfmwls.info
+0.0.0.0 qsw.ear.temp-bh.newfold-dev.site
 0.0.0.0 qswang.hl.cn
 0.0.0.0 qswbhz5.com
 0.0.0.0 qsweater.com
@@ -1889734,6 +1889997,7 @@
 0.0.0.0 qulxpd.radiobody.biz
 0.0.0.0 qulyneanica.com
 0.0.0.0 qum.fex.temp-bh.newfold-dev.site
+0.0.0.0 qum.npv.temp-bh.newfold-dev.site
 0.0.0.0 qumaccessories.com
 0.0.0.0 qumajoiaresourcesnet.digital
 0.0.0.0 qumaranero.xyz
@@ -1897087,6 +1897351,7 @@
 0.0.0.0 rahvarniroo.com
 0.0.0.0 rai-sushi.top
 0.0.0.0 rai.archi
+0.0.0.0 rai.ehb.temp-bh.newfold-dev.site
 0.0.0.0 rai.farm
 0.0.0.0 rai380.github.io
 0.0.0.0 rai606.github.io
@@ -1906670,6 +1906935,7 @@
 0.0.0.0 ray.claims
 0.0.0.0 ray.dium.blog
 0.0.0.0 ray.earnincentive.xyz
+0.0.0.0 ray.ehb.temp-bh.newfold-dev.site
 0.0.0.0 ray.goldenoakuk.com
 0.0.0.0 ray.io-sol.xyz
 0.0.0.0 ray.memepage.io
@@ -1909442,6 +1909708,8 @@
 0.0.0.0 rbs.dezuki.fun
 0.0.0.0 rbs.preaccelerator-acceptance.net
 0.0.0.0 rbs.prod-ap-southeast-6.prod.awsmagnolio.com
+0.0.0.0 rbs.prod-eusc-de-east-1.prod.efs.a2z.eu
+0.0.0.0 rbs.prod-us-west-2.prod.awsmagnolio.com
 0.0.0.0 rbs.taxnov.sbs
 0.0.0.0 rbs0nline.com
 0.0.0.0 rbs365.com
@@ -1910643,6 +1910911,7 @@
 0.0.0.0 rdg-connect-ptr.web.app
 0.0.0.0 rdg-diplomn.click
 0.0.0.0 rdg.dankab.dialecthosting.se
+0.0.0.0 rdg.liljemark.dialecthosting.se
 0.0.0.0 rdg0u5n7237r5.life
 0.0.0.0 rdgagro.com
 0.0.0.0 rdgateway.optimism.sdailynews.com
@@ -1910896,6 +1911165,7 @@
 0.0.0.0 rds.receive-coinbase.com
 0.0.0.0 rds.restoring-coinbase.com
 0.0.0.0 rds.rps205.org
+0.0.0.0 rds.samuelssons.dialecthosting.se
 0.0.0.0 rds.toftonline.com
 0.0.0.0 rds1.dmg-tech.com
 0.0.0.0 rds2020.space
@@ -1953089,6 +1953359,7 @@
 0.0.0.0 rgbytesp.xyz
 0.0.0.0 rgbytespe.xyz
 0.0.0.0 rgbyz.com
+0.0.0.0 rgc.us-east-1.mw.data-discovery.fsoufi.people.aws.dev
 0.0.0.0 rgcf.uk.com
 0.0.0.0 rgcgear.shop
 0.0.0.0 rgcirc.org
@@ -1960971,6 +1961242,7 @@
 0.0.0.0 rltravelsmv.com
 0.0.0.0 rltsk.cn
 0.0.0.0 rltsltss.store
+0.0.0.0 rlu.fat.temp-bh.newfold-dev.site
 0.0.0.0 rlu86-0y5-me3h-svqi0-11-10-2026-aa.pages.dev
 0.0.0.0 rluba-mod.sbs
 0.0.0.0 rluesewd.top
@@ -1961290,6 +1961562,7 @@
 0.0.0.0 rmht.apexpad.io
 0.0.0.0 rmhvplaiijjuvsow-dot-millinium.ey.r.appspot.com
 0.0.0.0 rmhzs.com
+0.0.0.0 rmi.ehb.temp-bh.newfold-dev.site
 0.0.0.0 rmi.ispsport.shop
 0.0.0.0 rmia.academy
 0.0.0.0 rmiargentina.com
@@ -1961404,6 +1961677,8 @@
 0.0.0.0 rmnt.info
 0.0.0.0 rmntnk.ru
 0.0.0.0 rmnvlnhx.shop
+0.0.0.0 rmo.ear.temp-bh.newfold-dev.site
+0.0.0.0 rmo.fat.temp-bh.newfold-dev.site
 0.0.0.0 rmobilserviisin.com
 0.0.0.0 rmoeemetamsksiont.gitbook.io
 0.0.0.0 rmoffice.be
@@ -1961415,6 +1961690,7 @@
 0.0.0.0 rmorpho.org
 0.0.0.0 rmosna.top
 0.0.0.0 rmovrj.ncessentiellebeauty.com
+0.0.0.0 rmp.bkt.temp-bh.newfold-dev.site
 0.0.0.0 rmp.computer
 0.0.0.0 rmpackage-info.com
 0.0.0.0 rmpautopecas.com
@@ -1962251,6 +1962527,7 @@
 0.0.0.0 rnnoa.com
 0.0.0.0 rnnowh.asia
 0.0.0.0 rnnthky-chpuiiik-kmprtt.live
+0.0.0.0 rno.ces.temp-bh.newfold-dev.site
 0.0.0.0 rno6qj.pro
 0.0.0.0 rno7r6baukwq.allcleanbydee2.com
 0.0.0.0 rnobilgirisirnbonuslari.online
@@ -1962429,6 +1962706,7 @@
 0.0.0.0 rnvu-islem.net
 0.0.0.0 rnvukblu.b-cdn.net
 0.0.0.0 rnw-co.com
+0.0.0.0 rnw.fsx.temp-bh.newfold-dev.site
 0.0.0.0 rnwbim.cn
 0.0.0.0 rnwinternational.com
 0.0.0.0 rnwkmzs.com
@@ -1962474,6 +1962752,7 @@
 0.0.0.0 rnyzj.coinbase-farmers.top
 0.0.0.0 rnyzj.coinbase-farmworld.xyz
 0.0.0.0 rnz-gov.com
+0.0.0.0 rnz.fgw.temp-bh.newfold-dev.site
 0.0.0.0 rnzbrsa.com
 0.0.0.0 rnzew.xyz
 0.0.0.0 rnzgov.com
@@ -1975611,6 +1975890,7 @@
 0.0.0.0 rpunic.top
 0.0.0.0 rpupubabie.com
 0.0.0.0 rpuz4-f2e-6hvw-mev68-18-09-2026-hh.pages.dev
+0.0.0.0 rpv.ehb.temp-bh.newfold-dev.site
 0.0.0.0 rpv.elevatedpass.org
 0.0.0.0 rpveb.com
 0.0.0.0 rpvijrao.icu
@@ -1975740,6 +1976020,7 @@
 0.0.0.0 rqllcpenuewi.xyz
 0.0.0.0 rqllgeauzylkqnfw-dot-millinium.ey.r.appspot.com
 0.0.0.0 rqlr.myshopzo.com
+0.0.0.0 rqm.fat.temp-bh.newfold-dev.site
 0.0.0.0 rqmgsbszfhsoplbn-dot-millinium.ey.r.appspot.com
 0.0.0.0 rqmiampkvledtwfj-dot-millinium.ey.r.appspot.com
 0.0.0.0 rqmlx.energycd.shop
@@ -1977719,6 +1978000,7 @@
 0.0.0.0 rtfyghmlnjbkhvgcfxts.blogspot.com
 0.0.0.0 rtg-arcium.xyz
 0.0.0.0 rtg.cgi.temp-bh.newfold-dev.site
+0.0.0.0 rtg.ehb.temp-bh.newfold-dev.site
 0.0.0.0 rtgddpedtts.pw
 0.0.0.0 rtgdzz.com
 0.0.0.0 rtgear.shop
@@ -2000635,6 +2000917,7 @@
 0.0.0.0 sandbox.gift
 0.0.0.0 sandbox.gifts
 0.0.0.0 sandbox.gome.one
+0.0.0.0 sandbox.gov.ih.metova.com
 0.0.0.0 sandbox.illuvium.mom
 0.0.0.0 sandbox.leozrobux.com
 0.0.0.0 sandbox.menu
@@ -2011831,6 +2012114,7 @@
 0.0.0.0 scientific-calculator-canicomp.firebaseapp.com
 0.0.0.0 scientific-calculator-canicomp.web.app
 0.0.0.0 scientific-method-worksheet.icu
+0.0.0.0 scientific-reports.ustst.aiaugmentedreports.onetakeda.com
 0.0.0.0 scientificbtc.com
 0.0.0.0 scientificbtc366.com
 0.0.0.0 scientificcounterfeit.top
@@ -2015632,6 +2015916,7 @@
 0.0.0.0 sdhypecloudservice.sbs
 0.0.0.0 sdhyr.gdhpms.cn
 0.0.0.0 sdi-diagnostic.fr
+0.0.0.0 sdi-service.us-west-2.beta.agentic.support.aws.dev
 0.0.0.0 sdi.doghead.sbs
 0.0.0.0 sdi.or.id
 0.0.0.0 sdi2jfnjmdpasd.pages.dev
@@ -2018308,6 +2018593,7 @@
 0.0.0.0 seatbeltextensionprosonline.shop
 0.0.0.0 seatbeltvaultx.click
 0.0.0.0 seatcoverskin.com
+0.0.0.0 seatdevelopmet.vu
 0.0.0.0 seateam-market.com
 0.0.0.0 seateam-offers.com
 0.0.0.0 seateam.in
@@ -2035916,6 +2036202,7 @@
 0.0.0.0 sepweeknow.ca
 0.0.0.0 sepyostylebittarettore.com
 0.0.0.0 seq-live.com
+0.0.0.0 seq.dev.k8s.conformit.com
 0.0.0.0 seqalkmonth3ds.com
 0.0.0.0 seqencemeshmi.digital
 0.0.0.0 seqingmhhd.cc
@@ -2044010,6 +2044297,7 @@
 0.0.0.0 sfs-atlassian.tech
 0.0.0.0 sfs-cooperative.com
 0.0.0.0 sfs-fs-sfsf.sbs
+0.0.0.0 sfs.vht.temp-bh.newfold-dev.site
 0.0.0.0 sfs00.com
 0.0.0.0 sfs3fg.camdvr.org
 0.0.0.0 sfsafssafasfas.com
@@ -2067863,6 +2068151,7 @@
 0.0.0.0 sisywusy.com
 0.0.0.0 sit-down-www.blogspot.com
 0.0.0.0 sit-h5.ldld3.com
+0.0.0.0 sit-itf.viewer.championdata.com
 0.0.0.0 sit-nulla-dicta.top
 0.0.0.0 sit-or.com
 0.0.0.0 sit-tight.xyz
@@ -2095472,6 +2095761,7 @@
 0.0.0.0 soleway.shop
 0.0.0.0 solex-eu.com
 0.0.0.0 solex-whitelisting.pages.dev
+0.0.0.0 solex.bd.digitals.dmattercloud.com
 0.0.0.0 solexpa.com
 0.0.0.0 solexplay.com
 0.0.0.0 solexplorer.lat
@@ -2124967,6 +2125257,7 @@
 0.0.0.0 ssd-en-us-defillama.typedream.app
 0.0.0.0 ssd-ing.com
 0.0.0.0 ssd-vip.website
+0.0.0.0 ssd.ear.temp-bh.newfold-dev.site
 0.0.0.0 ssd.ridebeside.com
 0.0.0.0 ssd10.ddns.net
 0.0.0.0 ssd3.pro
@@ -2132334,6 +2132625,7 @@
 0.0.0.0 stage.flip-x.net
 0.0.0.0 stage.gigatv-kundenboard.de
 0.0.0.0 stage.informational.life
+0.0.0.0 stage.it.glovoint.com
 0.0.0.0 stage.jp.net
 0.0.0.0 stage.kra--35-at.cc
 0.0.0.0 stage.kra-25-cc.cc
@@ -2132509,6 +2132801,7 @@
 0.0.0.0 staging.10342-coinbase.com
 0.0.0.0 staging.191315-coinbase.com
 0.0.0.0 staging.admin.api.daorel.ch
+0.0.0.0 staging.admin.hk.dmhi.letsmindstep.com
 0.0.0.0 staging.admin.humanizedblogs.com
 0.0.0.0 staging.admin.inqliautoconfig.suryagharyojna.com
 0.0.0.0 staging.admin.islamhorizon.com
@@ -2132622,6 +2132915,7 @@
 0.0.0.0 staging.phantom-support-verification.com
 0.0.0.0 staging.phantom-support-verification.net
 0.0.0.0 staging.physiciansforpeace.ph
+0.0.0.0 staging.plan.milmo.jp
 0.0.0.0 staging.platform.api.woodside
 0.0.0.0 staging.poof.thinkfuture.io
 0.0.0.0 staging.portal.islamhorizon.com
@@ -2158221,6 +2158515,7 @@
 0.0.0.0 stg.merchant.apis.prezzee.net
 0.0.0.0 stg.nyakasino.se
 0.0.0.0 stg.offers.lowi.es
+0.0.0.0 stg.payment.plaio.jp
 0.0.0.0 stg.pozivnicaonline.rs
 0.0.0.0 stg.rehlkocommercial.com
 0.0.0.0 stg.satprep.fullmarks.io
@@ -2170013,6 +2170308,7 @@
 0.0.0.0 subzidirect.globuslearning.com
 0.0.0.0 subzodeamp.cyou
 0.0.0.0 suc-khoe.net
+0.0.0.0 suc.pww.temp-bh.newfold-dev.site
 0.0.0.0 suc9898.com
 0.0.0.0 sucai-led.com
 0.0.0.0 sucai86.com
@@ -2193201,6 +2193497,7 @@
 0.0.0.0 symantec.qhloioaq.bond
 0.0.0.0 symanteclabs.com
 0.0.0.0 symanteclive.download
+0.0.0.0 symanteconlinestore.com.cn
 0.0.0.0 symantecsafe.org
 0.0.0.0 symantecsecuritycloud.com
 0.0.0.0 symantecserver.co
@@ -2219864,6 +2220161,7 @@
 0.0.0.0 tedzxrqpla.xyz
 0.0.0.0 tee-olinete.ddns.net
 0.0.0.0 tee-sushi.top
+0.0.0.0 tee.ehb.temp-bh.newfold-dev.site
 0.0.0.0 tee1.shop
 0.0.0.0 tee3.co
 0.0.0.0 tee7a7bf2fb3b094035ee09a56a6815132.ws
@@ -2242369,6 +2242667,7 @@
 0.0.0.0 test.heroserver.space
 0.0.0.0 test.hfoodbr.com.br
 0.0.0.0 test.hidreamz.in
+0.0.0.0 test.hit-click.com
 0.0.0.0 test.hkhuabishuzizichan.net
 0.0.0.0 test.hmpos.ext-kakuyasu.com
 0.0.0.0 test.home.islamhorizon.com
@@ -2242426,6 +2242725,7 @@
 0.0.0.0 test.mastercardgiftcad.com
 0.0.0.0 test.matras96.ru
 0.0.0.0 test.memeland.wiki
+0.0.0.0 test.merchant.oxpayfinancial.com
 0.0.0.0 test.mezacsg.com
 0.0.0.0 test.microsoft-pruefungen.ph
 0.0.0.0 test.mintpluto.website
@@ -2242451,6 +2242751,7 @@
 0.0.0.0 test.nouraalmutairi.com
 0.0.0.0 test.novanotes.de
 0.0.0.0 test.numerica-asbl.be
+0.0.0.0 test.ocm.tags.op.fi
 0.0.0.0 test.oeno-connexion.fr
 0.0.0.0 test.oeqxpsi0p.com
 0.0.0.0 test.oliver-graeber.de
@@ -2242477,6 +2242778,7 @@
 0.0.0.0 test.pro4ex.com
 0.0.0.0 test.prokraken.app
 0.0.0.0 test.psykeepersafron.com
+0.0.0.0 test.qr.mobileka.com
 0.0.0.0 test.rds.suryagharyojna.com
 0.0.0.0 test.remoteapps1.brooklynstuff.com
 0.0.0.0 test.rojpaymentz.com
@@ -2247017,6 +2247319,7 @@
 0.0.0.0 tfxtargetgiris.com
 0.0.0.0 tfxtargetkayit.com
 0.0.0.0 tfxxtvjsha.com
+0.0.0.0 tfy.uxx.temp-bh.newfold-dev.site
 0.0.0.0 tfy8.com
 0.0.0.0 tfy8.pro
 0.0.0.0 tfycare.shop
@@ -2261620,6 +2261923,7 @@
 0.0.0.0 tie-google.com.cn
 0.0.0.0 tie-guy.com
 0.0.0.0 tie-house.com
+0.0.0.0 tie.jno.temp-bh.newfold-dev.site
 0.0.0.0 tie12christopher30.info
 0.0.0.0 tie281chad2.xyz
 0.0.0.0 tieahams.wixsite.com
@@ -2266052,6 +2266356,7 @@
 0.0.0.0 tjoe.pages.dev
 0.0.0.0 tjoker78.com
 0.0.0.0 tjorchain.org
+0.0.0.0 tjp.ehb.temp-bh.newfold-dev.site
 0.0.0.0 tjparis-justice.fr
 0.0.0.0 tjparts123.wixsite.com
 0.0.0.0 tjpffw.asia
@@ -2267930,6 +2268235,7 @@
 0.0.0.0 tm-whatsapp.com
 0.0.0.0 tm-wqn-whatsapp.com.cn
 0.0.0.0 tm.2019mfa.com
+0.0.0.0 tm.api.dx.dev.optuminsightplatform.com
 0.0.0.0 tm.genshin-hoyoverse.com
 0.0.0.0 tm.hl.cn
 0.0.0.0 tm.ups.dx.dev.optuminsightplatform.com
@@ -2268774,6 +2269080,7 @@
 0.0.0.0 tna-afisha.ru
 0.0.0.0 tna-btc.app
 0.0.0.0 tna-rollout.com
+0.0.0.0 tna.fat.temp-bh.newfold-dev.site
 0.0.0.0 tna873miracle.com
 0.0.0.0 tnabix5.cn
 0.0.0.0 tnacawhsv.sbs
@@ -2268884,6 +2269191,7 @@
 0.0.0.0 tnivok-trelna-rf3006uhb-vjbyh-6cb712.pages.dev
 0.0.0.0 tnivum.top
 0.0.0.0 tnizationservantas.org
+0.0.0.0 tnj.fat.temp-bh.newfold-dev.site
 0.0.0.0 tnjrat.ddns.net
 0.0.0.0 tnjugc.top
 0.0.0.0 tnjuxm.cc
@@ -2286847,6 +2287155,7 @@
 0.0.0.0 tracking.dinos.vn
 0.0.0.0 tracking.directservices.it
 0.0.0.0 tracking.doubleclicked.com
+0.0.0.0 tracking.email.astrapickleball.info.vn
 0.0.0.0 tracking.email.g-asiapac.com.vn
 0.0.0.0 tracking.email.khoalamgroup.com
 0.0.0.0 tracking.email.pifamilyplus.com
@@ -2307295,6 +2307604,7 @@
 0.0.0.0 tru-stwallet.pages.dev
 0.0.0.0 tru-wallet.net
 0.0.0.0 tru-yardim-talebbini-olustur.com
+0.0.0.0 tru.ehb.temp-bh.newfold-dev.site
 0.0.0.0 tru.flation.com
 0.0.0.0 tru.trunkoriginexplosion.de
 0.0.0.0 tru1st24-7.online
@@ -2319780,6 +2320090,7 @@
 0.0.0.0 ttwweatterarartgea.ga
 0.0.0.0 ttwworld.com
 0.0.0.0 ttwwx.xyz
+0.0.0.0 ttx.jno.temp-bh.newfold-dev.site
 0.0.0.0 ttxjmi.top
 0.0.0.0 ttxpz.com
 0.0.0.0 ttxsds.com
@@ -2329324,6 +2329635,7 @@
 0.0.0.0 twizzl.io
 0.0.0.0 twizzle.lol
 0.0.0.0 twizzleflap.top
+0.0.0.0 twj.rim.temp-bh.newfold-dev.site
 0.0.0.0 twjfjdvbobksxql.ru
 0.0.0.0 twjsjt.com
 0.0.0.0 twjspdxew.icu
@@ -2332113,6 +2332425,7 @@
 0.0.0.0 tzpx.courses
 0.0.0.0 tzpyfh.pro
 0.0.0.0 tzpzc.com
+0.0.0.0 tzq.fat.temp-bh.newfold-dev.site
 0.0.0.0 tzqjaggheqbxzf.beauty
 0.0.0.0 tzqjp.com
 0.0.0.0 tzqm6.com
@@ -2333681,6 +2333994,7 @@
 0.0.0.0 uat.avaweb.lffintech.co.th
 0.0.0.0 uat.base.bh.edu.pk
 0.0.0.0 uat.coinbase-reset-support.com
+0.0.0.0 uat.dso.driscolls.com
 0.0.0.0 uat.edu.course.movest.co
 0.0.0.0 uat.egenlayer.pro
 0.0.0.0 uat.en-berachain.app
@@ -2335712,6 +2336026,7 @@
 0.0.0.0 uesvllfparerbaa.cn
 0.0.0.0 uesvyr.info
 0.0.0.0 ueswa.top
+0.0.0.0 uet.ehb.temp-bh.newfold-dev.site
 0.0.0.0 uet830.icu
 0.0.0.0 uetchbtbhuhjtks.sbs
 0.0.0.0 uetco.com
@@ -2336127,6 +2336442,7 @@
 0.0.0.0 uftwuqydwilzyx.com
 0.0.0.0 uftx.pro
 0.0.0.0 uftxoptiontrade.us
+0.0.0.0 ufu.npv.temp-bh.newfold-dev.site
 0.0.0.0 ufuay.com
 0.0.0.0 ufuejge.cn
 0.0.0.0 ufufili.net
@@ -2337194,6 +2337510,7 @@
 0.0.0.0 uio-bnb.com.cn
 0.0.0.0 uio.akaric.fun
 0.0.0.0 uio.homes
+0.0.0.0 uio.qza.temp-bh.newfold-dev.site
 0.0.0.0 uio.superlit.ru.com
 0.0.0.0 uio5webzoom.com
 0.0.0.0 uioagr.asia
@@ -2337594,6 +2337911,7 @@
 0.0.0.0 ujx.overdezuki.fun
 0.0.0.0 ujxetpvbn.com
 0.0.0.0 ujxhyp.info
+0.0.0.0 ujy.ehb.temp-bh.newfold-dev.site
 0.0.0.0 ujybnc.datefound.sbs
 0.0.0.0 ujyfvt.blogspot.be
 0.0.0.0 ujyfvt.blogspot.co.nz
@@ -2338898,6 +2339216,7 @@
 0.0.0.0 uldsin.eu
 0.0.0.0 uldundqz.xyz
 0.0.0.0 uldz48s-h02s.vercel.app
+0.0.0.0 ule.ear.temp-bh.newfold-dev.site
 0.0.0.0 ule1q.ciroue.com
 0.0.0.0 uleadvietnam.com
 0.0.0.0 uleak.vip
@@ -2340720,6 +2341039,7 @@
 0.0.0.0 umexsafuopsa.ddns.net
 0.0.0.0 umeysvvrap.cc
 0.0.0.0 umezawa-office.com
+0.0.0.0 umf.ear.temp-bh.newfold-dev.site
 0.0.0.0 umfayjdc.xyz
 0.0.0.0 umfbt.tokyoca.top
 0.0.0.0 umfcff.com
@@ -2341010,6 +2341330,7 @@
 0.0.0.0 umtugxsg.com
 0.0.0.0 umtxrelay.xyz
 0.0.0.0 umu-coin.com
+0.0.0.0 umu.dwx.temp-bh.newfold-dev.site
 0.0.0.0 umu.kurskmed.com
 0.0.0.0 umuchu.hopto.org
 0.0.0.0 umucmqz.ru
@@ -2358135,6 +2358456,8 @@
 0.0.0.0 us-e.app
 0.0.0.0 us-east-1-backend-persistent.wasmer.app
 0.0.0.0 us-east-1.a.qa.connectors.acxiom.services
+0.0.0.0 us-east-1.beta.api.mconn.amazon.dev
+0.0.0.0 us-east-1.gamma.api.mconn.amazon.dev
 0.0.0.0 us-east-1.signin-aws-console.com
 0.0.0.0 us-east-1.signin.aws.sunpharma.me
 0.0.0.0 us-east-1.tixte.net
@@ -2359065,6 +2359388,7 @@
 0.0.0.0 us-welcome-metamask-log.pages.dev
 0.0.0.0 us-welcome-metamsk-cdn.square.site
 0.0.0.0 us-wellaback.com
+0.0.0.0 us-west-2.alpha.andes-lf-catalog.bdt.amazon.dev
 0.0.0.0 us-west-2.nestjs.533535135661.gamma.enterprise.webapp.kuiper.amazon.dev
 0.0.0.0 us-west-2.protection.sophos.com
 0.0.0.0 us-west-coinbase.com
@@ -2375334,6 +2375658,7 @@
 0.0.0.0 uw9i.coinbase-farmworld.top
 0.0.0.0 uw9i.v2-curvefinance.xyz
 0.0.0.0 uw9paqd2qkbbmnpj.servecounterstrike.com
+0.0.0.0 uwa.grh.temp-bh.newfold-dev.site
 0.0.0.0 uwadiutonow.xyz
 0.0.0.0 uwadvstg.wpengine.com
 0.0.0.0 uwafuhu.top
@@ -2387381,6 +2387706,7 @@
 0.0.0.0 vapyguu.lovable.app
 0.0.0.0 vapyguu.pro
 0.0.0.0 vaq.fat.temp-bh.newfold-dev.site
+0.0.0.0 vaq.qza.temp-bh.newfold-dev.site
 0.0.0.0 vaq.yfz.temp-bh.newfold-dev.site
 0.0.0.0 vaqexotob.info
 0.0.0.0 vaqikehonsolutionsnet.click
@@ -2389147,6 +2389473,7 @@
 0.0.0.0 vault.72811coinbase.com
 0.0.0.0 vault.72831coinbase.com
 0.0.0.0 vault.akidscaliedbeast.com
+0.0.0.0 vault.autodesk.services.opticept.se
 0.0.0.0 vault.base0001.x8s.eu
 0.0.0.0 vault.co.com
 0.0.0.0 vault.coinbase-custody.com
@@ -2390111,6 +2390438,7 @@
 0.0.0.0 vavuyiispartners.click
 0.0.0.0 vavvada.click
 0.0.0.0 vavxvpro.icu
+0.0.0.0 vaw.ehb.temp-bh.newfold-dev.site
 0.0.0.0 vaw3b.wiki
 0.0.0.0 vawawoliqisresources.digital
 0.0.0.0 vaweapsoeaiot.site
@@ -2390699,6 +2391027,7 @@
 0.0.0.0 vbpphingemne.space
 0.0.0.0 vbq.uk.com
 0.0.0.0 vbqxtpqyzjgkquc.vnsr1001.cc
+0.0.0.0 vbr.ljd.temp-bh.newfold-dev.site
 0.0.0.0 vbr5p-mqaaa-aaaab-qbs7q-cai.icp0.io
 0.0.0.0 vbrake.click
 0.0.0.0 vbrdmcokpzxol.com
@@ -2390866,6 +2391195,7 @@
 0.0.0.0 vcasx.com
 0.0.0.0 vcaxvf.info
 0.0.0.0 vcb-diem-vn.com
+0.0.0.0 vcb.ehb.temp-bh.newfold-dev.site
 0.0.0.0 vcb325df.christmas
 0.0.0.0 vcb325df.pics
 0.0.0.0 vcb325df.shop
@@ -2390969,6 +2391299,7 @@
 0.0.0.0 vcfullstackcapital.sbs
 0.0.0.0 vcfwxdw.click
 0.0.0.0 vcfx.top
+0.0.0.0 vcg.ehb.temp-bh.newfold-dev.site
 0.0.0.0 vcgamb.cc
 0.0.0.0 vcgen-uiaaa-aaaab-qbvcq-cai.icp0.io
 0.0.0.0 vcgfdfgfg.weebly.com
@@ -2391018,6 +2391349,7 @@
 0.0.0.0 vckauy.info
 0.0.0.0 vcklmnnejwxx.pw
 0.0.0.0 vckwwxb-premiumdipnkpremiumdipnkpremiumdiplomnk5-premium.click
+0.0.0.0 vcl.ydo.temp-bh.newfold-dev.site
 0.0.0.0 vclarion.top
 0.0.0.0 vclbolgfxi.wwcoinbase.com
 0.0.0.0 vcldsa.homes
@@ -2391061,6 +2391393,7 @@
 0.0.0.0 vcnweb-whatsapp.com
 0.0.0.0 vcnwsfyhrgecqt.shop
 0.0.0.0 vcnzrjum.shop
+0.0.0.0 vco.fat.temp-bh.newfold-dev.site
 0.0.0.0 vco.kr
 0.0.0.0 vcode-cloud-demo.karambasecurity.io
 0.0.0.0 vcodee.click
@@ -2391288,6 +2391621,7 @@
 0.0.0.0 vdburasibskakcmahd.com.tr
 0.0.0.0 vdbxrewards.store
 0.0.0.0 vdc-collab.land
+0.0.0.0 vdc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 vdc.re
 0.0.0.0 vdcasin787.com
 0.0.0.0 vdcasino-newsfifa.icu
@@ -2392225,6 +2392559,7 @@
 0.0.0.0 vectorcyberteam.pics
 0.0.0.0 vectordataconsulting.forum
 0.0.0.0 vectordawn.icu
+0.0.0.0 vectordb.know.ic1.statefarm
 0.0.0.0 vectordeltagroup.digital
 0.0.0.0 vectordigitalforge.digital
 0.0.0.0 vectordigitaltrust.digital
@@ -2405404,6 +2405739,7 @@
 0.0.0.0 vfkjue.bond
 0.0.0.0 vfksc.cyou
 0.0.0.0 vfky98.icu
+0.0.0.0 vfl.hwi.temp-bh.newfold-dev.site
 0.0.0.0 vflaumrvkf.com
 0.0.0.0 vfldeniy.com
 0.0.0.0 vfldtglyewhwrl.com
@@ -2408610,6 +2408946,7 @@
 0.0.0.0 vify.pages.dev
 0.0.0.0 vifymedia.shop
 0.0.0.0 vig-group.com
+0.0.0.0 vig-identity-fe.sit.vig.cz
 0.0.0.0 vig-newsletter.info
 0.0.0.0 vig.dao06.cn
 0.0.0.0 vigabet365.com
@@ -2411843,6 +2412180,7 @@
 0.0.0.0 vipprojecttsg-001-site1.jtempurl.com
 0.0.0.0 vipproshirt.com
 0.0.0.0 vipps-mobilepay-online.com
+0.0.0.0 vipps.no.openpos.tech
 0.0.0.0 vippveraproject.com
 0.0.0.0 vippveraprojectozel.com
 0.0.0.0 vipqf777.com
@@ -2426910,6 +2427248,8 @@
 0.0.0.0 vpcardex.com
 0.0.0.0 vpcardex.pages.dev
 0.0.0.0 vpcas.com
+0.0.0.0 vpce.amrkasm-buy.dev.infoagentservice.agi.aws.dev
+0.0.0.0 vpce.amrkasm-kas.dev.infoagentservice.agi.aws.dev
 0.0.0.0 vpcfirewall.xyz
 0.0.0.0 vpchinmay.github.io
 0.0.0.0 vpchurch.net
@@ -2426974,6 +2427314,7 @@
 0.0.0.0 vpkamifndkltitx.ru
 0.0.0.0 vpkatsbit.com
 0.0.0.0 vpkwell.shop
+0.0.0.0 vpl.ehb.temp-bh.newfold-dev.site
 0.0.0.0 vplabs.shop
 0.0.0.0 vpladvogados.com.br
 0.0.0.0 vplayfuel.com
@@ -2427376,6 +2427717,7 @@
 0.0.0.0 vputin.pk
 0.0.0.0 vpuwf-38a-gnc6-bc1zx-26-09-2026-hh.pages.dev
 0.0.0.0 vpv-ger.azureedge.net
+0.0.0.0 vpv.ehb.temp-bh.newfold-dev.site
 0.0.0.0 vpvalidationprocess.com
 0.0.0.0 vpvoleov.xyz
 0.0.0.0 vpvp99.ddns.net
@@ -2427474,6 +2427816,7 @@
 0.0.0.0 vqnumkecyboo.info
 0.0.0.0 vqnxt72mjwr-kldzprel-9b6d4e-yp777a.pages.dev
 0.0.0.0 vqnxt8bskra-kldzpwur-9e0f5c-yp000a.pages.dev
+0.0.0.0 vqo.lka.temp-bh.newfold-dev.site
 0.0.0.0 vqod.mediastay.sbs
 0.0.0.0 vqotia.asia
 0.0.0.0 vqozru.asianhotel.shop
@@ -2443719,6 +2444062,8 @@
 0.0.0.0 warmoth-ai.com
 0.0.0.0 warmouthkernel.click
 0.0.0.0 warmoutrageous.top
+0.0.0.0 warmpool-refresher.cell1.eu-central-1.gamma.jes.glue.aws.dev
+0.0.0.0 warmpool-refresher.cell2.eu-south-2.gamma.jes.glue.aws.dev
 0.0.0.0 warmqng.qpon
 0.0.0.0 warmrainbow.com
 0.0.0.0 warmreacha-iota.vercel.app
@@ -2445718,6 +2446063,7 @@
 0.0.0.0 way-to-ai.com
 0.0.0.0 way-whatapp.com.cn
 0.0.0.0 way.center
+0.0.0.0 way.ehb.temp-bh.newfold-dev.site
 0.0.0.0 way.securewebgateway.com
 0.0.0.0 way102.com
 0.0.0.0 way2check.cv
@@ -2446246,6 +2446592,7 @@
 0.0.0.0 wbkgshizligcsode.com
 0.0.0.0 wbkk.weea1.icu
 0.0.0.0 wbkwooobbdii.com
+0.0.0.0 wbl.lmn.temp-bh.newfold-dev.site
 0.0.0.0 wblackstonemarkets.com
 0.0.0.0 wblg1-i83-jxjh-ide5n-11-10-2026-aa.pages.dev
 0.0.0.0 wblhxldqrmwdujk.sbs
@@ -2447084,6 +2447431,7 @@
 0.0.0.0 wdevletsosyaldestek.com
 0.0.0.0 wdex.ddns.net
 0.0.0.0 wdex06.com
+0.0.0.0 wdf.ehb.temp-bh.newfold-dev.site
 0.0.0.0 wdfg.manfeature.club
 0.0.0.0 wdfgfhgjhkjklwdfgjhshhfghg.weebly.com
 0.0.0.0 wdfgrhfewd.shop
@@ -2460355,11 +2460703,13 @@
 0.0.0.0 website-016f1531.oha.ear.temp-bh.newfold-dev.site
 0.0.0.0 website-01ae805f.tsa.qxs.temp-bh.newfold-dev.site
 0.0.0.0 website-0239e6cf.mat.cdc.temp-bh.newfold-dev.site
+0.0.0.0 website-0a6a7cb1.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 website-0ba5cb26.futureminds4kids.org
 0.0.0.0 website-0d56d4bd.gbm.sdq.temp-bh.newfold-dev.site
 0.0.0.0 website-1.ghost.io
 0.0.0.0 website-1096ff9b.xls.fat.temp-bh.newfold-dev.site
 0.0.0.0 website-1336af7e.uvm.hfd.temp-bh.newfold-dev.site
+0.0.0.0 website-16807509.xgr.rqx.temp-bh.newfold-dev.site
 0.0.0.0 website-1ce80eb5.qli.ehb.temp-bh.newfold-dev.site
 0.0.0.0 website-1e67755a.qli.ehb.temp-bh.newfold-dev.site
 0.0.0.0 website-1x165.shop
@@ -2460384,6 +2460734,7 @@
 0.0.0.0 website-62330.convertflowpages.com
 0.0.0.0 website-63477.convertflowpages.com
 0.0.0.0 website-64060013.frisbeedogs.us
+0.0.0.0 website-6b8bf938.mat.cdc.temp-bh.newfold-dev.site
 0.0.0.0 website-6bacded7.drc.rqx.temp-bh.newfold-dev.site
 0.0.0.0 website-6f83e4b6.gqy.aef.temp-bh.newfold-dev.site
 0.0.0.0 website-7376f90b.yxa.fat.temp-bh.newfold-dev.site
@@ -2460391,11 +2460742,13 @@
 0.0.0.0 website-82dc6793.drc.rqx.temp-bh.newfold-dev.site
 0.0.0.0 website-89f0e8ab.yxa.fat.temp-bh.newfold-dev.site
 0.0.0.0 website-8a4d2ff6.parisairportshuttleservice.com
+0.0.0.0 website-8c3be462.mat.cdc.temp-bh.newfold-dev.site
 0.0.0.0 website-8e34a09d.oha.ear.temp-bh.newfold-dev.site
 0.0.0.0 website-9988a09b.mobimark.net
 0.0.0.0 website-9e2fce2d.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 website-9fd593ba.drc.rqx.temp-bh.newfold-dev.site
 0.0.0.0 website-9v1.pages.dev
+0.0.0.0 website-a22289c0.yxa.fat.temp-bh.newfold-dev.site
 0.0.0.0 website-abcfa511.continentalcleaners.org
 0.0.0.0 website-ac3e38b1.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 website-ac99ce2d.qli.ehb.temp-bh.newfold-dev.site
@@ -2460409,6 +2460762,7 @@
 0.0.0.0 website-b8f51e4a.drc.rqx.temp-bh.newfold-dev.site
 0.0.0.0 website-baidusports.com.cn
 0.0.0.0 website-banjarmasin.pages.dev
+0.0.0.0 website-bd89b521.qaj.ear.temp-bh.newfold-dev.site
 0.0.0.0 website-blackjack.com
 0.0.0.0 website-bridge.wixstudio.com
 0.0.0.0 website-c3eb968c.gbm.sdq.temp-bh.newfold-dev.site
@@ -2460417,6 +2460771,7 @@
 0.0.0.0 website-c8f8d8ee.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 website-cb9a3496.strategy.vision
 0.0.0.0 website-cbaea607.rocketters.com
+0.0.0.0 website-cee20db8.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 website-checker.tk
 0.0.0.0 website-clone-pi.vercel.app
 0.0.0.0 website-clone-six.vercel.app
@@ -2468000,6 +2468355,7 @@
 0.0.0.0 wgwuhauaqcrx.com
 0.0.0.0 wgwuwxej.sbs
 0.0.0.0 wgwxns.com
+0.0.0.0 wgx.jdq.temp-bh.newfold-dev.site
 0.0.0.0 wgxcaxf.cn
 0.0.0.0 wgxcyhhjixzuzpsnzsnz.app.link
 0.0.0.0 wgxdhl.com
@@ -2480385,6 +2480741,7 @@
 0.0.0.0 wjulbucks.info
 0.0.0.0 wjvu56n.cc
 0.0.0.0 wjw.btq.temp-bh.newfold-dev.site
+0.0.0.0 wjw.zfk.temp-bh.newfold-dev.site
 0.0.0.0 wjw12.sunfun.website
 0.0.0.0 wjwai.cc
 0.0.0.0 wjwang8.com
@@ -2480632,6 +2480989,7 @@
 0.0.0.0 wkvpxli.brokersite.sbs
 0.0.0.0 wkvqbxzfvstwyerdcnjauh-th08bay-dsn2.vercel.app
 0.0.0.0 wkvth.lawsouth.club
+0.0.0.0 wkw.ehb.temp-bh.newfold-dev.site
 0.0.0.0 wkw1my.info
 0.0.0.0 wkw6z75qs25gdnzaq19nwa.org
 0.0.0.0 wkwggnhgriwkr.space
@@ -2480816,6 +2481174,7 @@
 0.0.0.0 wlavor-bintel-rf3006bnh-mrkt-grendal.pages.dev
 0.0.0.0 wlavor-pintel-5x04da-nrkt-wrendal.pages.dev
 0.0.0.0 wlawl.top
+0.0.0.0 wlb.fat.temp-bh.newfold-dev.site
 0.0.0.0 wlb25-obf-0u98-6dg3h-30-09-2026-aa.pages.dev
 0.0.0.0 wlbclaims.com
 0.0.0.0 wlbzyuvk.bond
@@ -2482094,6 +2482453,7 @@
 0.0.0.0 wnfqxv.com
 0.0.0.0 wnfrtnr.de
 0.0.0.0 wnftking-dro.com
+0.0.0.0 wng.jdq.temp-bh.newfold-dev.site
 0.0.0.0 wngd.org
 0.0.0.0 wnglfcun40902nxfz.jyfiaf.us
 0.0.0.0 wngnqp805q9236wngnqp805q9236.goingto.pindrophs.com
@@ -2489333,6 +2489693,7 @@
 0.0.0.0 wpjlxvxxdnxn.blogspot.com
 0.0.0.0 wpjs1.com
 0.0.0.0 wpjz9.click
+0.0.0.0 wpk.ear.temp-bh.newfold-dev.site
 0.0.0.0 wpk12-np8-n2i9-fvngg-06122026-aa.pages.dev
 0.0.0.0 wpketpftdrkbbgq.sbs
 0.0.0.0 wpkg.ddns.net
@@ -2489529,6 +2489890,7 @@
 0.0.0.0 wps.ac.cn
 0.0.0.0 wps.cyou
 0.0.0.0 wps.dev
+0.0.0.0 wps.fat.temp-bh.newfold-dev.site
 0.0.0.0 wps.pics
 0.0.0.0 wps.rip
 0.0.0.0 wps1-wps1.com
@@ -2504674,6 +2505036,7 @@
 0.0.0.0 www.dpdparcezw.top
 0.0.0.0 www.dpdparcezy.cyou
 0.0.0.0 www.dpdwdr.vip
+0.0.0.0 www.dpf.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.dpfkny.top
 0.0.0.0 www.dpp.msz.temp-bh.newfold-dev.site
 0.0.0.0 www.dqhyqpnwjw.my
@@ -2504684,6 +2505047,7 @@
 0.0.0.0 www.drainer.jedivibe.com.ng
 0.0.0.0 www.drauia.blogspot.com
 0.0.0.0 www.dravupem.top
+0.0.0.0 www.drc.rqx.temp-bh.newfold-dev.site
 0.0.0.0 www.dreelancee.space
 0.0.0.0 www.dres-eempire.xyz
 0.0.0.0 www.drghte.blogspot.hr
@@ -2504794,6 +2505158,7 @@
 0.0.0.0 www.edxm-exchange.com
 0.0.0.0 www.eeb.fex.temp-bh.newfold-dev.site
 0.0.0.0 www.eedzwrkopf.skin
+0.0.0.0 www.ees.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.eesee-portal.xyz
 0.0.0.0 www.eeseee.io
 0.0.0.0 www.effective-program-national-free.autos
@@ -2504856,6 +2505221,7 @@
 0.0.0.0 www.elysium-system1-free.xyz
 0.0.0.0 www.elz.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.em8eli.com
+0.0.0.0 www.ema.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.email-blockchain-tx.drzaki.org
 0.0.0.0 www.emailing.nespresso.com
 0.0.0.0 www.emailmeform.com
@@ -2504913,6 +2505279,7 @@
 0.0.0.0 www.ergo-eg.com
 0.0.0.0 www.ericdelimange-dateiubertragung.online
 0.0.0.0 www.erudex.sk
+0.0.0.0 www.esh.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.esl-msg-claim.xyz
 0.0.0.0 www.espaminoles24523453.vercel.app
 0.0.0.0 www.espglobal.co
@@ -2505157,6 +2505524,7 @@
 0.0.0.0 www.fixedfloat.space
 0.0.0.0 www.fixedfloatdefi.com
 0.0.0.0 www.fixupresolve.inggbank.com
+0.0.0.0 www.fka.hke.temp-bh.newfold-dev.site
 0.0.0.0 www.fkxwama7ebnluzontqx2lq.com
 0.0.0.0 www.fl-y.com
 0.0.0.0 www.flame-fire.xigb.site
@@ -2505301,6 +2505669,7 @@
 0.0.0.0 www.fvz.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.fxcmgw.com
 0.0.0.0 www.fxf.msz.temp-bh.newfold-dev.site
+0.0.0.0 www.fxo.msz.temp-bh.newfold-dev.site
 0.0.0.0 www.fxp.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.fxumw.buzz
 0.0.0.0 www.fycak.buzz
@@ -2505371,6 +2505740,7 @@
 0.0.0.0 www.galicia.alonsoprop.com
 0.0.0.0 www.gallagames.online
 0.0.0.0 www.galxepromo.com
+0.0.0.0 www.gam.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.gam3.hrwlq.icu
 0.0.0.0 www.game-planetx.ml
 0.0.0.0 www.game-whatsapp.com.cn
@@ -2505437,6 +2505807,7 @@
 0.0.0.0 www.getusdc.cc
 0.0.0.0 www.gfehwdfvpksnmponmlkjihgfedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.gflottery.com
+0.0.0.0 www.gfq.npv.temp-bh.newfold-dev.site
 0.0.0.0 www.gfxxsdd.life
 0.0.0.0 www.gg1.pro
 0.0.0.0 www.gg1505.com
@@ -2505557,6 +2505928,7 @@
 0.0.0.0 www.gloryholesecrets.com
 0.0.0.0 www.glq.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.gltbl.buzz
+0.0.0.0 www.glw.jdq.temp-bh.newfold-dev.site
 0.0.0.0 www.glx.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.gmailmsg.com
 0.0.0.0 www.gmamigos.com
@@ -2505894,6 +2506266,7 @@
 0.0.0.0 www.gpk.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.gpn.mrc.temp-bh.newfold-dev.site
 0.0.0.0 www.gpswl.buzz
+0.0.0.0 www.gqy.aef.temp-bh.newfold-dev.site
 0.0.0.0 www.gracapglogin.com
 0.0.0.0 www.grade.us
 0.0.0.0 www.gradeus.vip
@@ -2505924,6 +2506297,7 @@
 0.0.0.0 www.guardiadental.com
 0.0.0.0 www.guggenheimeu.com
 0.0.0.0 www.guggenheimex.com
+0.0.0.0 www.guj.qxs.temp-bh.newfold-dev.site
 0.0.0.0 www.gunlerden.cu.ma
 0.0.0.0 www.gunthervw.com
 0.0.0.0 www.guru.cdek.digital
@@ -2506054,6 +2506428,7 @@
 0.0.0.0 www.hingshealth.com
 0.0.0.0 www.hippie-lifekrew.com
 0.0.0.0 www.hippielifekrew.pw
+0.0.0.0 www.hje.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.hjjg.cc
 0.0.0.0 www.hkjihgrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.hkwb.net
@@ -2506126,6 +2506501,7 @@
 0.0.0.0 www.hqzwm.buzz
 0.0.0.0 www.hr.kubersvvap.com
 0.0.0.0 www.hrfs.cc
+0.0.0.0 www.hrk.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.hrt.is
 0.0.0.0 www.hrtraining.ro
 0.0.0.0 www.hrw.jno.temp-bh.newfold-dev.site
@@ -2506183,6 +2506559,7 @@
 0.0.0.0 www.hzcwq.buzz
 0.0.0.0 www.hzhzb86.sbs
 0.0.0.0 www.hzkyjc.com
+0.0.0.0 www.hzm.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.hzskg.buzz
 0.0.0.0 www.hzyirvutorqlknmlgfehgfadhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.i-genesys.com
@@ -2506228,6 +2506605,7 @@
 0.0.0.0 www.igc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.igk66.com
 0.0.0.0 www.ihponline.co.uk
+0.0.0.0 www.iik.jno.temp-bh.newfold-dev.site
 0.0.0.0 www.iipm.ac.in
 0.0.0.0 www.iit.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.iitzu.buzz
@@ -2506381,6 +2506759,7 @@
 0.0.0.0 www.iquqy.ml
 0.0.0.0 www.iremoval.us
 0.0.0.0 www.ironcageclash.com
+0.0.0.0 www.irs.pvl.temp-bh.newfold-dev.site
 0.0.0.0 www.irukawellfoundation.com
 0.0.0.0 www.iscahm.com
 0.0.0.0 www.isilyardim.com
@@ -2506453,6 +2506832,7 @@
 0.0.0.0 www.jarvisbranding.com
 0.0.0.0 www.javiagmedia.co.tz
 0.0.0.0 www.javvietsub.live
+0.0.0.0 www.jbk.kfj.temp-bh.newfold-dev.site
 0.0.0.0 www.jbvpx.buzz
 0.0.0.0 www.jby.mbl.temp-bh.newfold-dev.site
 0.0.0.0 www.jc.apsvm.top
@@ -2506468,6 +2506848,7 @@
 0.0.0.0 www.jeecoins.com
 0.0.0.0 www.jenntechsystems.com
 0.0.0.0 www.jessypedrosa.com
+0.0.0.0 www.jew.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.jewfouyou.shop
 0.0.0.0 www.jeyshanker.com
 0.0.0.0 www.jfm-whatsapp.com.cn
@@ -2506491,6 +2506872,7 @@
 0.0.0.0 www.jkm.jdq.temp-bh.newfold-dev.site
 0.0.0.0 www.jlbjldbddjsaaw.weebly.com
 0.0.0.0 www.jm75.vip
+0.0.0.0 www.jmk.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.jmn.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.jndaj.top
 0.0.0.0 www.jndftj.com
@@ -2506538,6 +2506920,7 @@
 0.0.0.0 www.just-lend.io
 0.0.0.0 www.justflyme.com
 0.0.0.0 www.juztexplore.com
+0.0.0.0 www.jvx.jno.temp-bh.newfold-dev.site
 0.0.0.0 www.jxtjkggd.lol
 0.0.0.0 www.jxy518.com
 0.0.0.0 www.jybsac.net.pe
@@ -2506610,6 +2506993,7 @@
 0.0.0.0 www.kff.org.kw
 0.0.0.0 www.kfhwtsrmponmlkjihgbadhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.kgveiofg.ink
+0.0.0.0 www.kho.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.khuga.world
 0.0.0.0 www.kid.msz.temp-bh.newfold-dev.site
 0.0.0.0 www.kif.ear.temp-bh.newfold-dev.site
@@ -2506649,6 +2507033,7 @@
 0.0.0.0 www.knj.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.knowledgewithus.com
 0.0.0.0 www.knoxalliance.store
+0.0.0.0 www.knw.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.kodapandant-otherside.xyz
 0.0.0.0 www.kodapendant.online
 0.0.0.0 www.koh-i-noor.cz
@@ -2506717,6 +2507102,7 @@
 0.0.0.0 www.kymerswap.com
 0.0.0.0 www.kyw.msz.temp-bh.newfold-dev.site
 0.0.0.0 www.kywrg.buzz
+0.0.0.0 www.kyy.npv.temp-bh.newfold-dev.site
 0.0.0.0 www.kzchart1-free.xyz
 0.0.0.0 www.kzucnjt.top
 0.0.0.0 www.l1v3f.trackingclient.xyz
@@ -2506862,6 +2507248,7 @@
 0.0.0.0 www.little-fingers-playschool.co.za
 0.0.0.0 www.littleponies.xyz
 0.0.0.0 www.littllpepe.com
+0.0.0.0 www.liv.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.live-tiktok.shop
 0.0.0.0 www.live-woofi.com
 0.0.0.0 www.live.kuberrswap.com
@@ -2506952,6 +2507339,7 @@
 0.0.0.0 www.lpi.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.lpy.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.lqapm.buzz
+0.0.0.0 www.lql.lmn.temp-bh.newfold-dev.site
 0.0.0.0 www.lqt.msz.temp-bh.newfold-dev.site
 0.0.0.0 www.lrbek.buzz
 0.0.0.0 www.lrd.qxs.temp-bh.newfold-dev.site
@@ -2506989,6 +2507377,7 @@
 0.0.0.0 www.lwczflwovk.my
 0.0.0.0 www.lxeqy.buzz
 0.0.0.0 www.lxopoo.com
+0.0.0.0 www.lxx.fod.temp-bh.newfold-dev.site
 0.0.0.0 www.ly-yes.games
 0.0.0.0 www.lynaoawasa.skin
 0.0.0.0 www.lyncdiscover.sitemap.billionair.click
@@ -2507390,6 +2507779,7 @@
 0.0.0.0 www.mjhgfd.top
 0.0.0.0 www.mjxmcm.shop
 0.0.0.0 www.mkf.ylz.temp-bh.newfold-dev.site
+0.0.0.0 www.mkj.jno.temp-bh.newfold-dev.site
 0.0.0.0 www.mklbit.com
 0.0.0.0 www.mkloi.com
 0.0.0.0 www.mkousa.com
@@ -2507456,6 +2507846,7 @@
 0.0.0.0 www.movcandt.net
 0.0.0.0 www.movierulzfree.shop
 0.0.0.0 www.movique.cyou
+0.0.0.0 www.mow.qxs.temp-bh.newfold-dev.site
 0.0.0.0 www.moysg.buzz
 0.0.0.0 www.mpf.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.mpgardens55.com
@@ -2507463,12 +2507854,14 @@
 0.0.0.0 www.mpy.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.mqi.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.mqtt-logger.refresherboxx.com
+0.0.0.0 www.mrg.nrc.temp-bh.newfold-dev.site
 0.0.0.0 www.mrh.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.mrut.io
 0.0.0.0 www.mrvivo.com
 0.0.0.0 www.mrztvbfmum.yoga
 0.0.0.0 www.ms365peru.birktrans.pe
 0.0.0.0 www.msafe.idcos.top
+0.0.0.0 www.msj.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.msoid.kubersvap.com
 0.0.0.0 www.mstrclaim.website
 0.0.0.0 www.mta-sts.satan.world
@@ -2507563,6 +2507956,7 @@
 0.0.0.0 www.myepaw.com
 0.0.0.0 www.myetherwallet.tw
 0.0.0.0 www.myetherwalletie.com
+0.0.0.0 www.myl.lce.temp-bh.newfold-dev.site
 0.0.0.0 www.myloginprofile.com
 0.0.0.0 www.mymonero-web.com
 0.0.0.0 www.mymonero.pro
@@ -2507679,6 +2508073,7 @@
 0.0.0.0 www.nextmegamart.fun
 0.0.0.0 www.nexusmutualprotocol.com
 0.0.0.0 www.nfarcade1-free.xyz
+0.0.0.0 www.nff.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.nfhgt.com
 0.0.0.0 www.nfonap.com
 0.0.0.0 www.nfprompt.org
@@ -2507714,6 +2508109,7 @@
 0.0.0.0 www.niftygotewey.com
 0.0.0.0 www.niftyxgateway.com
 0.0.0.0 www.nihaotoken.net
+0.0.0.0 www.nikkisnap20260601.xhostcustomers.co.uk
 0.0.0.0 www.nillionreward.com.chirppad.com
 0.0.0.0 www.niloimpex.com
 0.0.0.0 www.ninetailsnfts.com
@@ -2507729,6 +2508125,7 @@
 0.0.0.0 www.nlb-klik.com
 0.0.0.0 www.nm8u2cww.com
 0.0.0.0 www.nmdmgruuhk.yoga
+0.0.0.0 www.nmk.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.nn1665.com
 0.0.0.0 www.nnl.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.no-mura.vip
@@ -2507764,10 +2508161,12 @@
 0.0.0.0 www.nowaykira.freevnn.com
 0.0.0.0 www.noxcn.com
 0.0.0.0 www.npffms.top
+0.0.0.0 www.nph.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.npl.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.nqlonmhgfehcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.nqo.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.nqpknmhgfihcfedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
+0.0.0.0 www.nqv.ces.temp-bh.newfold-dev.site
 0.0.0.0 www.nrc.wales
 0.0.0.0 www.nrcc.fans
 0.0.0.0 www.nrconectividad.online
@@ -2507794,6 +2508193,7 @@
 0.0.0.0 www.nt.westonlb.com
 0.0.0.0 www.nta.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.nteewfbb.top
+0.0.0.0 www.ntj.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.ntra120.com
 0.0.0.0 www.nuacessogold.fun
 0.0.0.0 www.nucleax-ws.top
@@ -2507807,6 +2508207,7 @@
 0.0.0.0 www.nxc75.trackingserver.xyz
 0.0.0.0 www.nzceb.buzz
 0.0.0.0 www.nzm.ljd.temp-bh.newfold-dev.site
+0.0.0.0 www.nzr.fsx.temp-bh.newfold-dev.site
 0.0.0.0 www.o2-login.info
 0.0.0.0 www.oamsis.tech
 0.0.0.0 www.oasisconvention.com
@@ -2507900,6 +2508301,7 @@
 0.0.0.0 www.oneworldimmigration.ca
 0.0.0.0 www.oneyac.com
 0.0.0.0 www.onionurl.xyz
+0.0.0.0 www.onl.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.onl1ne-cityp1chnha2026.hstn.me
 0.0.0.0 www.online-reader.com
 0.0.0.0 www.online.ubainvestmentltd.com
@@ -2508052,6 +2508454,7 @@
 0.0.0.0 www.page-seedify.ch
 0.0.0.0 www.page.safebridges-node.com
 0.0.0.0 www.paguesempararbr.site
+0.0.0.0 www.pak.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.pakful.co.ke
 0.0.0.0 www.palagan.com
 0.0.0.0 www.palmedeurope.eu
@@ -2508633,6 +2509036,7 @@
 0.0.0.0 www.pvrdn.ml
 0.0.0.0 www.pvzuxrbeeo.yoga
 0.0.0.0 www.pwm.fat.temp-bh.newfold-dev.site
+0.0.0.0 www.pxl.ylz.temp-bh.newfold-dev.site
 0.0.0.0 www.pxtderqxeu.my
 0.0.0.0 www.pythdrop.live
 0.0.0.0 www.pythnet.org
@@ -2508659,6 +2509063,7 @@
 0.0.0.0 www.qiuyeqgmsyumeise.com
 0.0.0.0 www.qkfpcgkddd.yoga
 0.0.0.0 www.qkshhdjrbd.work
+0.0.0.0 www.qli.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.qmobility2.cn
 0.0.0.0 www.qmobilitys2.cn
 0.0.0.0 www.qmobilitysid.com
@@ -2508687,6 +2509092,7 @@
 0.0.0.0 www.qpsnmponmhgfihgrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.qqn.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.qqv.fex.temp-bh.newfold-dev.site
+0.0.0.0 www.qqv.jdq.temp-bh.newfold-dev.site
 0.0.0.0 www.qrcodechimp.com
 0.0.0.0 www.qrcodechimp.page
 0.0.0.0 www.qruryoykgj.sbs
@@ -2508803,6 +2509209,7 @@
 0.0.0.0 www.rcblox.com.tr
 0.0.0.0 www.rccabobo.org
 0.0.0.0 www.rccgaustraliaprovincetwo.org.au
+0.0.0.0 www.rcu.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.rdx.jdq.temp-bh.newfold-dev.site
 0.0.0.0 www.real-bet365.com.cn
 0.0.0.0 www.real-generator.com
@@ -2508934,6 +2509341,7 @@
 0.0.0.0 www.rfy.nox.temp-bh.newfold-dev.site
 0.0.0.0 www.rgx.jno.temp-bh.newfold-dev.site
 0.0.0.0 www.rgxpyt.top
+0.0.0.0 www.rhf.ivv.temp-bh.newfold-dev.site
 0.0.0.0 www.rhjvfvvoicc.buzz
 0.0.0.0 www.rhpiui.cn
 0.0.0.0 www.rhx.ear.temp-bh.newfold-dev.site
@@ -2509010,6 +2509418,7 @@
 0.0.0.0 www.rpcsrestore.com
 0.0.0.0 www.rplanetnft.com
 0.0.0.0 www.rplotto.com
+0.0.0.0 www.rqe.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.rqg.aef.temp-bh.newfold-dev.site
 0.0.0.0 www.rqlojilkjedcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.rqlonmhgfihgrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
@@ -2509057,12 +2509466,14 @@
 0.0.0.0 www.ruporqlonmhkfedcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.rupsnqpknmhgfedcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.rupsrqponihgjidcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
+0.0.0.0 www.rur.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.ruten888.vip
 0.0.0.0 www.rutsrqponmhgfehcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.rvs.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.rwh.nwi.temp-bh.newfold-dev.site
 0.0.0.0 www.rxa.hfd.temp-bh.newfold-dev.site
 0.0.0.0 www.rxjapan.jp
+0.0.0.0 www.ryg.bgu.temp-bh.newfold-dev.site
 0.0.0.0 www.rygit.com
 0.0.0.0 www.rypet.com
 0.0.0.0 www.rza.ear.temp-bh.newfold-dev.site
@@ -2509175,6 +2509586,7 @@
 0.0.0.0 www.sdafi-gudgo.com
 0.0.0.0 www.sdc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.sdeyf.buzz
+0.0.0.0 www.sdf.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.sdgrhf.blogspot.ba
 0.0.0.0 www.sdsconsults.com
 0.0.0.0 www.sdt.uxx.temp-bh.newfold-dev.site
@@ -2509301,6 +2509713,7 @@
 0.0.0.0 www.sfc008.com
 0.0.0.0 www.sfs3898.shop
 0.0.0.0 www.sfundpool.xyz
+0.0.0.0 www.sfy.msz.temp-bh.newfold-dev.site
 0.0.0.0 www.sgipanama.com
 0.0.0.0 www.sgxonline268.top
 0.0.0.0 www.sh.api.brighthub.io
@@ -2509423,6 +2509836,7 @@
 0.0.0.0 www.sitemap.elephantmoney.pw
 0.0.0.0 www.sitemaps.elephantmoney.pw
 0.0.0.0 www.sitennews.com
+0.0.0.0 www.skh.qza.temp-bh.newfold-dev.site
 0.0.0.0 www.skicport.com
 0.0.0.0 www.skiholdersclaim.xyz
 0.0.0.0 www.skill-bet365.com.cn
@@ -2509779,6 +2510193,7 @@
 0.0.0.0 www.supremeskulls.whitelistmint.site
 0.0.0.0 www.supretech.com
 0.0.0.0 www.suq.ear.temp-bh.newfold-dev.site
+0.0.0.0 www.sur.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.surainfosegur.com
 0.0.0.0 www.surnty.com
 0.0.0.0 www.surprise-nat-space-kol.top
@@ -2509902,6 +2510317,7 @@
 0.0.0.0 www.taxasnovasreducao.online
 0.0.0.0 www.taxsolaw.co.za
 0.0.0.0 www.tbscbf.com
+0.0.0.0 www.tbw.zfk.temp-bh.newfold-dev.site
 0.0.0.0 www.tbybit-trade.lol
 0.0.0.0 www.tcass.com
 0.0.0.0 www.tcat.me
@@ -2509947,6 +2510363,7 @@
 0.0.0.0 www.temp.dailycatalogue.com
 0.0.0.0 www.tenant-data.help
 0.0.0.0 www.tenzvlt.com
+0.0.0.0 www.teq.rim.temp-bh.newfold-dev.site
 0.0.0.0 www.teraereum.com
 0.0.0.0 www.termocam.it
 0.0.0.0 www.terrabit.cfd
@@ -2509956,6 +2510373,7 @@
 0.0.0.0 www.teslastockpumps.com
 0.0.0.0 www.teslaxcrypto.space
 0.0.0.0 www.test.ckgenkai.com
+0.0.0.0 www.test.fotogatan.se
 0.0.0.0 www.test.gcashgame.ph
 0.0.0.0 www.test.kubersvvap.com
 0.0.0.0 www.test.zapwallet.tk
@@ -2510023,6 +2510441,7 @@
 0.0.0.0 www.thewebclinic.co.uk
 0.0.0.0 www.thewinkiess1.xyz
 0.0.0.0 www.thfxwa.shop
+0.0.0.0 www.thh.npv.temp-bh.newfold-dev.site
 0.0.0.0 www.thlnk.xyz
 0.0.0.0 www.thorchaim.click
 0.0.0.0 www.thorchaim.store
@@ -2510058,6 +2510477,7 @@
 0.0.0.0 www.tioshxnsu.top
 0.0.0.0 www.tioshxouy.top
 0.0.0.0 www.tipsscreencapspe.autos
+0.0.0.0 www.tis.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.titok.cc
 0.0.0.0 www.tjl.nwi.temp-bh.newfold-dev.site
 0.0.0.0 www.tjo.ehb.temp-bh.newfold-dev.site
@@ -2510089,6 +2510509,7 @@
 0.0.0.0 www.tmtfinance.co.za
 0.0.0.0 www.tmurbanmallq.shop
 0.0.0.0 www.tnhqc.com
+0.0.0.0 www.tnk.mjt.temp-bh.newfold-dev.site
 0.0.0.0 www.toboterum-web3.online
 0.0.0.0 www.tog.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.tok.ces.temp-bh.newfold-dev.site
@@ -2510237,6 +2510658,7 @@
 0.0.0.0 www.tutmedfgs.top
 0.0.0.0 www.tutransaccion.com
 0.0.0.0 www.tv.thisisnottv.tv
+0.0.0.0 www.tvk.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.tvnoom.net
 0.0.0.0 www.tvu.qxs.temp-bh.newfold-dev.site
 0.0.0.0 www.tw-im-whatsapp.tw.cn
@@ -2510273,12 +2510695,14 @@
 0.0.0.0 www.uaenft.tech
 0.0.0.0 www.uafhk.cfd
 0.0.0.0 www.uang.life
+0.0.0.0 www.uat-login.hdfcsky.com
 0.0.0.0 www.uat.vodafone-versicherung.de
 0.0.0.0 www.ubarinvest.com
 0.0.0.0 www.ubc.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.uber-login.com
 0.0.0.0 www.ubp.com
 0.0.0.0 www.ubsnew.com
+0.0.0.0 www.ubv.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.uc-shop.vip
 0.0.0.0 www.uccoin.xyz
 0.0.0.0 www.udumo.co.za
@@ -2510300,6 +2510724,7 @@
 0.0.0.0 www.uk-parking-q.cyou
 0.0.0.0 www.uk099.xyz
 0.0.0.0 www.ukj.cuw.temp-bh.newfold-dev.site
+0.0.0.0 www.uko.ihz.temp-bh.newfold-dev.site
 0.0.0.0 www.uland.space
 0.0.0.0 www.ulatus.jp
 0.0.0.0 www.ulp.msz.temp-bh.newfold-dev.site
@@ -2510334,6 +2510759,7 @@
 0.0.0.0 www.unlinedsound.com
 0.0.0.0 www.unlockmyasset.com
 0.0.0.0 www.unlswap-v2.org
+0.0.0.0 www.uno.yfz.temp-bh.newfold-dev.site
 0.0.0.0 www.unoplaytogether.com
 0.0.0.0 www.unstabledomains.info
 0.0.0.0 www.unstoppable-domains.site
@@ -2510408,12 +2510834,14 @@
 0.0.0.0 www.uuql.live
 0.0.0.0 www.uuxkb.buzz
 0.0.0.0 www.uvitashuttle.com
+0.0.0.0 www.uwc.ulo.temp-bh.newfold-dev.site
 0.0.0.0 www.uwi.xxh.temp-bh.newfold-dev.site
 0.0.0.0 www.uxe.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.uxg.npv.temp-bh.newfold-dev.site
 0.0.0.0 www.uxggd.sbs
 0.0.0.0 www.uxhne.buzz
 0.0.0.0 www.uxoyq.buzz
+0.0.0.0 www.uzj.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.uzjjxasb.cc
 0.0.0.0 www.uzpdji.shop
 0.0.0.0 www.uzuhm.buzz
@@ -2510582,6 +2511010,7 @@
 0.0.0.0 www.vpd.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.vpewqz.tk
 0.0.0.0 www.vpg.ihz.temp-bh.newfold-dev.site
+0.0.0.0 www.vpm.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.vpn.betop.com
 0.0.0.0 www.vpn.cloud.sitemaps.dappsadar.com
 0.0.0.0 www.vpn.dev.blastio.group
@@ -2510597,6 +2511026,7 @@
 0.0.0.0 www.vpo.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.vrg.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.vrumod.com
+0.0.0.0 www.vsd.ylz.temp-bh.newfold-dev.site
 0.0.0.0 www.vst.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.vsy.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.vt-ultrasapun.ssjastrebarsko.hr
@@ -2510645,6 +2511075,7 @@
 0.0.0.0 www.wadzchaintoolweb.info
 0.0.0.0 www.waffle734.xyz
 0.0.0.0 www.wahyu.cu.ma
+0.0.0.0 www.wai.nox.temp-bh.newfold-dev.site
 0.0.0.0 www.wall.am-well.online
 0.0.0.0 www.wallcfargo.com
 0.0.0.0 www.wallet-base.online
@@ -2510762,6 +2511193,7 @@
 0.0.0.0 www.webokv.com
 0.0.0.0 www.webppo.com
 0.0.0.0 www.webproductfarming.com
+0.0.0.0 www.website-0222f3ab.vub.kfj.temp-bh.newfold-dev.site
 0.0.0.0 www.website-091cb176.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 www.website-0e36a4de.qli.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.website-2f70b5d3.yxa.fat.temp-bh.newfold-dev.site
@@ -2510771,6 +2511203,7 @@
 0.0.0.0 www.website-5c92c399.oha.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.website-6f80db5e.maq.afv.temp-bh.newfold-dev.site
 0.0.0.0 www.website-7a770863.emenacpackaging.uk
+0.0.0.0 www.website-7bea7bdc.oha.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.website-a86c8c0f.elninologistics.com
 0.0.0.0 www.website-bf56250c.gbm.sdq.temp-bh.newfold-dev.site
 0.0.0.0 www.website-cb6404ed.fredandannette.com
@@ -2510807,6 +2511240,7 @@
 0.0.0.0 www.wellsfargo-secureconnect.com
 0.0.0.0 www.welovewithlove.com
 0.0.0.0 www.welshtoken.xyz
+0.0.0.0 www.wen.wuo.temp-bh.newfold-dev.site
 0.0.0.0 www.wepod-io.com
 0.0.0.0 www.weqweqw.com
 0.0.0.0 www.weqwqyr.com
@@ -2510924,6 +2511358,7 @@
 0.0.0.0 www.wns967.com
 0.0.0.0 www.wnuakdnf.cc
 0.0.0.0 www.wnw.ear.temp-bh.newfold-dev.site
+0.0.0.0 www.wnz.npv.temp-bh.newfold-dev.site
 0.0.0.0 www.woa.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.wob.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.wolfweb3.xyz
@@ -2510954,6 +2511389,7 @@
 0.0.0.0 www.woy.oov.temp-bh.newfold-dev.site
 0.0.0.0 www.wpc.ae
 0.0.0.0 www.wpp.innoverainc.com
+0.0.0.0 www.wqg.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.wqilnucwfn.my
 0.0.0.0 www.wqovg.buzz
 0.0.0.0 www.wqplw.ml
@@ -2511087,6 +2511523,7 @@
 0.0.0.0 www.xc-amazon.com
 0.0.0.0 www.xccsy.buzz
 0.0.0.0 www.xcexwebs.com
+0.0.0.0 www.xcl.ylz.temp-bh.newfold-dev.site
 0.0.0.0 www.xcopyyart.xyz
 0.0.0.0 www.xcpoddli.com
 0.0.0.0 www.xcvgq.blogspot.com
@@ -2511103,6 +2511540,7 @@
 0.0.0.0 www.xfc.hke.temp-bh.newfold-dev.site
 0.0.0.0 www.xfinityweb-transform101010101.company
 0.0.0.0 www.xft.flb.temp-bh.newfold-dev.site
+0.0.0.0 www.xgc.ces.temp-bh.newfold-dev.site
 0.0.0.0 www.xgfc6666.top
 0.0.0.0 www.xgi.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.xgr.rqx.temp-bh.newfold-dev.site
@@ -2511145,6 +2511583,7 @@
 0.0.0.0 www.xn--trustwallt-zmb.com
 0.0.0.0 www.xnt.hfh.temp-bh.newfold-dev.site
 0.0.0.0 www.xnurik.com
+0.0.0.0 www.xos.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.xpjoo.com
 0.0.0.0 www.xportifynft.com
 0.0.0.0 www.xproject-migration.tech
@@ -2511168,6 +2511607,7 @@
 0.0.0.0 www.xuptsc.xyz
 0.0.0.0 www.xuzers.com
 0.0.0.0 www.xvz.monster
+0.0.0.0 www.xwi.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.xwv.ear.temp-bh.newfold-dev.site
 0.0.0.0 www.xwvdb.buzz
 0.0.0.0 www.xwxvw.com
@@ -2511177,6 +2511617,7 @@
 0.0.0.0 www.xxd34dnft.com
 0.0.0.0 www.xxj.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.xxpcpcpcxpcxbdc.info
+0.0.0.0 www.xxv.lln.temp-bh.newfold-dev.site
 0.0.0.0 www.xxysjl.com
 0.0.0.0 www.xxzxzz.com
 0.0.0.0 www.xyh.yqy.temp-bh.newfold-dev.site
@@ -2511252,10 +2511693,12 @@
 0.0.0.0 www.youpilot.org
 0.0.0.0 www.your-bet365.com.cn
 0.0.0.0 www.youstandom38.info
+0.0.0.0 www.ypj.ceu.temp-bh.newfold-dev.site
 0.0.0.0 www.ypm.fat.temp-bh.newfold-dev.site
 0.0.0.0 www.ypr.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.ypredicct.com
 0.0.0.0 www.yqc.ehb.temp-bh.newfold-dev.site
+0.0.0.0 www.yqr.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.yruite.com
 0.0.0.0 www.yrxtrk.com
 0.0.0.0 www.ytrezor.io
@@ -2511302,6 +2511745,7 @@
 0.0.0.0 www.zeroeligibilityevent.xyz
 0.0.0.0 www.zerolayerai.com
 0.0.0.0 www.zetavault.xyz
+0.0.0.0 www.zfs.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.zfu.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.zg-nhsports.com
 0.0.0.0 www.zh-ap-whatoapap.com
@@ -2511329,6 +2511773,7 @@
 0.0.0.0 www.zircuits.top
 0.0.0.0 www.zj.ttszd.com
 0.0.0.0 www.zjq.qza.temp-bh.newfold-dev.site
+0.0.0.0 www.zjr.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.zk-sync-protocol.online
 0.0.0.0 www.zkape.app
 0.0.0.0 www.zkasino-play.org
@@ -2511375,6 +2511820,7 @@
 0.0.0.0 www.zro-claiming.pro
 0.0.0.0 www.zronpoi.top
 0.0.0.0 www.zrx.beauty
+0.0.0.0 www.zsy.egh.temp-bh.newfold-dev.site
 0.0.0.0 www.ztz.sdq.temp-bh.newfold-dev.site
 0.0.0.0 www.zuckhan.com.br
 0.0.0.0 www.zuendzuerich.ch
@@ -2511385,6 +2511831,7 @@
 0.0.0.0 www.zxb.ehb.temp-bh.newfold-dev.site
 0.0.0.0 www.zyberrswap.shop
 0.0.0.0 www.zyderswap-io.ink
+0.0.0.0 www.zyt.aef.temp-bh.newfold-dev.site
 0.0.0.0 www.zyxwrqporqpojilkjihgbadhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.zzcgwj.com
 0.0.0.0 www.zzf.ehb.temp-bh.newfold-dev.site
@@ -2514742,6 +2515189,7 @@
 0.0.0.0 wzvshmlvejsbaocqz9.com
 0.0.0.0 wzvxgq.top
 0.0.0.0 wzvztg.asia
+0.0.0.0 wzw.cdc.temp-bh.newfold-dev.site
 0.0.0.0 wzwetcva.top
 0.0.0.0 wzwsj.com
 0.0.0.0 wzww-roblox.com
@@ -2517478,6 +2517926,7 @@
 0.0.0.0 xadunye.com
 0.0.0.0 xadv-connect.com
 0.0.0.0 xadwdfc-qfdwxec-gcrsf.site
+0.0.0.0 xae.drp.temp-bh.newfold-dev.site
 0.0.0.0 xaea-12.io
 0.0.0.0 xaebit.com
 0.0.0.0 xaecore.com
@@ -2519105,6 +2519554,7 @@
 0.0.0.0 xbmsonh.com
 0.0.0.0 xbmvan.orangehave.shop
 0.0.0.0 xbmzdn.asia
+0.0.0.0 xbn.ivv.temp-bh.newfold-dev.site
 0.0.0.0 xbnb.live
 0.0.0.0 xbncvyuewf.onmicrosoft.com
 0.0.0.0 xbndkkwlw.htnewlan.qpon
@@ -2537751,6 +2538201,7 @@
 0.0.0.0 xoilactvb1.fun
 0.0.0.0 xoilactvb12.cc
 0.0.0.0 xoilactvb2.fun
+0.0.0.0 xoilactvb4.fun
 0.0.0.0 xoilactvb5.cc
 0.0.0.0 xoilactvb6.cc
 0.0.0.0 xoilactvb7.cc
@@ -2542443,6 +2542894,7 @@
 0.0.0.0 xsbtmoey.sbs
 0.0.0.0 xsbuqy.tk
 0.0.0.0 xsby7.com
+0.0.0.0 xsc.ehb.temp-bh.newfold-dev.site
 0.0.0.0 xscalarw.courses
 0.0.0.0 xscaner.vip
 0.0.0.0 xscapevault.info
@@ -2543036,6 +2543488,7 @@
 0.0.0.0 xtb-partner.com
 0.0.0.0 xtb-pl.live
 0.0.0.0 xtb-xstation5.info
+0.0.0.0 xtb.fat.temp-bh.newfold-dev.site
 0.0.0.0 xtb.icu
 0.0.0.0 xtb.nbcljj.com
 0.0.0.0 xtb.us.com
@@ -2561878,6 +2562331,7 @@
 0.0.0.0 ylxcz.com
 0.0.0.0 ylxlr.com
 0.0.0.0 ylxpm.com
+0.0.0.0 yly.lpw.temp-bh.newfold-dev.site
 0.0.0.0 yly8f.vip
 0.0.0.0 ylydykaum.cc
 0.0.0.0 ylylkrtzl.net
@@ -2562004,6 +2562458,7 @@
 0.0.0.0 ymir-maindapp.vercel.app
 0.0.0.0 ymir2.com
 0.0.0.0 ymissjnrysfsj.com
+0.0.0.0 ymj.dft.temp-bh.newfold-dev.site
 0.0.0.0 ymj6ixnzd4.ru
 0.0.0.0 ymjblnvo.cfd
 0.0.0.0 ymjcaeulh1d1q4.9489043905njcsdnv.com
@@ -2569772,6 +2570227,7 @@
 0.0.0.0 yunzj.work
 0.0.0.0 yunzlx.com
 0.0.0.0 yuo.tyt3s.com
+0.0.0.0 yuo.xrp.temp-bh.newfold-dev.site
 0.0.0.0 yuoaophgioashoig.monster
 0.0.0.0 yuokmnytred.weebly.com
 0.0.0.0 yuoku.hl.cn
@@ -2570263,6 +2570719,7 @@
 0.0.0.0 yutyig.info
 0.0.0.0 yutyja3.lovable.app
 0.0.0.0 yuu-kuailian.com.cn
+0.0.0.0 yuu.jdq.temp-bh.newfold-dev.site
 0.0.0.0 yuu88.com
 0.0.0.0 yuubittak.online
 0.0.0.0 yuubworld.shop
@@ -2570341,6 +2570798,7 @@
 0.0.0.0 yuwrajcomputer.com
 0.0.0.0 yuwuboboncapital.sbs
 0.0.0.0 yuwufipo.cdnfree.org
+0.0.0.0 yux.fat.temp-bh.newfold-dev.site
 0.0.0.0 yuxahasdhacc.click
 0.0.0.0 yuxareexcollective.buzz
 0.0.0.0 yuxc.xyz
@@ -2571455,6 +2571913,7 @@
 0.0.0.0 yymxtbahstsqfueca.net
 0.0.0.0 yymydvvbtmdp.xyz
 0.0.0.0 yymzx.com
+0.0.0.0 yyn.ehb.temp-bh.newfold-dev.site
 0.0.0.0 yynjmw.cc
 0.0.0.0 yynnllenmeadrrssi.sbs
 0.0.0.0 yyok789.com
@@ -2571835,6 +2572294,7 @@
 0.0.0.0 yztrlw.com
 0.0.0.0 yztxh69.cn
 0.0.0.0 yztzwd.com
+0.0.0.0 yzu.ljd.temp-bh.newfold-dev.site
 0.0.0.0 yzubfrmdkasatekfsbruds.com
 0.0.0.0 yzudoowa.xyz
 0.0.0.0 yzul.pm
@@ -2573156,6 +2573616,7 @@
 0.0.0.0 zagvee.com
 0.0.0.0 zagxy.com
 0.0.0.0 zah.btcethe.com
+0.0.0.0 zah.ces.temp-bh.newfold-dev.site
 0.0.0.0 zah1de.de
 0.0.0.0 zaha.info
 0.0.0.0 zahaagbn.click
@@ -2575639,6 +2576100,7 @@
 0.0.0.0 zayyanshareef.github.io
 0.0.0.0 zayzoon.casa
 0.0.0.0 zaz.leczna.pl
+0.0.0.0 zaz.luminousapi.truth.a9.amazon.dev
 0.0.0.0 zaz.overdezuki.fun
 0.0.0.0 zaz298.github.io
 0.0.0.0 zaza-dayipolatalemdar.com
@@ -2581864,6 +2582326,7 @@
 0.0.0.0 zfyvop.asia
 0.0.0.0 zfyw.fr
 0.0.0.0 zfyxpjwawzlgwxjthzkzofyvmwfsol.kiwahhot.theartopen.com
+0.0.0.0 zfz.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zfzdbo.asia
 0.0.0.0 zfzj.pro
 0.0.0.0 zfznvdm.com
@@ -2581899,6 +2582362,7 @@
 0.0.0.0 zgavexhzdnjocsztptya.ralphalison.com
 0.0.0.0 zgaxec-5qz4-4632z4-m704-0bp.pages.dev
 0.0.0.0 zgb.akaric.fun
+0.0.0.0 zgb.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zgb8a-qsy4li-vfblem-r4ga.pages.dev
 0.0.0.0 zgbgz.com
 0.0.0.0 zgbhln.info
@@ -2581936,6 +2582400,7 @@
 0.0.0.0 zgesf.com
 0.0.0.0 zgetc.com
 0.0.0.0 zgetfl.com
+0.0.0.0 zgf.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zgfab2rvak.com
 0.0.0.0 zgfems.com
 0.0.0.0 zgfh.fr
@@ -2581963,6 +2582428,7 @@
 0.0.0.0 zghtpr.com
 0.0.0.0 zghwtj.com
 0.0.0.0 zghzs-baaaa-aaaam-aeezq-cai.icp0.io
+0.0.0.0 zgi.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zgi3258m.paperform.co
 0.0.0.0 zgi8ij.us
 0.0.0.0 zgicfoy.com
@@ -2582501,6 +2582967,7 @@
 0.0.0.0 zhazhijie69.buzz
 0.0.0.0 zhazhijie70.buzz
 0.0.0.0 zhb-okx.com.cn
+0.0.0.0 zhb.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zhbaijialeappcn.com
 0.0.0.0 zhbbin.com
 0.0.0.0 zhbbjbb.com
@@ -2583716,6 +2584183,7 @@
 0.0.0.0 zihukaguyeaanalytics21.click
 0.0.0.0 zihukuqudusinvestments.digital
 0.0.0.0 zihydmotors.in
+0.0.0.0 zii.fat.temp-bh.newfold-dev.site
 0.0.0.0 zii.to
 0.0.0.0 ziiambra.weebly.com
 0.0.0.0 ziiiiqa.app
@@ -2584315,6 +2584783,7 @@
 0.0.0.0 zinykhcwla.shop
 0.0.0.0 zinzowlawtrad.com
 0.0.0.0 zio.cn.com
+0.0.0.0 zio.fsx.temp-bh.newfold-dev.site
 0.0.0.0 zioersp.store
 0.0.0.0 ziofax.com
 0.0.0.0 ziofroce.com.de
@@ -2587460,6 +2587929,7 @@
 0.0.0.0 ziyurfxe.com
 0.0.0.0 ziyyndk.cc
 0.0.0.0 ziyyvj.mgshiguan.com
+0.0.0.0 ziz.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zizabicuaholdingsinc.sbs
 0.0.0.0 zizaimen-ledger.pages.dev
 0.0.0.0 zizaitongda.com
@@ -2587629,6 +2588099,7 @@
 0.0.0.0 zjlxtl.cn
 0.0.0.0 zjlymwz.cn
 0.0.0.0 zjlyyg.com
+0.0.0.0 zjm.ehb.temp-bh.newfold-dev.site
 0.0.0.0 zjm.hl.cn
 0.0.0.0 zjmaoke.com
 0.0.0.0 zjmbra.weebly.com
@@ -2587649,6 +2588120,7 @@
 0.0.0.0 zjpsfmehrt.pics
 0.0.0.0 zjptq.com
 0.0.0.0 zjpxm.com
+0.0.0.0 zjq.msz.temp-bh.newfold-dev.site
 0.0.0.0 zjqbtt.info
 0.0.0.0 zjqhbxg.com
 0.0.0.0 zjqianghui.com
@@ -2591705,6 +2592177,7 @@
 0.0.0.0 zmjyauto.com
 0.0.0.0 zmjyy.com
 0.0.0.0 zmjzfud.com
+0.0.0.0 zmk.nwi.temp-bh.newfold-dev.site
 0.0.0.0 zmkbpuu.net
 0.0.0.0 zmkcz.top
 0.0.0.0 zmki.systems
@@ -2591868,6 +2592341,7 @@
 0.0.0.0 zmuxa3t.garden
 0.0.0.0 zmvelgmmckcrlzu.net
 0.0.0.0 zmvevj.cc
+0.0.0.0 zmw.btq.temp-bh.newfold-dev.site
 0.0.0.0 zmw17.club
 0.0.0.0 zmw8k-e05-bck1-zezh7-01122026-hh.pages.dev
 0.0.0.0 zmwbrp.info
@@ -2592530,6 +2593004,7 @@
 0.0.0.0 zojthreads.shop
 0.0.0.0 zojusu.xyz
 0.0.0.0 zok-whatsapp.com.cn
+0.0.0.0 zok.fat.temp-bh.newfold-dev.site
 0.0.0.0 zokaderoonoperations.forum
 0.0.0.0 zokaluwujiaoperations.click
 0.0.0.0 zokapu-relimon.lol
@@ -2596822,6 +2597297,7 @@
 0.0.0.0 ztv8e7jd.cfd
 0.0.0.0 ztvhh.com
 0.0.0.0 ztvnhmhm4zj95w3.xyz
+0.0.0.0 ztw.grh.temp-bh.newfold-dev.site
 0.0.0.0 ztwaydf-diplomannkdiplomannkdiplomannkdiplomansnk4-man.click
 0.0.0.0 ztwbao.cubaover.sbs
 0.0.0.0 ztwerfdgdhfjkkl.zapto.org
