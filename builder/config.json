@@ -26,12 +26,12 @@
   "dns_drop_nodata": false,
   "blocklists": [
     {
-      "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
+      "name": "cbuijs/accomplist (malicious-dom/adblock.txt)",
+      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt",
       "enabled": true
     },
     {
-      "name": "cbuijs/hagezi (combo/suggested/domains.adblock)",
+      "name": "cbuijs/hagezi (combo/alt-suggested-mini/domains.adblock)",
       "url": "https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/combo/alt-suggested-mini/domains.adblock",
       "enabled": true
     },
@@ -76,11 +76,6 @@
       "enabled": true
     },
     {
-      "name": "AdguardTeam/cname-trackers (combined_disguised_ads.txt)",
-      "url": "https://raw.githubusercontent.com/AdguardTeam/cname-trackers/refs/heads/master/data/combined_disguised_ads.txt",
-      "enabled": true
-    },
-    {
       "name": "DIGITALv7/MannyMan-AdBlock (MannyMan-AdBlock.txt)",
       "url": "https://raw.githubusercontent.com/DIGITALv7/MannyMan-AdBlock/refs/heads/main/MannyMan-AdBlock.txt",
       "enabled": true
@@ -96,18 +91,8 @@
       "enabled": true
     },
     {
-      "name": "ammnt/DeadEnd (inclusions.txt)",
-      "url": "https://raw.githubusercontent.com/ammnt/DeadEnd/refs/heads/main/inclusions.txt",
-      "enabled": true
-    },
-    {
       "name": "uBlockOrigin/uAssets (badware.txt)",
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt",
-      "enabled": true
-    },
-    {
-      "name": "ion-lane/AdGuard_adlist (adlist)",
-      "url": "https://raw.githubusercontent.com/ion-lane/AdGuard_adlist/refs/heads/main/adlist",
       "enabled": true
     },
     {
@@ -149,11 +134,6 @@
     {
       "name": "nsfw.oisd.nl (nsfw-small)",
       "url": "https://nsfw-small.oisd.nl",
-      "enabled": true
-    },
-    {
-      "name": "filters.adtidy.org (14.txt, Annoyances)",
-      "url": "https://filters.adtidy.org/extension/chromium/filters/14.txt",
       "enabled": true
     }
   ],
