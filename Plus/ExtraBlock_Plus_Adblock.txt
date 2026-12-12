@@ -1,9 +1,9 @@
 ! ExtraBlock Plus List
-! Generated: 2026-12-12 05:04:28 UTC
+! Generated: 2026-12-12 06:05:55 UTC
 ! Sources merged: 23/23
 ! Total domains parsed: 1,459,794
-! Total discarded (dupes, dead domains): 759,627
-! Remaining domains (output): 700,167
+! Total discarded (dupes, dead domains): 759,626
+! Remaining domains (output): 700,168
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -508540,6 +508540,7 @@
 ||sc.thedailyshow.com^
 ||sc.theslap.com^
 ||sc.todaytix.com^
+||sc.ts460.com^
 ||sc.tuifly.com^
 ||sc.tvland.com^
 ||sc.ulsterbank.co.uk^

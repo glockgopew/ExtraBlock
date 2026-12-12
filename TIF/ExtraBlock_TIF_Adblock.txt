@@ -1,9 +1,9 @@
 ! ExtraBlock TIF List
-! Generated: 2026-12-12 05:04:28 UTC
+! Generated: 2026-12-12 06:05:55 UTC
 ! Sources merged: 38/38
 ! Total domains parsed: 5,248,773
-! Total discarded (dupes, dead domains): 2,644,613
-! Remaining domains (output): 2,604,160
+! Total discarded (dupes, dead domains): 2,644,606
+! Remaining domains (output): 2,604,167
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -251978,6 +251978,7 @@
 ||api.uplogconfig.com^
 ||api.upnp.top^
 ||api.us-east-1.bellatti.readyoncall.ai2.aws.dev^
+||api.us-east-1.ggarda.readyoncall.ai2.aws.dev^
 ||api.useriapp.com^
 ||api.usersystem.dev.sunclient.fr^
 ||api.utfgop.com^
@@ -395724,6 +395725,7 @@
 ||beta.hatdieumyle.com^
 ||beta.hayzoom.net^
 ||beta.hsieducation.org^
+||beta.iad.gameloft.org^
 ||beta.insightsforliving.org^
 ||beta.jenkins.bloxawards.com^
 ||beta.jupiterplatform.com.web1.stag.csm.to^
@@ -591202,6 +591204,7 @@
 ||clizasai.io^
 ||clizasystems.com^
 ||clizus.study^
+||clj.library.nenu.edu.cn^
 ||clje.arabwords.sbs^
 ||cljeb-saaaa-aaaac-akhyq-cai.icp0.io^
 ||cljgg.com^
@@ -978623,7 +978626,6 @@
 ||fqeiub.np9q2f3.sbs^
 ||fqelkidudcwb.bid^
 ||fqelt.cn^
-||fqesuuyzhxpz.bid^
 ||fqexplus.org^
 ||fqez6.hyperphp.com^
 ||fqezwas.info^
@@ -1004137,6 +1004139,7 @@
 ||gamma.ap-northeast-3.orchestration.emrkamino.aws.dev^
 ||gamma.ap-south-1.orchestration.emrkamino.aws.dev^
 ||gamma.ap-south-2.orchestration.emrkamino.aws.dev^
+||gamma.ap-southeast-1.orchestration.emrkamino.aws.dev^
 ||gamma.ap-southeast-2.orchestration.emrkamino.aws.dev^
 ||gamma.ap-southeast-3.orchestration.emrkamino.aws.dev^
 ||gamma.api.ice.fintech.amazon.dev^
@@ -1099965,6 +1099968,7 @@
 ||haooss.com^
 ||haopasar.com^
 ||haopex.com^
+||haopool.com^
 ||haoppmof.com^
 ||haoqi.one^
 ||haoqiebike.de^
@@ -1225391,6 +1225395,7 @@
 ||intffrfvergrg.blogspot.com^
 ||intfoodservices.com^
 ||intfremitumque.online^
+||intg.dev.cielocorp.cloud^
 ||intgarantibireysel.com^
 ||intgblockchain.online^
 ||intgflow.mypi.co^
@@ -1535138,6 +1535143,7 @@
 ||midway-tactical.com^
 ||midway.api.alpha.accounting.sorcerer.aws.dev^
 ||midway.api.beta.accounting.sorcerer.aws.dev^
+||midway.ers.chifen.people.amazon.dev^
 ||midwayammunition.com^
 ||midwayboardwalk.com^
 ||midwaycochusa.com^
@@ -1706947,7 +1706953,6 @@
 ||ontajdu3js.com^
 ||ontanodigital.com^
 ||ontapdispenseservices.com^
-||ontapmanager.ds.uib.no^
 ||ontaride.shop^
 ||ontario-benefit.ca^
 ||ontario-benefitsnotify.com^
@@ -1714636,6 +1714641,7 @@
 ||opeyourbox.online^
 ||opeyyq.com^
 ||opezdol.org^
+||opf.dev.cielocorp.cloud^
 ||opfabius69.ddns.net^
 ||opfareanontad.pages.dev^
 ||opfareboardverse.pages.dev^
@@ -1843613,6 +1843619,7 @@
 ||priv.4900-sa-east-1.prod.galactus.pop.kuiper.amazon.dev^
 ||priv.4d41-eu-west-1.prod.galactus.pop.kuiper.amazon.dev^
 ||priv.4e40-ca-west-1.prod.galactus.pop.kuiper.amazon.dev^
+||priv.4f40-us-east-2.prod.galactus.pop.kuiper.amazon.dev^
 ||priv.4f80-us-west-1.prod.galactus.pop.kuiper.amazon.dev^
 ||priv.cash^
 ||priv.inteleksys.com^
@@ -1876276,6 +1876283,7 @@
 ||qa.smbc.card02-taikai.net^
 ||qa.stimare.doclife.net^
 ||qa.twitter-eventt22.com^
+||qa.wfs.wigroup.io^
 ||qa.worldlibertyfinancial.meme^
 ||qa01.undostres.com.mx^
 ||qa0sb4mjucd7-pages-dev.translate.goog^
@@ -1941112,6 +1941120,7 @@
 ||reservations-supportalrt.ml^
 ||reservations-ua.com^
 ||reservations-worldcoin.org^
+||reservations.api.misterrestaurant.io^
 ||reservationsgueststayportalcheck.com^
 ||reservationstart.com^
 ||reservationstep-booking.com^
@@ -2161484,6 +2161493,7 @@
 ||stg-ecommercefastlane-staging.kinsta.cloud^
 ||stg-japanairmat.com^
 ||stg-omniastoresfashionaccessories-kdebug.kinsta.cloud^
+||stg-people.epm-dce.projects.epam.com^
 ||stg-projnet.nibs.org^
 ||stg-santander-santandedev.kinsta.cloud^
 ||stg-show.com^
@@ -2340146,7 +2340156,6 @@
 ||uhk-c-z.weebly.com^
 ||uhkdjb.com^
 ||uhkdmsuxyluywxc.ru^
-||uhkgydsvc.bid^
 ||uhkmhhnx.shop^
 ||uhkuk.biz^
 ||uhl9.cc^
@@ -2382200,6 +2382209,7 @@
 ||v2.anychain.dev^
 ||v2.api-listing-opensea.com^
 ||v2.app-marginfin.live^
+||v2.axb.ardkon.com^
 ||v2.beta-earndrop.online^
 ||v2.bulwarrestauracja.pl^
 ||v2.coinbase-reset-support.com^
@@ -2399376,7 +2399386,6 @@
 ||venkatesh-kn-12.github.io^
 ||venkateshande-dev.github.io^
 ||venkateshreddy606.github.io^
-||venkateshwarmines.com^
 ||venkatin.pro^
 ||venkatprasad007.github.io^
 ||venkindead.zone^
@@ -2419465,7 +2419474,6 @@
 ||vivobarefoot-norge.com^
 ||vivobarefoot-pl.pl^
 ||vivobarefoot-slovenija.com^
-||vivobarefoot-suomi.com^
 ||vivobarefoot-switzerland.com^
 ||vivobarefoot-uae.com^
 ||vivobarefoot.com.se^
@@ -2520588,7 +2520596,6 @@
 ||x7-finance.xyz^
 ||x7-gruta777.com^
 ||x7-login.fr^
-||x7-mikepike.buzz^
 ||x7-online.fr^
 ||x7-rma.fit^
 ||x7-rma.shop^

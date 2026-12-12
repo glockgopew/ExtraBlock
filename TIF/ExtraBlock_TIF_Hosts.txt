@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-12 05:04:28 UTC
+# Generated: 2026-12-12 06:05:55 UTC
 # Sources merged: 38/38
 # Total domains parsed: 5,248,773
-# Total discarded (dupes, dead domains): 2,644,613
-# Remaining domains (output): 2,604,160
+# Total discarded (dupes, dead domains): 2,644,606
+# Remaining domains (output): 2,604,167
 # Format: hosts
 # License: GPL-3.0
 
@@ -251978,6 +251978,7 @@
 0.0.0.0 api.uplogconfig.com
 0.0.0.0 api.upnp.top
 0.0.0.0 api.us-east-1.bellatti.readyoncall.ai2.aws.dev
+0.0.0.0 api.us-east-1.ggarda.readyoncall.ai2.aws.dev
 0.0.0.0 api.useriapp.com
 0.0.0.0 api.usersystem.dev.sunclient.fr
 0.0.0.0 api.utfgop.com
@@ -395724,6 +395725,7 @@
 0.0.0.0 beta.hatdieumyle.com
 0.0.0.0 beta.hayzoom.net
 0.0.0.0 beta.hsieducation.org
+0.0.0.0 beta.iad.gameloft.org
 0.0.0.0 beta.insightsforliving.org
 0.0.0.0 beta.jenkins.bloxawards.com
 0.0.0.0 beta.jupiterplatform.com.web1.stag.csm.to
@@ -591202,6 +591204,7 @@
 0.0.0.0 clizasai.io
 0.0.0.0 clizasystems.com
 0.0.0.0 clizus.study
+0.0.0.0 clj.library.nenu.edu.cn
 0.0.0.0 clje.arabwords.sbs
 0.0.0.0 cljeb-saaaa-aaaac-akhyq-cai.icp0.io
 0.0.0.0 cljgg.com
@@ -978623,7 +978626,6 @@
 0.0.0.0 fqeiub.np9q2f3.sbs
 0.0.0.0 fqelkidudcwb.bid
 0.0.0.0 fqelt.cn
-0.0.0.0 fqesuuyzhxpz.bid
 0.0.0.0 fqexplus.org
 0.0.0.0 fqez6.hyperphp.com
 0.0.0.0 fqezwas.info
@@ -1004137,6 +1004139,7 @@
 0.0.0.0 gamma.ap-northeast-3.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-south-1.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-south-2.orchestration.emrkamino.aws.dev
+0.0.0.0 gamma.ap-southeast-1.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-southeast-2.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.ap-southeast-3.orchestration.emrkamino.aws.dev
 0.0.0.0 gamma.api.ice.fintech.amazon.dev
@@ -1099965,6 +1099968,7 @@
 0.0.0.0 haooss.com
 0.0.0.0 haopasar.com
 0.0.0.0 haopex.com
+0.0.0.0 haopool.com
 0.0.0.0 haoppmof.com
 0.0.0.0 haoqi.one
 0.0.0.0 haoqiebike.de
@@ -1225391,6 +1225395,7 @@
 0.0.0.0 intffrfvergrg.blogspot.com
 0.0.0.0 intfoodservices.com
 0.0.0.0 intfremitumque.online
+0.0.0.0 intg.dev.cielocorp.cloud
 0.0.0.0 intgarantibireysel.com
 0.0.0.0 intgblockchain.online
 0.0.0.0 intgflow.mypi.co
@@ -1535138,6 +1535143,7 @@
 0.0.0.0 midway-tactical.com
 0.0.0.0 midway.api.alpha.accounting.sorcerer.aws.dev
 0.0.0.0 midway.api.beta.accounting.sorcerer.aws.dev
+0.0.0.0 midway.ers.chifen.people.amazon.dev
 0.0.0.0 midwayammunition.com
 0.0.0.0 midwayboardwalk.com
 0.0.0.0 midwaycochusa.com
@@ -1706947,7 +1706953,6 @@
 0.0.0.0 ontajdu3js.com
 0.0.0.0 ontanodigital.com
 0.0.0.0 ontapdispenseservices.com
-0.0.0.0 ontapmanager.ds.uib.no
 0.0.0.0 ontaride.shop
 0.0.0.0 ontario-benefit.ca
 0.0.0.0 ontario-benefitsnotify.com
@@ -1714636,6 +1714641,7 @@
 0.0.0.0 opeyourbox.online
 0.0.0.0 opeyyq.com
 0.0.0.0 opezdol.org
+0.0.0.0 opf.dev.cielocorp.cloud
 0.0.0.0 opfabius69.ddns.net
 0.0.0.0 opfareanontad.pages.dev
 0.0.0.0 opfareboardverse.pages.dev
@@ -1843613,6 +1843619,7 @@
 0.0.0.0 priv.4900-sa-east-1.prod.galactus.pop.kuiper.amazon.dev
 0.0.0.0 priv.4d41-eu-west-1.prod.galactus.pop.kuiper.amazon.dev
 0.0.0.0 priv.4e40-ca-west-1.prod.galactus.pop.kuiper.amazon.dev
+0.0.0.0 priv.4f40-us-east-2.prod.galactus.pop.kuiper.amazon.dev
 0.0.0.0 priv.4f80-us-west-1.prod.galactus.pop.kuiper.amazon.dev
 0.0.0.0 priv.cash
 0.0.0.0 priv.inteleksys.com
@@ -1876276,6 +1876283,7 @@
 0.0.0.0 qa.smbc.card02-taikai.net
 0.0.0.0 qa.stimare.doclife.net
 0.0.0.0 qa.twitter-eventt22.com
+0.0.0.0 qa.wfs.wigroup.io
 0.0.0.0 qa.worldlibertyfinancial.meme
 0.0.0.0 qa01.undostres.com.mx
 0.0.0.0 qa0sb4mjucd7-pages-dev.translate.goog
@@ -1941112,6 +1941120,7 @@
 0.0.0.0 reservations-supportalrt.ml
 0.0.0.0 reservations-ua.com
 0.0.0.0 reservations-worldcoin.org
+0.0.0.0 reservations.api.misterrestaurant.io
 0.0.0.0 reservationsgueststayportalcheck.com
 0.0.0.0 reservationstart.com
 0.0.0.0 reservationstep-booking.com
@@ -2161484,6 +2161493,7 @@
 0.0.0.0 stg-ecommercefastlane-staging.kinsta.cloud
 0.0.0.0 stg-japanairmat.com
 0.0.0.0 stg-omniastoresfashionaccessories-kdebug.kinsta.cloud
+0.0.0.0 stg-people.epm-dce.projects.epam.com
 0.0.0.0 stg-projnet.nibs.org
 0.0.0.0 stg-santander-santandedev.kinsta.cloud
 0.0.0.0 stg-show.com
@@ -2340146,7 +2340156,6 @@
 0.0.0.0 uhk-c-z.weebly.com
 0.0.0.0 uhkdjb.com
 0.0.0.0 uhkdmsuxyluywxc.ru
-0.0.0.0 uhkgydsvc.bid
 0.0.0.0 uhkmhhnx.shop
 0.0.0.0 uhkuk.biz
 0.0.0.0 uhl9.cc
@@ -2382200,6 +2382209,7 @@
 0.0.0.0 v2.anychain.dev
 0.0.0.0 v2.api-listing-opensea.com
 0.0.0.0 v2.app-marginfin.live
+0.0.0.0 v2.axb.ardkon.com
 0.0.0.0 v2.beta-earndrop.online
 0.0.0.0 v2.bulwarrestauracja.pl
 0.0.0.0 v2.coinbase-reset-support.com
@@ -2399376,7 +2399386,6 @@
 0.0.0.0 venkatesh-kn-12.github.io
 0.0.0.0 venkateshande-dev.github.io
 0.0.0.0 venkateshreddy606.github.io
-0.0.0.0 venkateshwarmines.com
 0.0.0.0 venkatin.pro
 0.0.0.0 venkatprasad007.github.io
 0.0.0.0 venkindead.zone
@@ -2419465,7 +2419474,6 @@
 0.0.0.0 vivobarefoot-norge.com
 0.0.0.0 vivobarefoot-pl.pl
 0.0.0.0 vivobarefoot-slovenija.com
-0.0.0.0 vivobarefoot-suomi.com
 0.0.0.0 vivobarefoot-switzerland.com
 0.0.0.0 vivobarefoot-uae.com
 0.0.0.0 vivobarefoot.com.se
@@ -2520588,7 +2520596,6 @@
 0.0.0.0 x7-finance.xyz
 0.0.0.0 x7-gruta777.com
 0.0.0.0 x7-login.fr
-0.0.0.0 x7-mikepike.buzz
 0.0.0.0 x7-online.fr
 0.0.0.0 x7-rma.fit
 0.0.0.0 x7-rma.shop
