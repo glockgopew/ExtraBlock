@@ -1,0 +1,8 @@
+! Title: ExtraBlock Lite allowlist
+! Description: Domains that are never blocked in ExtraBlock Lite.
+! Updated: 2026-12-11
+! License: GPL-3.0
+! Syntax: AdBlock
+ 
+! ---- Custom Entries
+@@||googleapis.com^
