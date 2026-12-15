@@ -576,7 +576,7 @@ pub fn combine_blocklists(
         cache_dir: Some(&blocklists_cache_dir),
         cache_max_age_hours,
         cache_name: None,
-        stale_max_age_hours,
+        stale_max_age_hours: stale_max_age_days * 24.0,
     };
 
     // Shared parsed cache across Plus, Lite, and TIF (Conformance Optimization #2).
