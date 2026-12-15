@@ -89,6 +89,7 @@ ADBLOCK_DOMAIN_RE = re.compile(
 )
 ADBLOCK_PATH_RE = re.compile(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)/.*$")
 COSMETIC_MARKERS = ("##", "#@#", "#?#", "#@$#", "#$#", "#%#")
+_INLINE_COMMENT_RE = re.compile(r"[ \t]+#")
 
 # dnsmasq address= rules only block when pointing to a null sink.
 DNSMASQ_SINKS = frozenset({"", "0.0.0.0", "127.0.0.1", "::", "::1", "#"})
@@ -417,21 +418,12 @@ def _parse_dnsmasq_line(lower: str) -> list[str] | None:
     return domains
 
 
-def parse_domains_from_line(
-    raw_line: str,
+def _parse_domains_from_stripped_line(
+    line: str,
     *,
     strict_domain_only: bool = True,
     accepted_options: frozenset[str] = DEFAULT_ACCEPTED_OPTIONS,
 ) -> list[str]:
-    """Extract blocked domain names from a single blocklist line."""
-    line = raw_line.strip()
-    if not line:
-        return []
-
-    first = line[0]
-    if first in ("#", "!", ";", "[") or line.startswith("@@"):
-        return []
-
     lower = line.lower()
     hosts_match = HOSTS_RE.match(lower) if lower[0] in ("0", "1", ":") else None
 
@@ -440,7 +432,7 @@ def parse_domains_from_line(
         return []
 
     if " #" in lower or "\t#" in lower:
-        lower = re.split(r"[ \t]+#", lower, maxsplit=1)[0].strip()
+        lower = _INLINE_COMMENT_RE.split(lower, maxsplit=1)[0].strip()
         hosts_match = HOSTS_RE.match(lower) if lower and lower[0] in ("0", "1", ":") else None
 
     if "$" in lower and ("$badfilter" in lower or ",badfilter" in lower):
@@ -480,6 +472,25 @@ def parse_domains_from_line(
         return []
 
     return [candidate] if is_valid_domain(candidate) else []
+
+
+def parse_domains_from_line(
+    raw_line: str,
+    *,
+    strict_domain_only: bool = True,
+    accepted_options: frozenset[str] = DEFAULT_ACCEPTED_OPTIONS,
+) -> list[str]:
+    """Extract blocked domain names from a single blocklist line."""
+    line = raw_line.strip()
+    if not line:
+        return []
+    if line[0] in ("#", "!", ";", "[") or line.startswith("@@"):
+        return []
+    return _parse_domains_from_stripped_line(
+        line,
+        strict_domain_only=strict_domain_only,
+        accepted_options=accepted_options,
+    )
 
 
 def parse_exception_domains(
@@ -644,7 +655,7 @@ def parse_lines_single_pass(
                     parse_exception_domains(line, accepted_options=accepted_options)
                 )
             continue
-        for domain in parse_domains_from_line(
+        for domain in _parse_domains_from_stripped_line(
             line,
             strict_domain_only=strict_domain_only,
             accepted_options=accepted_options,
@@ -768,6 +779,10 @@ class DnsCache:
         self.dead_enabled = self.enabled and self.dead_ttl_seconds > 0
         self._alive: dict[str, int] = {}
         self._dead: dict[str, int] = {}
+        self._wal_alive: dict[str, int] = {}
+        self._wal_dead: dict[str, int] = {}
+        self._wal_path = path.with_name(f"{path.name}.wal") if path is not None else None
+        self._has_wal = self._wal_path is not None and self._wal_path.is_file()
         self._dirty = False
         self._save_interval = save_interval
         self._last_save = time.monotonic()
@@ -779,26 +794,54 @@ class DnsCache:
 
     def _load(self) -> None:
         assert self.path is not None
-        if not self.path.is_file():
+        now = time.time()
+        if self.path.is_file():
+            try:
+                with self.path.open("r", encoding="utf-8") as fh:
+                    data = json.load(fh)
+            except (OSError, ValueError) as exc:
+                self._warn_unusable(f"could not be read ({exc})")
+                self._replay_wal(now)
+                return
+            if not isinstance(data, dict) or data.get("version") != DNS_CACHE_VERSION:
+                self._warn_unusable("has an unknown format")
+                self._replay_wal(now)
+                return
+            self._alive = _fresh_cache_entries(data.get("alive"), self.ttl_seconds, now)
+            if self.dead_enabled:
+                self._dead = _fresh_cache_entries(data.get("dead"), self.dead_ttl_seconds, now)
+                for d in self._alive.keys() & self._dead.keys():
+                    if self._alive[d] >= self._dead[d]:
+                        del self._dead[d]
+                    else:
+                        del self._alive[d]
+        self._replay_wal(now)
+
+    def _replay_wal(self, now: float) -> None:
+        if self._wal_path is None or not self._wal_path.is_file():
             return
         try:
-            with self.path.open("r", encoding="utf-8") as fh:
-                data = json.load(fh)
-        except (OSError, ValueError) as exc:
-            self._warn_unusable(f"could not be read ({exc})")
-            return
-        if not isinstance(data, dict) or data.get("version") != DNS_CACHE_VERSION:
-            self._warn_unusable("has an unknown format")
-            return
-        now = time.time()
-        self._alive = _fresh_cache_entries(data.get("alive"), self.ttl_seconds, now)
-        if self.dead_enabled:
-            self._dead = _fresh_cache_entries(data.get("dead"), self.dead_ttl_seconds, now)
-            for d in self._alive.keys() & self._dead.keys():
-                if self._alive[d] >= self._dead[d]:
-                    del self._dead[d]
-                else:
-                    del self._alive[d]
+            with self._wal_path.open("r", encoding="utf-8") as fh:
+                for raw in fh:
+                    parts = raw.rstrip("\r\n").split("\t")
+                    if len(parts) != 3:
+                        continue
+                    kind, ts_str, dom = parts
+                    try:
+                        ts = int(ts_str)
+                    except ValueError:
+                        continue
+                    age = now - ts
+                    if kind == "A":
+                        if -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS <= age <= self.ttl_seconds * _cache_ttl_factor(dom):
+                            self._alive[dom] = ts
+                            self._dead.pop(dom, None)
+                    elif kind == "D" and self.dead_enabled:
+                        if -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS <= age <= self.dead_ttl_seconds * _cache_ttl_factor(dom):
+                            self._dead[dom] = ts
+                            self._alive.pop(dom, None)
+        except OSError as exc:
+            _LOG.warning("Could not replay DNS cache journal %s: %s", self._wal_path, exc)
 
     def _warn_unusable(self, reason: str) -> None:
         assert self.path is not None
@@ -853,6 +896,8 @@ class DnsCache:
             dead = self._dead
             for d in domains:
                 self._alive[d] = now
+                self._wal_alive[d] = now
+                self._wal_dead.pop(d, None)
                 if dead:
                     dead.pop(d, None)
             self._dirty = True
@@ -866,6 +911,8 @@ class DnsCache:
             alive = self._alive
             for d in domains:
                 self._dead[d] = now
+                self._wal_dead[d] = now
+                self._wal_alive.pop(d, None)
                 alive.pop(d, None)
             self._dirty = True
         self.save()
@@ -884,6 +931,11 @@ class DnsCache:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
                 tmp_path.write_text(payload, encoding="utf-8")
                 _atomic_replace(tmp_path, self.path, attempts=attempts, delay=0.3)
+                if self._wal_path is not None:
+                    try:
+                        self._wal_path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
             except OSError as exc:
                 try:
                     tmp_path.unlink(missing_ok=True)
@@ -893,6 +945,24 @@ class DnsCache:
                     self._dirty = True
                 _LOG.warning("Could not write DNS cache %s: %s", self.path, exc)
 
+    def _append_wal(self, wal_alive: dict[str, int], wal_dead: dict[str, int]) -> None:
+        if self._wal_path is None or (not wal_alive and not wal_dead):
+            return
+        lines = [f"A\t{ts}\t{d}\n" for d, ts in wal_alive.items()]
+        lines.extend(f"D\t{ts}\t{d}\n" for d, ts in wal_dead.items())
+        payload = "".join(lines)
+        with self._io_lock:
+            try:
+                self._wal_path.parent.mkdir(parents=True, exist_ok=True)
+                with self._wal_path.open("a", encoding="utf-8") as fh:
+                    fh.write(payload)
+            except OSError as exc:
+                with self._lock:
+                    self._wal_alive.update(wal_alive)
+                    self._wal_dead.update(wal_dead)
+                    self._dirty = True
+                _LOG.warning("Could not append DNS cache journal %s: %s", self._wal_path, exc)
+
     def save(self, *, force: bool = False) -> None:
         if not self.enabled or self.path is None:
             return
@@ -901,22 +971,32 @@ class DnsCache:
             if prev_thread is not None and prev_thread.is_alive():
                 prev_thread.join()
         with self._lock:
-            if not self._dirty:
+            if not self._dirty and not (force and self._has_wal):
                 return
             if not force and time.monotonic() - self._last_save < self._save_interval:
                 return
             if not force and self._bg_thread is not None and self._bg_thread.is_alive():
                 return
-            alive_snap = dict(self._alive)
-            dead_snap = dict(self._dead)
             self._dirty = False
             self._last_save = time.monotonic()
+            if force:
+                alive_snap = dict(self._alive)
+                dead_snap = dict(self._dead)
+                self._wal_alive.clear()
+                self._wal_dead.clear()
+                self._has_wal = False
+            else:
+                self._has_wal = True
+                wal_alive_snap = self._wal_alive
+                wal_dead_snap = self._wal_dead
+                self._wal_alive = {}
+                self._wal_dead = {}
         if force:
             self._write_snapshot(alive_snap, dead_snap, attempts=10)
         else:
             t = threading.Thread(
-                target=self._write_snapshot,
-                args=(alive_snap, dead_snap),
+                target=self._append_wal,
+                args=(wal_alive_snap, wal_dead_snap),
                 daemon=True,
             )
             self._bg_thread = t
@@ -1082,6 +1162,106 @@ def cleanup_top_extracted(offline_dir: Path, max_unused_days: float = TOP_EXTRAC
         except OSError:
             continue
     return removed
+
+
+def _combined_top_extracted_spec(
+    offline_dir: Path, source_paths: list[Path]
+) -> tuple[Path, bytes] | None:
+    """Return (combined_path, header_bytes) for the union of all resolved top-list files."""
+    if len(source_paths) < 2:
+        return None
+    parts: list[str] = []
+    try:
+        for sp in sorted(source_paths, key=lambda x: str(x.resolve())):
+            resolved = sp.resolve()
+            st = resolved.stat()
+            parts.append(f"{resolved}:{st.st_size}:{st.st_mtime_ns}")
+    except OSError:
+        return None
+    manifest_key = hashlib.sha1("\n".join(parts).encode("utf-8", "replace")).hexdigest()[:20]
+    folder = offline_dir / TOP_DOMAINS_DOWNLOAD_SUBDIR / TOP_EXTRACTED_SUBDIR
+    path = folder / f"combined_{manifest_key}.txt.gz"
+    header = f"#extracted-combined {TOP_EXTRACTED_FORMAT} {manifest_key}\n".encode("ascii")
+    return path, header
+
+
+def _build_combined_top_extracted(
+    offline_dir: Path,
+    source_paths: list[Path],
+    combined_path: Path,
+    combined_header: bytes,
+) -> bool:
+    """Merge per-source extracted caches into one deduplicated gzip file using bounded memory."""
+    per_source_files: list[Path] = []
+    for sp in source_paths:
+        ep = _top_extracted_path(offline_dir, sp)
+        if not ep.is_file():
+            return False
+        per_source_files.append(ep)
+
+    num_buckets = 16
+    tid = threading.get_ident()
+    combined_path.parent.mkdir(parents=True, exist_ok=True)
+    bucket_paths = [
+        combined_path.with_name(f"{combined_path.name}.{tid}.b{i}.tmp")
+        for i in range(num_buckets)
+    ]
+    tmp_out = combined_path.with_name(f"{combined_path.name}.{tid}.tmp")
+    bucket_fhs = []
+    try:
+        bucket_fhs = [bp.open("wb") for bp in bucket_paths]
+        for ep in per_source_files:
+            with gzip.open(ep, "rb") as src_fh:
+                src_fh.readline()  # skip per-source header
+                bufs: list[list[bytes]] = [[] for _ in range(num_buckets)]
+                for raw_line in src_fh:
+                    stripped = raw_line.rstrip(b"\r\n")
+                    if not stripped:
+                        continue
+                    b_idx = zlib.crc32(stripped) & 15
+                    bufs[b_idx].append(stripped + b"\n")
+                    if len(bufs[b_idx]) >= 16384:
+                        bucket_fhs[b_idx].write(b"".join(bufs[b_idx]))
+                        bufs[b_idx].clear()
+                for b_idx in range(num_buckets):
+                    if bufs[b_idx]:
+                        bucket_fhs[b_idx].write(b"".join(bufs[b_idx]))
+                        bufs[b_idx].clear()
+        for fh in bucket_fhs:
+            fh.close()
+        bucket_fhs.clear()
+
+        with gzip.open(tmp_out, "wb", compresslevel=1) as out_fh:
+            out_fh.write(combined_header)
+            for bp in bucket_paths:
+                seen: set[bytes] = set()
+                with bp.open("rb") as b_fh:
+                    for line in b_fh:
+                        seen.add(line)
+                if seen:
+                    out_fh.write(b"".join(seen))
+                seen.clear()
+                bp.unlink(missing_ok=True)
+        _atomic_replace(tmp_out, combined_path)
+        return True
+    except (OSError, EOFError, zlib.error) as exc:
+        _LOG.warning("Could not build combined top-list cache %s: %s", combined_path, exc)
+        return False
+    finally:
+        for fh in bucket_fhs:
+            try:
+                fh.close()
+            except OSError:
+                pass
+        for bp in bucket_paths:
+            try:
+                bp.unlink(missing_ok=True)
+            except OSError:
+                pass
+        try:
+            tmp_out.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 class _TopExtractedWriter:
@@ -1713,6 +1893,7 @@ async def _filter_dead_domains_udp_async(
     enable_apex_short_circuit: bool = True,
     errored_out: list[str] | None = None,
     on_verified: Callable[[list[str]], None] | None = None,
+    nx_votes_out: dict[str, set[str]] | None = None,
 ) -> tuple[list[str], int]:
     """Check domains via async UDP with multi-resolver spreading and apex short-circuiting."""
     loop = asyncio.get_running_loop()
@@ -1934,6 +2115,7 @@ async def _filter_dead_domains_udp_async(
                 else:
                     srv_errors[srv_used] = 0
 
+                nx_groups: set[str] | None = ({_resolver_group(srv_used)} if is_nx and nx_votes_out is not None else None)
                 # Confirm dead domains against distinct resolvers before dropping.
                 required_confirms = min(max(1, confirm_dead_count), len(servers))
                 if not keep and not errored and required_confirms > 1:
@@ -1977,6 +2159,8 @@ async def _filter_dead_domains_udp_async(
                             confirmed = needed_confirms
                             break
                         confirmed += 1
+                        if nx_groups is not None and alt_nx:
+                            nx_groups.add(_resolver_group(alt_srv))
                         is_nx = is_nx and alt_nx
                         if confirmed >= needed_confirms:
                             break
@@ -1999,6 +2183,8 @@ async def _filter_dead_domains_udp_async(
                             _flush_verified()
                 if errored:
                     errored_set.add(domain)
+                if is_nx and not keep and not errored and nx_votes_out is not None and nx_groups:
+                    nx_votes_out[domain] = nx_groups
                 if is_nx and record_dead_apex:
                     dead_apexes.add(domain)
 
@@ -2125,6 +2311,7 @@ async def _confirm_dead_domains_udp_async(
     results: dict | None = None,
     on_checkpoint: Callable[[list[str], list[str]], None] | None = None,
     checkpoint_seconds: float = DNS_RECHECK_CHECKPOINT_SECONDS,
+    prior_nx_groups: dict[str, set[str]] | None = None,
 ) -> tuple[list[str], list[str], list[str]]:
     """Re-check domains the main pass found dead across independent DNS providers."""
     loop = asyncio.get_running_loop()
@@ -2219,8 +2406,8 @@ async def _confirm_dead_domains_udp_async(
         """Return 'dead', 'alive' or 'unconfirmed'."""
         nonlocal rr_idx
         tried: set[str] = set()
-        used_groups: set[str] = set()
-        nx_votes = 0
+        used_groups: set[str] = set(prior_nx_groups.get(domain, ())) if prior_nx_groups else set()
+        nx_votes = len(used_groups)
         queries = 0
         while nx_votes < required and queries < max_queries_per_domain:
             if loop.time() - last_probe >= reprobe_seconds:
@@ -2339,6 +2526,7 @@ def confirm_dead_domains(
     results: dict | None = None,
     on_checkpoint: Callable[[list[str], list[str]], None] | None = None,
     checkpoint_seconds: float = DNS_RECHECK_CHECKPOINT_SECONDS,
+    prior_nx_groups: dict[str, set[str]] | None = None,
 ) -> tuple[list[str], list[str], list[str]]:
     """Synchronous wrapper for _confirm_dead_domains_udp_async."""
     if not domains:
@@ -2357,6 +2545,7 @@ def confirm_dead_domains(
             results=results,
             on_checkpoint=on_checkpoint,
             checkpoint_seconds=checkpoint_seconds,
+            prior_nx_groups=prior_nx_groups,
         )
     )
 
@@ -2818,6 +3007,7 @@ def filter_dead_domains(
     errored_out: list[str] | None = None,
     step_label: str | None = "[2/2]",
     on_verified: Callable[[list[str]], None] | None = None,
+    nx_votes_out: dict[str, set[str]] | None = None,
 ) -> tuple[list[str], int, int]:
     """Check domains against DNS with automatic failover and return (alive, removed, errors)."""
     total = len(domains)
@@ -2898,6 +3088,7 @@ def filter_dead_domains(
                 enable_apex_short_circuit=enable_apex_short_circuit,
                 errored_out=errored_out,
                 on_verified=on_verified,
+                nx_votes_out=nx_votes_out,
             )
         )
     else:
@@ -3361,7 +3552,6 @@ def _write_blocklist_file(
                 for allow_dom in allow_domains:
                     fh.write(f"@@||{allow_dom}^\n")
             fh.flush()
-            os.fsync(fh.fileno())
         _atomic_replace(tmp_path, output_path)
     except BaseException:
         tmp_path.unlink(missing_ok=True)
@@ -3752,6 +3942,8 @@ def _run_combine_with_logger(
         tif_raw_hits += raw_hits
         tif_loaded_urls.add(url)
 
+    lite_urls = {source for _n, source, _s in lite_entries} if lite_enabled else set()
+    parsed_cache_by_url: dict[str, tuple] = {}
     indexed_entries = [(idx, name, source) for idx, (name, source) in enumerate(entries, start=1)]
     worker_pool_size = min(download_workers, len(indexed_entries))
     dl_started = time.monotonic()
@@ -3772,6 +3964,9 @@ def _run_combine_with_logger(
         if regexes:
             combined_regexes.update(regexes)
         total_raw_domains += raw_hits
+        src_url = plus_url_by_idx.get(idx)
+        if src_url and src_url in lite_urls:
+            parsed_cache_by_url[src_url] = res
         skip_dns = skip_dns_map.get(idx, False)
         if skip_dns:
             bypass_dns_set.update(parsed)
@@ -3793,7 +3988,14 @@ def _run_combine_with_logger(
     next_expected_idx = 1
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=worker_pool_size) as dl_pool:
-        futures = [dl_pool.submit(_fetch_and_parse, item, collect_exc=not skip_exceptions) for item in indexed_entries]
+        futures = [
+            dl_pool.submit(
+                _fetch_and_parse,
+                item,
+                collect_exc=(not skip_exceptions or (keep_allow_rules and item[2] in lite_urls)),
+            )
+            for item in indexed_entries
+        ]
         for done_idx, fut in enumerate(concurrent.futures.as_completed(futures), start=1):
             res = fut.result()
             idx, name, parsed, err = res[0], res[1], res[2], res[3]
@@ -3979,6 +4181,7 @@ def _run_combine_with_logger(
 
     dead_removed = 0
     dead_recheck_candidates: list[str] = []
+    dead_recheck_prior_nx: dict[str, set[str]] = {}
     dead_recheck_cache: DnsCache | None = None
     dns_errors_kept: int | None = None
     top_domains_matched: int | None = None
@@ -4055,18 +4258,34 @@ def _run_combine_with_logger(
                 dl_elapsed,
             )
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=lite_pool_size) as lite_pool:
-            lite_futures = [lite_pool.submit(_fetch_and_parse, item, collect_exc=(not skip_exceptions or keep_allow_rules)) for item in lite_indexed]
-            for fut in concurrent.futures.as_completed(lite_futures):
-                res = fut.result()
-                idx = res[0]
+        lite_uncached: list[tuple[int, str, str]] = []
+        for idx, name, source in lite_indexed:
+            cached_res = parsed_cache_by_url.get(source)
+            if cached_res is not None:
+                reused = (idx, name, *cached_res[2:])
                 if sort_output:
-                    _merge_lite_result(res)
+                    _merge_lite_result(reused)
                 else:
-                    lite_pending[idx] = res
-                    while lite_next_idx in lite_pending:
-                        _merge_lite_result(lite_pending.pop(lite_next_idx))
-                        lite_next_idx += 1
+                    lite_pending[idx] = reused
+            else:
+                lite_uncached.append((idx, name, source))
+        if lite_uncached:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=min(lite_pool_size, len(lite_uncached))) as lite_pool:
+                lite_futures = [lite_pool.submit(_fetch_and_parse, item, collect_exc=(not skip_exceptions or keep_allow_rules)) for item in lite_uncached]
+                for fut in concurrent.futures.as_completed(lite_futures):
+                    res = fut.result()
+                    idx = res[0]
+                    if sort_output:
+                        _merge_lite_result(res)
+                    else:
+                        lite_pending[idx] = res
+                        while lite_next_idx in lite_pending:
+                            _merge_lite_result(lite_pending.pop(lite_next_idx))
+                            lite_next_idx += 1
+        while not sort_output and lite_next_idx in lite_pending:
+            _merge_lite_result(lite_pending.pop(lite_next_idx))
+            lite_next_idx += 1
+        parsed_cache_by_url.clear()
 
         if lite_successful_sources == 0:
             if fail_on_source_error:
@@ -4184,79 +4403,144 @@ def _run_combine_with_logger(
             top_started = time.monotonic()
             loaded_top_paths: set[Path] = set()
             loaded_top_sources = 0
+            # Resolve/download remote top sources first so we can check the unified extracted cache.
+            resolved_remote_paths: list[tuple[str, Path]] = []
+            failed_remote_sources: list[str] = []
             if top_sources:
-                def _load_top_src(src_item: str):
-                    t0 = time.monotonic()
-                    loaded, resolved_p = load_top_domains(
-                        src_item,
-                        app_dir,
-                        timeout=timeout_seconds,
-                        cache_dir=offline_dir,
-                        return_path=True,
-                        needed=needed_names,
-                        confine=top_domains_override is None,
-                    )
-                    return loaded, resolved_p, time.monotonic() - t0
+                def _resolve_remote_top(src_item: str) -> Path:
+                    resolved_src = CISCO_TOP_1M_URL if src_item.strip().lower() in {"cisco", "auto"} else src_item.strip()
+                    if resolved_src.startswith(("http://", "https://")):
+                        offline_dir.mkdir(parents=True, exist_ok=True)
+                        dl_dir = offline_dir / TOP_DOMAINS_DOWNLOAD_SUBDIR
+                        dl_dir.mkdir(parents=True, exist_ok=True)
+                        parsed_url = urllib.parse.urlparse(resolved_src)
+                        url_name = Path(parsed_url.path).name or "top-1m.csv.zip"
+                        host_prefix = (parsed_url.hostname or "remote").replace(":", "_")
+                        cache_path = _resolve_confined_path(dl_dir, f"{host_prefix}_{url_name}", label="top_domains_file")
+                        return _download_top_domains_cached(resolved_src, cache_path, timeout=timeout_seconds).resolve()
+                    local_p = Path(resolved_src)
+                    if not local_p.is_absolute():
+                        cand = app_dir / local_p
+                        if not cand.is_file():
+                            off_cand = offline_dir / local_p
+                            if off_cand.is_file():
+                                cand = off_cand
+                        local_p = cand
+                    if not local_p.is_file():
+                        raise FileNotFoundError(f"Top domains file not found: {local_p}")
+                    if top_domains_override is None and not local_p.resolve().is_relative_to(app_dir.resolve()):
+                        raise ValueError(f"Top domains file escapes the application directory: {local_p}")
+                    return local_p.resolve()
 
                 with concurrent.futures.ThreadPoolExecutor(
                     max_workers=min(download_workers, len(top_sources))
-                ) as top_pool:
-                    fut_to_src = {top_pool.submit(_load_top_src, s): s for s in top_sources}
+                ) as dl_top_pool:
+                    fut_to_src = {dl_top_pool.submit(_resolve_remote_top, s): s for s in top_sources}
                     for fut in concurrent.futures.as_completed(fut_to_src):
                         src_item = fut_to_src[fut]
                         try:
-                            loaded, resolved_p, dt = fut.result()
-                            top_set.update(loaded)
-                            loaded_top_paths.add(resolved_p)
-                            loaded_top_sources += 1
-                            logger.info(
-                                "Matched %d relevant top domains from %s in %.2fs",
-                                len(loaded), src_item, dt,
-                            )
+                            resolved_remote_paths.append((src_item, fut.result()))
                         except Exception as exc:
+                            failed_remote_sources.append(src_item)
                             logger.warning("Top domains source failed [%s]: %s", src_item, exc)
                             print(
                                 f"  {UI.yellow('[WARN]')} Top-domains source failed ({src_item}): {exc}",
                                 file=sys.stderr,
                             )
-            remaining_locals = [
-                p for p in local_offline_files if p.resolve() not in loaded_top_paths
-            ]
-            if remaining_locals:
-                def _load_local_top(local_p: Path):
-                    t0 = time.monotonic()
-                    loaded = load_top_domains(
-                        str(local_p.resolve()),
-                        app_dir,
-                        timeout=timeout_seconds,
-                        cache_dir=offline_dir,
-                        needed=needed_names,
-                    )
-                    return loaded, local_p.resolve(), time.monotonic() - t0
 
-                with concurrent.futures.ThreadPoolExecutor(
-                    max_workers=min(download_workers, len(remaining_locals))
-                ) as local_pool:
-                    fut_to_local = {
-                        local_pool.submit(_load_local_top, p): p for p in remaining_locals
-                    }
-                    for fut in concurrent.futures.as_completed(fut_to_local):
-                        local_p = fut_to_local[fut]
-                        try:
-                            loaded, resolved_local, dt = fut.result()
-                            top_set.update(loaded)
-                            loaded_top_paths.add(resolved_local)
-                            loaded_top_sources += 1
-                            logger.info(
-                                "Matched %d relevant top domains from manual file %s in %.2fs",
-                                len(loaded), local_p.name, dt,
-                            )
-                        except Exception as exc:
-                            logger.warning("Manual offlinecheck file failed [%s]: %s", local_p.name, exc)
-                            print(
-                                f"  {UI.yellow('[WARN]')} Offline check file failed ({local_p.name}): {exc}",
-                                file=sys.stderr,
-                            )
+            remote_path_set = {rp for _s, rp in resolved_remote_paths}
+            remaining_locals = [p for p in local_offline_files if p.resolve() not in remote_path_set]
+            all_top_paths = [rp for _s, rp in resolved_remote_paths] + [p.resolve() for p in remaining_locals]
+
+            combined_hit = False
+            combined_spec = _combined_top_extracted_spec(offline_dir, all_top_paths)
+            if combined_spec is not None:
+                combined_path, combined_header = combined_spec
+                cached_combined = _read_top_extracted(combined_path, combined_header, needed_names)
+                if cached_combined is not None:
+                    top_set.update(cached_combined)
+                    loaded_top_paths.update(all_top_paths)
+                    loaded_top_sources = len(all_top_paths)
+                    combined_hit = True
+                    logger.info(
+                        "Matched %d relevant top domains from unified cache (%d source(s)) in %.2fs",
+                        len(top_set), loaded_top_sources, time.monotonic() - top_started,
+                    )
+
+            if not combined_hit:
+                if resolved_remote_paths:
+                    def _load_top_src(item: tuple[str, Path]):
+                        src_item, resolved_p = item
+                        t0 = time.monotonic()
+                        loaded = load_top_domains(
+                            str(resolved_p),
+                            app_dir,
+                            timeout=timeout_seconds,
+                            cache_dir=offline_dir,
+                            needed=needed_names,
+                            confine=top_domains_override is None,
+                        )
+                        return loaded, resolved_p, time.monotonic() - t0
+
+                    with concurrent.futures.ThreadPoolExecutor(
+                        max_workers=min(download_workers, len(resolved_remote_paths))
+                    ) as top_pool:
+                        fut_to_src = {top_pool.submit(_load_top_src, item): item[0] for item in resolved_remote_paths}
+                        for fut in concurrent.futures.as_completed(fut_to_src):
+                            src_item = fut_to_src[fut]
+                            try:
+                                loaded, resolved_p, dt = fut.result()
+                                top_set.update(loaded)
+                                loaded_top_paths.add(resolved_p)
+                                loaded_top_sources += 1
+                                logger.info(
+                                    "Matched %d relevant top domains from %s in %.2fs",
+                                    len(loaded), src_item, dt,
+                                )
+                            except Exception as exc:
+                                logger.warning("Top domains source failed [%s]: %s", src_item, exc)
+                                print(
+                                    f"  {UI.yellow('[WARN]')} Top-domains source failed ({src_item}): {exc}",
+                                    file=sys.stderr,
+                                )
+                if remaining_locals:
+                    def _load_local_top(local_p: Path):
+                        t0 = time.monotonic()
+                        loaded = load_top_domains(
+                            str(local_p.resolve()),
+                            app_dir,
+                            timeout=timeout_seconds,
+                            cache_dir=offline_dir,
+                            needed=needed_names,
+                        )
+                        return loaded, local_p.resolve(), time.monotonic() - t0
+
+                    with concurrent.futures.ThreadPoolExecutor(
+                        max_workers=min(download_workers, len(remaining_locals))
+                    ) as local_pool:
+                        fut_to_local = {
+                            local_pool.submit(_load_local_top, p): p for p in remaining_locals
+                        }
+                        for fut in concurrent.futures.as_completed(fut_to_local):
+                            local_p = fut_to_local[fut]
+                            try:
+                                loaded, resolved_local, dt = fut.result()
+                                top_set.update(loaded)
+                                loaded_top_paths.add(resolved_local)
+                                loaded_top_sources += 1
+                                logger.info(
+                                    "Matched %d relevant top domains from manual file %s in %.2fs",
+                                    len(loaded), local_p.name, dt,
+                                )
+                            except Exception as exc:
+                                logger.warning("Manual offlinecheck file failed [%s]: %s", local_p.name, exc)
+                                print(
+                                    f"  {UI.yellow('[WARN]')} Offline check file failed ({local_p.name}): {exc}",
+                                    file=sys.stderr,
+                                )
+                if combined_spec is not None and len(loaded_top_paths) == len(all_top_paths):
+                    if _build_combined_top_extracted(offline_dir, all_top_paths, combined_spec[0], combined_spec[1]):
+                        logger.info("Built unified top-list cache from %d source(s)", len(all_top_paths))
             logger.info(
                 "Top-list stage finished in %.2fs (%d source(s), %d matched domains)",
                 time.monotonic() - top_started, loaded_top_sources, len(top_set),
@@ -4416,6 +4700,7 @@ def _run_combine_with_logger(
                 errored_out=errored_domains,
                 step_label=f"[{total_steps}/{total_steps}]",
                 on_verified=on_verified,
+                nx_votes_out=dead_recheck_prior_nx if dns_cache.dead_enabled else None,
             )
             dns_error_retry_threshold = _as_number(
                 config.get("dns_error_retry_threshold", 1000),
@@ -4610,6 +4895,7 @@ def _run_combine_with_logger(
                             errored_out=tif_errored,
                             step_label=None,
                             on_verified=dns_cache.mark_alive if dns_cache.enabled else None,
+                            nx_votes_out=dead_recheck_prior_nx if dead_recheck_cache is not None else None,
                         )
                     finally:
                         dns_cache.save(force=True)
@@ -4708,6 +4994,7 @@ def _run_combine_with_logger(
             concurrency=dns_concurrency,
             query_delay_ms=dns_delay_ms,
             drop_nodata=dns_drop_nodata,
+            prior_nx_groups=dead_recheck_prior_nx,
         )
     return output_path
 
@@ -4725,6 +5012,7 @@ def _recheck_dead_and_cache(
     concurrency: int,
     query_delay_ms: float = 0.0,
     drop_nodata: bool = False,
+    prior_nx_groups: dict[str, set[str]] | None = None,
 ) -> None:
     """Post-output pass: cache domains confirmed NXDOMAIN across multiple DNS providers."""
     clean_resolvers: list[str] = []
@@ -4769,6 +5057,7 @@ def _recheck_dead_and_cache(
             drop_nodata=drop_nodata,
             results=results,
             on_checkpoint=_save_progress,
+            prior_nx_groups=prior_nx_groups,
         )
     except KeyboardInterrupt:
         interrupted = True
