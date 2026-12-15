@@ -28,6 +28,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies and release build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: builder/extrablock_rs
+
+      - name: Build extrablock binary
+        run: cargo build --release --manifest-path extrablock_rs/Cargo.toml
+
       - name: Pick today's date for the top-list cache
         id: day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
@@ -37,6 +48,7 @@ jobs:
         with:
           path: |
             builder/dns_cache.json
+            builder/dns_cache.json.wal
             builder/blocklists
           key: state-${{ github.run_id }}
           restore-keys: state-
@@ -81,7 +93,11 @@ jobs:
       - name: Build the lists
         id: build
         timeout-minutes: 225 # leaves 15 minutes to publish and save the cache
-        run: python3 combine_blocklists.py -c config.json
+        env:
+          NO_COLOR: "1"
+        run: |
+          set -o pipefail
+          ./extrablock_rs/target/release/extrablock -c config.json 2>&1 | tee combine_blocklists.log
 
       - name: Publish the new lists
         working-directory: ${{ github.workspace }}
@@ -143,6 +159,7 @@ jobs:
         with:
           path: |
             builder/dns_cache.json
+            builder/dns_cache.json.wal
             builder/blocklists
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
