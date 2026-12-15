@@ -1,152 +1,19 @@
 {
-  "output_dir": "output",
   "output_format": "adblock",
-  "sort_output": true,
-  "strip_www": false,
-  "skip_exceptions": true,
-  "strict_domain_only": true,
-  "adblock_accept_options": [
-    "important",
-    "all",
-    "third-party",
-    "3p"
-  ],
-  "include_header": true,
   "timeout_seconds": 60,
   "download_retries": 5,
-  "fail_on_source_error": false,
-  "check_dead_domains": true,
-  "dns_server": "1.1.1.1",
-  "dns_port": 53,
-  "dns_mode": "auto",
+  "download_workers": 32,
   "dns_concurrency": 1000,
   "dns_workers": 24,
   "dns_timeout_seconds": 1.2,
-  "dns_keep_on_error": true,
-  "dns_drop_nodata": false,
-  "blocklists": [
-    {
-      "name": "cbuijs/accomplist (malicious-dom/adblock.txt)",
-      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt",
-      "enabled": true
-    },
-    {
-      "name": "cbuijs/hagezi (combo/alt-suggested-mini/domains.adblock)",
-      "url": "https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/combo/alt-suggested-mini/domains.adblock",
-      "enabled": true
-    },
-    {
-      "name": "hagezi/dns-blocklists (adblock/fake.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
-      "enabled": true
-    },
-    {
-      "name": "ShadowWhisperer (tracking.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking",
-      "enabled": true
-    },
-    {
-      "name": "cbuijs/accomplist (heads/main/anti-track/adblock.txt)",
-      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt",
-      "enabled": true
-    },
-    {
-      "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
-      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt",
-      "enabled": true
-    },
-    {
-      "name": "ph00lt0/blocklist (pihole-blocklist.txt)",
-      "url": "https://raw.githubusercontent.com/ph00lt0/blocklist/refs/heads/master/pihole-blocklist.txt",
-      "enabled": true
-    },
-    {
-      "name": "ShadowWhisperer (ads.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads",
-      "enabled": true
-    },
-    {
-      "name": "ShadowWhisperer (malware.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware",
-      "enabled": true
-    },
-    {
-      "name": "hagezi/dns-blocklists (adblock/doh-vpn-proxy-bypass.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt",
-      "enabled": true
-    },
-    {
-      "name": "parseword/nolovia (skel/hosts-nolovia.txt)",
-      "url": "https://raw.githubusercontent.com/parseword/nolovia/refs/heads/master/skel/hosts-nolovia.txt",
-      "enabled": true
-    },
-    {
-      "name": "ShadowWhisperer (scam.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam",
-      "enabled": true
-    },
-    {
-      "name": "the-advoid/ad-void (AdVoid.Core.txt)",
-      "url": "https://raw.githubusercontent.com/the-advoid/ad-void/refs/heads/main/AdVoid.Core.txt",
-      "enabled": true
-    },
-    {
-      "name": "uBlockOrigin/uAssets (badware.txt)",
-      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt",
-      "enabled": true
-    },
-    {
-      "name": "big.oisd.nl (big)",
-      "url": "https://big.oisd.nl",
-      "enabled": true
-    },
-    {
-      "name": "v.firebog.net (Admiral.txt)",
-      "url": "https://v.firebog.net/hosts/Admiral.txt",
-      "enabled": true
-    },
-    {
-      "name": "BadBlock (badblock_plus.txt)",
-      "url": "https://badblock.celenity.dev/abp/badblock_plus.txt",
-      "enabled": true
-    },
-    {
-      "name": "secure.fanboy.co.nz (fanboy-ultimate.txt)",
-      "url": "https://secure.fanboy.co.nz/r/fanboy-ultimate.txt",
-      "enabled": true
-    },
-    {
-      "name": "filters.adtidy.org (15.txt)",
-      "url": "https://filters.adtidy.org/extension/chromium/filters/15.txt",
-      "enabled": true
-    },
-    {
-      "name": "AdguardTeam/AdguardFilters (SpywareFilter/sections/tracking_servers.txt)",
-      "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt",
-      "enabled": true
-    },
-    {
-      "name": "Peter Lowe (pgl.yoyo.org)",
-      "url": "${PGL_YOYO_URL}",
-      "enabled": true
-    },
-    {
-      "name": "NetAPI TIF",
-      "url": "${NETAPI_TIF_URL}",
-      "skip_dns_check": true,
-      "enabled": true
-    },
-    {
-      "name": "nsfw.oisd.nl (nsfw-small)",
-      "url": "https://nsfw-small.oisd.nl",
-      "enabled": true
-    }
-  ],
-  "download_workers": 32,
-  "dns_fallback_server": "8.8.8.8",
   "dns_failover_threshold": 2,
   "dns_retries": 1,
   "dns_max_error_retries": 1,
+  "dns_confirm_dead_count": 1,
+  "dns_delay_ms": 1,
+  "dns_max_domains_per_sec": 60,
+  "dns_cache_ttl_days": 14,
+  "blocklist_stale_max_age_days": 14,
   "dns_resolvers": [
     "1.1.1.1",
     "8.8.8.8",
@@ -165,13 +32,9 @@
     "64.6.64.6",
     "64.6.65.6"
   ],
-  "log_level": "INFO",
-  "log_file": "combine_blocklists.log",
   "keep_regex_rules": true,
   "keep_allow_rules": true,
   "collapse_subdomains": true,
-  "dns_confirm_dead_count": 1,
-  "dns_delay_ms": 1,
   "top_domains_files": [
     "${UMBRELLA_TOP1M_URL}",
     "${TRANCO_TOP1M_URL}",
@@ -181,7 +44,6 @@
     "${OPENPAGERANK_TOP10M_URL}",
     "https://netapi.com/netapi_top1mln.csv"
   ],
-  "dns_max_domains_per_sec": 60,
   "lite_output_file": "lite.txt",
   "plus_allowlists": [
     "plus_allowlist.txt"
@@ -193,116 +55,188 @@
     "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist",
     "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt"
   ],
-  "dns_cache_file": "dns_cache.json",
-  "dns_cache_ttl_days": 14,
-  "blocklist_stale_max_age_days": 14,
+  "blocklists": [
+    {
+      "name": "cbuijs/accomplist (malicious-dom/adblock.txt)",
+      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt"
+    },
+    {
+      "name": "cbuijs/hagezi (combo/alt-suggested-mini/domains.adblock)",
+      "url": "https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/combo/alt-suggested-mini/domains.adblock"
+    },
+    {
+      "name": "hagezi/dns-blocklists (adblock/fake.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt"
+    },
+    {
+      "name": "ShadowWhisperer (tracking.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tracking"
+    },
+    {
+      "name": "cbuijs/accomplist (heads/main/anti-track/adblock.txt)",
+      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt"
+    },
+    {
+      "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
+      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt"
+    },
+    {
+      "name": "ph00lt0/blocklist (pihole-blocklist.txt)",
+      "url": "https://raw.githubusercontent.com/ph00lt0/blocklist/refs/heads/master/pihole-blocklist.txt"
+    },
+    {
+      "name": "ShadowWhisperer (ads.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads"
+    },
+    {
+      "name": "ShadowWhisperer (malware.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware"
+    },
+    {
+      "name": "hagezi/dns-blocklists (adblock/doh-vpn-proxy-bypass.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt"
+    },
+    {
+      "name": "parseword/nolovia (skel/hosts-nolovia.txt)",
+      "url": "https://raw.githubusercontent.com/parseword/nolovia/refs/heads/master/skel/hosts-nolovia.txt"
+    },
+    {
+      "name": "ShadowWhisperer (scam.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam"
+    },
+    {
+      "name": "the-advoid/ad-void (AdVoid.Core.txt)",
+      "url": "https://raw.githubusercontent.com/the-advoid/ad-void/refs/heads/main/AdVoid.Core.txt"
+    },
+    {
+      "name": "uBlockOrigin/uAssets (badware.txt)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt"
+    },
+    {
+      "name": "big.oisd.nl (big)",
+      "url": "https://big.oisd.nl"
+    },
+    {
+      "name": "v.firebog.net (Admiral.txt)",
+      "url": "https://v.firebog.net/hosts/Admiral.txt"
+    },
+    {
+      "name": "BadBlock (badblock_plus.txt)",
+      "url": "https://badblock.celenity.dev/abp/badblock_plus.txt"
+    },
+    {
+      "name": "secure.fanboy.co.nz (fanboy-ultimate.txt)",
+      "url": "https://secure.fanboy.co.nz/r/fanboy-ultimate.txt"
+    },
+    {
+      "name": "filters.adtidy.org (15.txt)",
+      "url": "https://filters.adtidy.org/extension/chromium/filters/15.txt"
+    },
+    {
+      "name": "AdguardTeam/AdguardFilters (SpywareFilter/sections/tracking_servers.txt)",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt"
+    },
+    {
+      "name": "Peter Lowe (pgl.yoyo.org)",
+      "url": "${PGL_YOYO_URL}"
+    },
+    {
+      "name": "NetAPI TIF",
+      "url": "${NETAPI_TIF_URL}",
+      "skip_dns_check": true
+    },
+    {
+      "name": "nsfw.oisd.nl (nsfw-small)",
+      "url": "https://nsfw-small.oisd.nl"
+    }
+  ],
   "lite_blocklists": [
     {
       "name": "ShadowWhisperer (ads.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads"
     },
     {
       "name": "ShadowWhisperer (malware.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware",
-      "skip_top_check": true,
-      "enabled": true
+      "skip_top_check": true
     },
     {
       "name": "hagezi/dns-blocklists (adblock/fake.txt)",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
-      "skip_top_check": true,
-      "enabled": true
+      "skip_top_check": true
     },
     {
       "name": "ShadowWhisperer (scam.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam",
-      "skip_top_check": true,
-      "enabled": true
+      "skip_top_check": true
     },
     {
       "name": "AdguardTeam/AdguardFilters (SpywareFilter/sections/tracking_servers.txt)",
-      "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt"
     },
     {
       "name": "cbuijs/oisd (small/domains.adblock)",
       "url": "https://raw.githubusercontent.com/cbuijs/oisd/refs/heads/master/small/domains.adblock",
-      "skip_top_check": true,
-      "enabled": true
+      "skip_top_check": true
     }
   ],
   "tif_blocklists": [
     {
       "name": "hagezi/dns-blocklists (adblock/tif.medium.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt"
     },
     {
       "name": "NetAPI TIF",
       "url": "${NETAPI_TIF_URL}",
-      "skip_dns_check": true,
-      "enabled": true
+      "skip_dns_check": true
     },
     {
       "name": "cbuijs/accomplist (malicious-dom/adblock.txt)",
-      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt"
     },
     {
       "name": "hagezi/dns-blocklists (adblock/fake.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt"
     },
     {
       "name": "ShadowWhisperer (malware.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware"
     },
     {
       "name": "ShadowWhisperer (scam.txt)",
-      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam"
     },
     {
       "name": "uBlockOrigin/uAssets (badware.txt)",
-      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt"
     },
     {
       "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
-      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt"
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
     },
     {
       "name": "APT Watch (aptw-apt-domains-plain.txt)",
-      "url": "https://aptwatch.org/blocklists/aptw-apt-domains-plain.txt",
-      "enabled": true
+      "url": "https://aptwatch.org/blocklists/aptw-apt-domains-plain.txt"
     },
     {
       "name": "CERT Polska Warning List (domains.txt)",
-      "url": "https://hole.cert.pl/domains/v2/domains.txt",
-      "enabled": true
+      "url": "https://hole.cert.pl/domains/v2/domains.txt"
     },
     {
       "name": "Phishing-Database/Phishing.Database (phishing-domains-ACTIVE.txt)",
-      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt"
     },
     {
       "name": "romainmarcoux/malicious-domains (full-domains-aa.txt)",
-      "url": "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-aa.txt",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-aa.txt"
     },
     {
       "name": "cbuijs/ut1 (stalkerware/domains)",
-      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/stalkerware/domains",
-      "enabled": true
+      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/stalkerware/domains"
     }
   ]
 }
