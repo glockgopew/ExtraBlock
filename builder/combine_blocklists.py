@@ -42,20 +42,13 @@ DEFAULT_DNS_CACHE_FILE = "dns_cache.json"
 DEFAULT_DNS_CACHE_TTL_DAYS = 7.0
 DEFAULT_DNS_DEAD_CACHE_TTL_DAYS = 2.0
 DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS = 3
-# Each cache entry lives between (1 - spread) and 1.0 times the TTL, picked from a stable
-# hash of the domain, so entries verified on the same day do not all expire together and
-# no entry outlives the configured TTL.
+# Jitter TTL per domain in [(1 - spread), 1.0] to stagger cache expirations.
 DNS_CACHE_TTL_SPREAD = 0.5
-# Cache timestamps further in the future than this (clock was wrong when written) are ignored.
 DNS_CACHE_MAX_CLOCK_SKEW_SECONDS = 300
 DNS_RECHECK_PROBE_DOMAIN = "google.com"
 DNS_RECHECK_REPROBE_SECONDS = 30.0
-# A resolver is set aside (until its next google.com probe) only after this many timeouts in a row.
 DNS_RECHECK_MAX_CONSECUTIVE_TIMEOUTS = 3
-# Queries one domain may use in the re-check beyond the required NXDOMAIN votes.
 DNS_RECHECK_EXTRA_QUERIES_PER_DOMAIN = 2
-# The dead re-check hands its verdicts to the DNS cache this often, so closing the window
-# (which Python cannot catch, unlike Ctrl+C) loses at most this much work.
 DNS_RECHECK_CHECKPOINT_SECONDS = 30.0
 DEFAULT_DNS_DOH_TIMEOUT_SECONDS = 4.0
 LOG_FILES_KEPT = 5
@@ -198,7 +191,6 @@ def _rotate_log_files(log_path: Path, keep: int) -> None:
                 os.replace(older, log_path.with_name(f"{log_path.name}.{i}"))
         os.replace(log_path, log_path.with_name(f"{log_path.name}.1"))
     except OSError:
-        # Never let log housekeeping stop a run; the new log simply overwrites the old one.
         pass
 
 
@@ -239,7 +231,6 @@ def _write_progress_line(line: str, is_final: bool) -> None:
     clipped = line[:cols]
     end = "\n" if is_final else ""
     if UI.enabled:
-        # \033[K clears any leftover characters from a longer previous line.
         print(f"\r{clipped}\033[K", end=end, flush=True)
     else:
         padded = f"{clipped:<{cols}}"
@@ -400,12 +391,7 @@ def is_valid_domain(candidate: str) -> bool:
 
 
 def _options_acceptable(options: str | None, accepted: frozenset[str]) -> bool:
-    """Return True if every Adblock option on a rule is in the accepted set.
-
-    Rules without options are always acceptable. Option names are compared
-    without their "=value" part and keep any "~" negation, so "~third-party"
-    (first-party only) never matches "third-party".
-    """
+    """Return True if every Adblock option on a rule is in the accepted set."""
     if not options:
         return True
     for option in options.split(","):
@@ -416,13 +402,7 @@ def _options_acceptable(options: str | None, accepted: frozenset[str]) -> bool:
 
 
 def _parse_dnsmasq_line(lower: str) -> list[str] | None:
-    """Parse a dnsmasq address= line.
-
-    Returns None when the line is not an address= rule (so other parsers can try),
-    otherwise the list of blocked domains (empty if the target is not a null sink).
-    Only address= rules with a null target block anything; server=/domain/ip rules
-    forward queries to another resolver and are intentionally ignored.
-    """
+    """Parse a dnsmasq address= line; returns None if not an address= rule."""
     prefix = "address=/"
     if not lower.startswith(prefix):
         return None
@@ -443,10 +423,7 @@ def parse_domains_from_line(
     strict_domain_only: bool = True,
     accepted_options: frozenset[str] = DEFAULT_ACCEPTED_OPTIONS,
 ) -> list[str]:
-    """Extract zero or more blocked domain names from a single blocklist line.
-
-    Allowlist ("@@") rules never produce blocks; see parse_exception_domains().
-    """
+    """Extract blocked domain names from a single blocklist line."""
     line = raw_line.strip()
     if not line:
         return []
@@ -510,15 +487,7 @@ def parse_exception_domains(
     *,
     accepted_options: frozenset[str] = DEFAULT_ACCEPTED_OPTIONS,
 ) -> list[str]:
-    """Extract domains from an Adblock allowlist rule such as ``@@||example.com^``.
-
-    Only plain domain exceptions are honoured. Exceptions that carry options
-    outside accepted_options (e.g. $document, $generichide, $domain=) are
-    ignored because they don't mean "never block this domain".
-
-    The DNS-filter forms ``@@||example.com^|`` and ``@@|example.com^|`` (an
-    exact host, as AdGuard's DNS exceptions write them) are honoured as well.
-    """
+    """Extract domains from a plain Adblock allowlist rule (``@@||example.com^``)."""
     line = raw_line.strip()
     if not line.startswith("@@"):
         return []
@@ -625,11 +594,7 @@ def parse_lines(
     strip_www: bool = False,
     accepted_options: frozenset[str] = DEFAULT_ACCEPTED_OPTIONS,
 ) -> tuple[dict[str, None], int, int]:
-    """Parse lines into (unique_domains_in_list, raw_domain_hits, total_lines).
-
-    The domains are returned as an insertion-ordered dict (keys only) so that
-    unsorted output is deterministic.
-    """
+    """Parse lines into (unique_domains_in_list, raw_domain_hits, total_lines)."""
     domains: dict[str, None] = {}
     raw_hits = 0
     line_count = 0
@@ -712,11 +677,7 @@ def collect_exceptions(
 def apply_exceptions(
     domains: list[str], exceptions: set[str]
 ) -> tuple[list[str], int]:
-    """Drop domains covered by an allowlist entry (the entry or any subdomain of it).
-
-    Mirrors Adblock semantics, where ``@@||example.com^`` also allows
-    ``ads.example.com``. Returns (remaining_domains, removed_count).
-    """
+    """Drop domains covered by an allowlist entry or any parent in exceptions."""
     if not exceptions:
         return domains, 0
     kept: list[str] = []
@@ -745,12 +706,7 @@ DNS_FLAG_TC = 0x0200
 
 
 def collapse_redundant_subdomains(domains: list[str]) -> tuple[list[str], int]:
-    """Drop subdomains already covered by a less-specific parent domain.
-
-    For example, if both ``website.com`` and ``ads.tv.website.com`` are present,
-    only ``website.com`` is kept (since ``||website.com^`` already blocks all
-    subdomains). Returns (remaining_domains, collapsed_count).
-    """
+    """Drop subdomains already covered by a less-specific parent domain."""
     if len(domains) < 2:
         return domains, 0
 
@@ -795,17 +751,7 @@ def _fresh_cache_entries(raw: object, ttl_seconds: float, now: float) -> dict[st
 
 
 class DnsCache:
-    """Persistent record of DNS verdicts.
-
-    "alive" holds domains a live DNS answer proved alive. "dead" holds domains that the
-    post-output re-check confirmed as NXDOMAIN on several responding resolvers; the main
-    DNS pass never writes dead entries. Each entry expires after its TTL times a stable
-    per-domain factor between 0.5 and 1.0 (see DNS_CACHE_TTL_SPREAD), so a batch verified
-    on one day is re-checked over several runs instead of all at once, and no entry is
-    trusted for longer than the configured TTL. Periodic saves run in a
-    background thread so the DNS event loop is never stalled; call save(force=True)
-    when the run ends or is interrupted.
-    """
+    """Persistent JSON cache of live and confirmed-dead DNS verdicts."""
 
     def __init__(
         self,
@@ -849,7 +795,6 @@ class DnsCache:
         if self.dead_enabled:
             self._dead = _fresh_cache_entries(data.get("dead"), self.dead_ttl_seconds, now)
             for d in self._alive.keys() & self._dead.keys():
-                # Keep whichever verdict is newer.
                 if self._alive[d] >= self._dead[d]:
                     del self._dead[d]
                 else:
@@ -945,7 +890,7 @@ class DnsCache:
                 except OSError:
                     pass
                 with self._lock:
-                    self._dirty = True  # the next save tries again
+                    self._dirty = True
                 _LOG.warning("Could not write DNS cache %s: %s", self.path, exc)
 
     def save(self, *, force: bool = False) -> None:
@@ -967,7 +912,6 @@ class DnsCache:
             self._dirty = False
             self._last_save = time.monotonic()
         if force:
-            # The final save of a run: wait out a longer lock (antivirus, sync tools) than usual.
             self._write_snapshot(alive_snap, dead_snap, attempts=10)
         else:
             t = threading.Thread(
@@ -1076,7 +1020,6 @@ OFFLINE_CHECK_EXTENSIONS = frozenset({".csv", ".txt", ".gz", ".zip"})
 TOP_EXTRACTED_SUBDIR = "_extracted"
 TOP_EXTRACTED_FORMAT = "v1"
 _TOP_EXTRACTED_FLUSH = 200_000
-# Extracted-name files not used for this many days (source removed from config) are deleted.
 TOP_EXTRACTED_UNUSED_DAYS = 14
 
 
@@ -1118,7 +1061,7 @@ def _read_top_extracted(path: Path, header: bytes, needed: set[str]) -> set[str]
     except (OSError, EOFError, zlib.error):
         return None
     try:
-        os.utime(path, None)  # mark as in use for cleanup_top_extracted()
+        os.utime(path, None)
     except OSError:
         pass
     return found
@@ -1142,11 +1085,7 @@ def cleanup_top_extracted(offline_dir: Path, max_unused_days: float = TOP_EXTRAC
 
 
 class _TopExtractedWriter:
-    """Streams every candidate name of a top list into a gzip file, written atomically on commit.
-
-    The file is only a speed-up: a write error (disk full, file locked by antivirus) turns the
-    writer off and is logged, and never makes the top list itself fail.
-    """
+    """Stream candidate names of a top list into a gzip file, written atomically on commit."""
 
     def __init__(self, path: Path, header: bytes) -> None:
         self.path = path
@@ -1217,15 +1156,7 @@ def load_top_domains(
     needed: set[str] | None = None,
     confine: bool = True,
 ) -> set[str] | tuple[set[str], Path]:
-    """Load a top-domains list (.txt, .csv, .gz, or .zip) from a local file or URL.
-
-    Downloads are cached in offlinecheck/_cache/ so only files a person drops directly
-    into offlinecheck/ are treated as manual lists. When ``needed`` is given, only
-    domains in that set are kept, which avoids holding multi-million entry sets in
-    memory. A downloaded file that cannot be parsed is deleted so a bad response is
-    not reused for the rest of the cache window. Local files must live inside
-    base_dir unless confine is False.
-    """
+    """Load a top-domains list (.txt, .csv, .gz, or .zip) from a local file or URL."""
     offline_dir = cache_dir if cache_dir is not None else _resolve_confined_path(
         base_dir, OFFLINE_CHECK_DIR_NAME, label="offlinecheck"
     )
@@ -1358,8 +1289,6 @@ def load_top_domains(
     extracted_path: Path | None = None
     extracted_header = b""
     if needed is not None:
-        # A plain list of every name in the source, rebuilt whenever the source file changes,
-        # is much faster to scan than re-parsing the CSV/ZIP on every run.
         try:
             extracted_path = _top_extracted_path(offline_dir, local_path)
             extracted_header = _top_extracted_header(local_path)
@@ -1387,7 +1316,7 @@ def load_top_domains(
                 continue
             try:
                 stale_path.unlink(missing_ok=True)
-            except OSError as unlink_exc:  # e.g. locked by antivirus; keep the real error
+            except OSError as unlink_exc:
                 _LOG.warning("Could not delete %s: %s", stale_path, unlink_exc)
         raise
     except BaseException:
@@ -1402,11 +1331,7 @@ def load_top_domains(
 def partition_known_alive_domains(
     domains: list[str], top_domains: set[str]
 ) -> tuple[list[str], list[str]]:
-    """Split domains into (matched_in_top_list, remaining_for_dns_check).
-
-    Matches both exact domains (google.com) and subdomains whose parent/apex
-    is in top_domains (app.facebook.com -> facebook.com).
-    """
+    """Split domains into (matched_in_top_list, remaining_for_dns_check)."""
     if not top_domains or not domains:
         return [], domains
 
@@ -1450,12 +1375,7 @@ def build_dns_query(domain: str, tx_id: int, qtype: int = DNS_QTYPE_A) -> bytes:
 
 
 def parse_dns_response(data: bytes) -> tuple[int, int, int]:
-    """Return (tx_id, rcode, ancount) from a DNS response packet.
-
-    Raises ValueError for packets that are too short or are not responses.
-    A response with the TC (truncated) bit set and no answers is incomplete, so
-    it is reported as SERVFAIL (2) rather than as an empty NOERROR.
-    """
+    """Return (tx_id, rcode, ancount) from a DNS response packet."""
     if len(data) < 12:
         raise ValueError("Truncated DNS response")
     tx_id, flags, _qdcount, ancount, _nscount, _arcount = struct.unpack(
@@ -1491,12 +1411,7 @@ def _judge_a(rcode: int, ancount: int) -> str:
 def _judge_aaaa(
     rcode: int, ancount: int, keep_on_error: bool, drop_nodata: bool
 ) -> tuple[bool, bool]:
-    """Final verdict after an A query returned NODATA. Returns (keep, errored).
-
-    NODATA for both A and AAAA means the name exists but has no address record
-    (typical for an apex whose subdomains are the real trackers), so it is kept
-    unless drop_nodata is set. Only NXDOMAIN proves a name is gone.
-    """
+    """Final verdict after an A query returned NODATA. Returns (keep, errored)."""
     if rcode == 0 and ancount > 0:
         return True, False
     if rcode == 3:
@@ -1507,11 +1422,7 @@ def _judge_aaaa(
 
 
 def _probe_udp_dns_detail(dns_server: str, timeout: float = 2.0, port: int = 53) -> tuple[bool, str]:
-    """Return (answered, reason) for a direct UDP query to dns_server:port (IPv4 or IPv6).
-
-    reason says why a probe failed (timeout, ConnectionResetError for an ICMP "port
-    unreachable", PermissionError when a firewall blocks the send, ...), for the log.
-    """
+    """Return (answered, reason) for a direct UDP query to dns_server:port."""
     try:
         infos = socket.getaddrinfo(dns_server, port, type=socket.SOCK_DGRAM)
     except OSError as exc:
@@ -1524,7 +1435,6 @@ def _probe_udp_dns_detail(dns_server: str, timeout: float = 2.0, port: int = 53)
         try:
             sock = socket.socket(family, socktype, proto)
         except OSError as exc:
-            # For example an IPv6 resolver on a PC with IPv6 turned off.
             return False, f"socket error ({exc.__class__.__name__})"
         try:
             sock.settimeout(timeout)
@@ -1553,14 +1463,9 @@ def probe_udp_dns(dns_server: str, timeout: float = 2.0, port: int = 53) -> bool
 def _probe_udp_resolvers(
     servers: list[str], *, timeout: float, port: int
 ) -> tuple[bool, str, Counter[str]]:
-    """Probe servers in parallel and return (any_answered, summary, failure_reasons).
-
-    Returns as soon as one server answers; otherwise waits for every probe so the
-    summary can say why each one failed.
-    """
+    """Probe servers in parallel and return (any_answered, summary, failure_reasons)."""
     if not servers:
         return False, "no resolvers configured", Counter()
-    # One thread per resolver, so a failed probe round takes one timeout, not one per batch.
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=min(64, len(servers)))
     try:
         futs = {pool.submit(_probe_udp_dns_detail, srv, timeout=timeout, port=port): srv for srv in servers}
@@ -1568,13 +1473,12 @@ def _probe_udp_resolvers(
         for fut in concurrent.futures.as_completed(futs):
             try:
                 ok, reason = fut.result()
-            except Exception as exc:  # one broken probe must not stop the run
+            except Exception as exc:
                 ok, reason = False, exc.__class__.__name__
             if ok:
                 return True, f"{futs[fut]} answered", failures
             failures[reason] += 1
     finally:
-        # Do not wait for the remaining probes once one has answered.
         pool.shutdown(wait=False, cancel_futures=True)
     summary = f"0/{len(servers)} resolvers answered; failures: " + ", ".join(
         f"{reason} x{n}" for reason, n in failures.most_common()
@@ -1586,7 +1490,6 @@ class _UdpDnsProtocol(asyncio.DatagramProtocol):
     def __init__(self, pending: dict[int, tuple[asyncio.Future, bytes]]) -> None:
         self.pending = pending
         self.transport: asyncio.DatagramTransport | None = None
-        # Per-socket counters, logged per resolver at the end of each DNS pass.
         self.sent = 0
         self.timeouts = 0
         self.send_errors = 0
@@ -1811,14 +1714,9 @@ async def _filter_dead_domains_udp_async(
     errored_out: list[str] | None = None,
     on_verified: Callable[[list[str]], None] | None = None,
 ) -> tuple[list[str], int]:
-    """Return (alive_domains, domains_kept_because_of_errors) with multi-resolver spreading and apex NXDOMAIN short-circuiting.
-
-    on_verified receives batches of domains that got a definitive (non-error) alive answer.
-    """
+    """Check domains via async UDP with multi-resolver spreading and apex short-circuiting."""
     loop = asyncio.get_running_loop()
     if max_domains_per_sec > 0:
-        # Workers wait in the rate queue for about concurrency / rate seconds after picking a
-        # resolver, which would outlast the resolver cooldown. Keep that wait short.
         capped = max(16, int(max_domains_per_sec))
         if concurrency > capped:
             _LOG.info(
@@ -1860,7 +1758,6 @@ async def _filter_dead_domains_udp_async(
         raise RuntimeError("Could not open a UDP socket for any configured DNS resolver.")
     dropped_protocols: dict[str, list[_UdpDnsProtocol]] = {}
 
-    # Drop resolvers that do not answer a known-good name so they never cause errored domains.
     if len(servers) > 1:
         probe_timeout = max(0.5, min(timeout, 2.0))
         probe_ok = await asyncio.gather(
@@ -2007,8 +1904,6 @@ async def _filter_dead_domains_udp_async(
                     rate_acquire=_rate_acquire,
                 )
                 if errored and len(servers) > 1:
-                    # A timeout/SERVFAIL is usually the resolver's fault: charge it, then retry the
-                    # domain once on a different resolver before giving up.
                     srv_errors[srv_used] += 1
                     if failover_threshold > 0 and srv_errors[srv_used] >= failover_threshold:
                         srv_errors[srv_used] = 0
@@ -2039,9 +1934,7 @@ async def _filter_dead_domains_udp_async(
                 else:
                     srv_errors[srv_used] = 0
 
-                # Confirm dead domains against additional distinct DNS endpoints before dropping.
-                # A confirmer that errors is skipped (and charged) and the next resolver is tried, so one
-                # failing resolver cannot keep a dead domain alive.
+                # Confirm dead domains against distinct resolvers before dropping.
                 required_confirms = min(max(1, confirm_dead_count), len(servers))
                 if not keep and not errored and required_confirms > 1:
                     needed_confirms = required_confirms - 1
@@ -2162,9 +2055,7 @@ async def _filter_dead_domains_udp_async(
         errored_out.extend(d for d in domains if d in errored_set)
     return [d for d in domains if d in alive_set], (len(errored_set) if keep_on_error else 0)
 
-# Well-known public resolvers, grouped by operator, so the dead re-check can require answers
-# from different providers (two addresses of one provider share a cache and are not
-# independent). Anything not listed is grouped by its /16 (IPv4) or /32 (IPv6) network.
+# Group public resolvers by operator so dead re-checks require independent providers.
 _RESOLVER_PROVIDER_NETWORKS: tuple[tuple[str, str], ...] = (
     ("1.1.1.0/24", "cloudflare"), ("1.0.0.0/24", "cloudflare"), ("2606:4700:4700::/48", "cloudflare"),
     ("8.8.8.0/24", "google"), ("8.8.4.0/24", "google"), ("2001:4860:4860::/48", "google"),
@@ -2199,11 +2090,7 @@ def _resolver_host_address(host: str) -> str | None:
 
 
 def _resolver_group(server: str) -> str:
-    """Return the operator of a resolver (well-known networks, else its /16 or /32).
-
-    A host name such as dns.google is grouped by the address it resolves to, so it cannot
-    count as a second provider next to 8.8.8.8.
-    """
+    """Return the operator of a resolver (well-known networks, else its /16 or /32)."""
     text = server.strip().lower()
     try:
         ip = ipaddress.ip_address(text.split("%", 1)[0])
@@ -2239,18 +2126,7 @@ async def _confirm_dead_domains_udp_async(
     on_checkpoint: Callable[[list[str], list[str]], None] | None = None,
     checkpoint_seconds: float = DNS_RECHECK_CHECKPOINT_SECONDS,
 ) -> tuple[list[str], list[str], list[str]]:
-    """Re-check domains the main pass found dead and return (confirmed_dead, alive, unconfirmed).
-
-    A domain counts as confirmed dead only when required_resolvers resolvers from different
-    providers (see _resolver_group) each answer NXDOMAIN. A resolver is used only while it
-    answers probe_domain: all resolvers are probed at the start and every reprobe_seconds.
-    One that times out DNS_RECHECK_MAX_CONSECUTIVE_TIMEOUTS times in a row is set aside until
-    the next probe; a SERVFAIL/REFUSED is treated as a problem with that domain, not with the
-    resolver. Every query, probes included, goes through max_queries_per_sec and
-    query_delay_ms, like the main pass. results (if given) is filled as the pass runs, so a
-    caller keeps the verdicts reached so far if the pass is interrupted. on_checkpoint (if
-    given) receives (new_dead, new_alive) about every checkpoint_seconds while the pass runs.
-    """
+    """Re-check domains the main pass found dead across independent DNS providers."""
     loop = asyncio.get_running_loop()
     required = max(1, int(required_resolvers))
     if results is None:
@@ -2355,7 +2231,6 @@ async def _confirm_dead_domains_udp_async(
                 untried = {groups[s] for s in servers if s not in tried and groups[s] not in used_groups}
                 if len(untried) < needed:
                     return "unconfirmed"
-                # Maybe a resolver came back: probe again (at most every few seconds).
                 await _refresh_responsive(min(5.0, reprobe_seconds))
                 cands = _candidates(tried, used_groups)
                 if len({groups[s] for s in cands}) < needed:
@@ -2378,11 +2253,9 @@ async def _confirm_dead_domains_udp_async(
                 used_groups.add(groups[srv])
                 continue
             if rcode == 0:
-                # The name exists, so it must not be cached as dead.
                 if ancount > 0 or not drop_nodata:
                     return "alive"
                 return "unconfirmed"
-            # SERVFAIL/REFUSED/...: a problem with this domain; ask another provider.
             used_groups.add(groups[srv])
         return "dead" if nx_votes >= required else "unconfirmed"
 
@@ -2545,14 +2418,7 @@ def query_cloudflare_doh(
     rate_acquire: Callable[[], None] | None = None,
     error_tally: _ErrorTally | None = None,
 ) -> dict:
-    """Query Cloudflare or Google DoH JSON endpoint reusing a persistent TLS connection.
-
-    Every HTTP request, the retry included, first calls rate_acquire (if given) so the
-    configured query rate also holds while requests are failing.
-
-    Raises OSError/HTTPException on transport problems and ValueError when the
-    body is not a JSON object.
-    """
+    """Query Cloudflare or Google DoH JSON endpoint reusing a persistent TLS connection."""
     query = urllib.parse.urlencode({"name": domain, "type": record_type})
     doh_host, path = _doh_host_and_path(dns_server, query)
     headers = {
@@ -2669,11 +2535,7 @@ def _filter_dead_domains_doh(
     confirm_dead_count: int = 1,
     on_verified: Callable[[list[str]], None] | None = None,
 ) -> tuple[list[str], int]:
-    """Return (alive_domains, domains_kept_because_of_errors) with DoH failover.
-
-    With confirm_dead_count > 1 and two servers, an NXDOMAIN must be repeated by the second
-    server before a domain is dropped (and before it can mark an apex dead).
-    """
+    """Return (alive_domains, domains_kept_because_of_errors) with DoH failover."""
     servers = [dns_server]
     if fallback_server and fallback_server != dns_server:
         servers.append(fallback_server)
@@ -3136,7 +2998,6 @@ def _decode_http_body(
 
 
 def _sanitize_cache_filename(name: str) -> str:
-    # Replace characters illegal in Windows/POSIX filenames while preserving readability.
     cleaned = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", name).strip().rstrip(". ")
     return cleaned or "list"
 
@@ -3168,11 +3029,7 @@ def fetch_source(
     cache_name: str | None = None,
     stale_max_age_hours: float = DEFAULT_BLOCKLIST_STALE_MAX_AGE_DAYS * 24.0,
 ) -> tuple[list[str], int]:
-    """Download a remote blocklist to blocklists/ (cached by download time) or read local file.
-
-    If every download attempt fails, a cached copy younger than stale_max_age_hours is
-    used instead of dropping the list from the output. Local files must be inside base_dir.
-    """
+    """Download a remote blocklist (with local cache/stale fallback) or read a local file."""
     if source.startswith(("http://", "https://")):
         blocklists_dir = (
             cache_dir
@@ -3260,7 +3117,6 @@ def fetch_source(
                         raise
                     return text.splitlines(), len(encoded)
             except urllib.error.HTTPError as exc:
-                # Skip retries for permanent client errors.
                 if 400 <= exc.code < 500 and exc.code not in (408, 429):
                     stale = _stale_fallback(exc)
                     if stale is not None:
@@ -3423,12 +3279,7 @@ def select_tif_domains(
     plus_final: set[str],
     plus_checked: set[str],
 ) -> tuple[list[str], list[str]]:
-    """Sort TIF domains by what the Plus build already knows about them.
-
-    Returns (keep, unknown): keep holds domains from a TIF source that skips the DNS check,
-    or that are in the final Plus list; unknown holds domains Plus never looked up, which
-    still need a DNS check. Domains Plus looked up and dropped are dead and are in neither.
-    """
+    """Sort TIF domains into (keep, unknown) based on what the Plus build already checked."""
     keep: list[str] = []
     unknown: list[str] = []
     for domain in domains:
@@ -3860,7 +3711,6 @@ def _run_combine_with_logger(
         )
         if raw_hits == 0 and not regexes:
             if source.startswith(("http://", "https://")):
-                # Do not let an error page be reused from cache for the next few hours.
                 try:
                     _blocklist_cache_path(source, blocklists_cache_dir, cache_name=name).unlink(missing_ok=True)
                 except OSError:
@@ -3879,8 +3729,7 @@ def _run_combine_with_logger(
             )
         return idx, name, parsed, None, byte_count, raw_hits, line_count, exc_set, regexes, time.monotonic() - t0
 
-    # TIF: a third, security-only list built from config["tif_blocklists"]. A TIF source that
-    # is also a Plus source reuses the Plus download; its own skip_dns_check setting applies.
+    # TIF reuses matching Plus downloads while honoring its own skip_dns_check.
     tif_entries = _normalize_plus_entries(config.get("tif_blocklists", []))
     plus_url_by_idx = {idx: source for idx, (_name, source) in enumerate(entries, start=1)}
     tif_skip_by_url: dict[str, bool] = {}
@@ -3982,7 +3831,6 @@ def _run_combine_with_logger(
             file=sys.stderr,
         )
 
-    # TIF sources that are not Plus sources are downloaded here. They never go into Plus.
     plus_urls = set(plus_url_by_idx.values())
     tif_only = [
         (idx, name, url)
@@ -4124,7 +3972,6 @@ def _run_combine_with_logger(
             ordered_domains, exceptions
         )
 
-    # Plus allowlists run before the DNS checks, so allowlisted domains are never looked up.
     ordered_domains, plus_allow_removed = _apply_allowlists(ordered_domains, "plus_allowlists", "Plus")
     if plus_allow_removed:
         allowlisted_removed = (allowlisted_removed or 0) + plus_allow_removed
@@ -4161,7 +4008,6 @@ def _run_combine_with_logger(
     lite_written_count: int | None = None
     lite_written_files: list[tuple[Path, int]] = []
     comment_prefix = "!" if output_format == "adblock" else "#"
-    # Plus output never includes whitelisting (@@) rules.
     ordered_allows: list[str] = []
 
     def _apply_lite_allowlists(domains: list[str]) -> tuple[list[str], int]:
@@ -4489,7 +4335,6 @@ def _run_combine_with_logger(
                 all_candidates, timeout=probe_timeout, port=dns_port
             )
             if not udp_ok and probe_failures.get("timeout"):
-                # Timeouts can be a short network blip; a firewall refusal is not worth waiting for.
                 logger.warning(
                     "UDP DNS probe failed (%s); retrying once in 3s with a longer timeout",
                     probe_summary,
@@ -4645,8 +4490,6 @@ def _run_combine_with_logger(
         finally:
             dns_cache.save(force=True)
         if dns_cache.dead_enabled and resolved_dns_mode == "udp":
-            # Dead verdicts from the main pass are never cached directly; they are re-checked
-            # on several responding resolvers after the output files are written.
             not_dead = set(dns_alive)
             not_dead.update(errored_domains)
             dead_recheck_candidates = [d for d in domains_for_dns if d not in not_dead]
@@ -4736,7 +4579,6 @@ def _run_combine_with_logger(
                 tif_domains, tif_bypass, set(ordered_domains), tif_plus_checked
             )
             if tif_unknown:
-                # Domains Plus never looked up: TIF-only sources, or folded into a non-TIF parent in Plus.
                 tif_cached_alive: list[str] = []
                 if dns_cache.enabled:
                     tif_cached_alive, tif_unknown = dns_cache.split(tif_unknown)
@@ -4884,13 +4726,7 @@ def _recheck_dead_and_cache(
     query_delay_ms: float = 0.0,
     drop_nodata: bool = False,
 ) -> None:
-    """Post-output pass: cache only domains that several DNS providers call NXDOMAIN.
-
-    Runs after every output file is written, so an interruption (Ctrl+C) or an error here
-    keeps the verdicts reached so far, ends the run normally and never affects the outputs.
-    Verdicts also reach the cache about every DNS_RECHECK_CHECKPOINT_SECONDS, so closing the
-    window loses little work.
-    """
+    """Post-output pass: cache domains confirmed NXDOMAIN across multiple DNS providers."""
     clean_resolvers: list[str] = []
     for r in resolvers:
         if r and r not in clean_resolvers:
