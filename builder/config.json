@@ -257,19 +257,16 @@
     {
       "name": "ShadowWhisperer (malware.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware",
-      "skip_dns_check": true,
       "enabled": true
     },
     {
       "name": "ShadowWhisperer (scam.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam",
-      "skip_dns_check": true,
       "enabled": true
     },
     {
       "name": "uBlockOrigin/uAssets (badware.txt)",
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt",
-      "skip_dns_check": true,
       "enabled": true
     },
     {
@@ -290,19 +287,16 @@
     {
       "name": "CERT Polska Warning List (domains.txt)",
       "url": "https://hole.cert.pl/domains/v2/domains.txt",
-      "skip_dns_check": true,
       "enabled": true
     },
     {
       "name": "Phishing-Database/Phishing.Database (phishing-domains-ACTIVE.txt)",
       "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
-      "skip_dns_check": true,
       "enabled": true
     },
     {
       "name": "romainmarcoux/malicious-domains (full-domains-aa.txt)",
       "url": "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-aa.txt",
-      "skip_dns_check": true,
       "enabled": true
     },
     {
