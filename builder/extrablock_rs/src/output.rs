@@ -42,7 +42,7 @@ pub fn write_blocklist_file(
             .unwrap_or_else(|| "blocklist.txt".to_string()),
         tid
     );
-    let tmp_path = output_path.with_name(tmp_name);
+    let tmp_path = output_path.with_file_name(tmp_name);
 
     let write_res = (|| -> std::io::Result<()> {
         let file = File::create(&tmp_path)?;
@@ -192,7 +192,7 @@ pub fn write_bundle_zip(zip_path: &Path, files: &[PathBuf]) -> Result<u64> {
             .unwrap_or_else(|| "bundle.zip".to_string()),
         tid
     );
-    let tmp_path = zip_path.with_name(tmp_name);
+    let tmp_path = zip_path.with_file_name(tmp_name);
 
     let res = (|| -> Result<()> {
         let file = File::create(&tmp_path)?;

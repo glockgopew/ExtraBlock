@@ -83,13 +83,17 @@ pub fn build_safe_http_client(timeout: Duration) -> Result<Client> {
         if attempt.previous().len() >= 10 {
             return attempt.error("Too many redirects");
         }
-        let url = attempt.url();
-        let scheme = url.scheme().to_ascii_lowercase();
+        let (scheme, host) = {
+            let url = attempt.url();
+            (
+                url.scheme().to_ascii_lowercase(),
+                url.host_str().unwrap_or("").to_string(),
+            )
+        };
         if scheme != "http" && scheme != "https" {
             return attempt.error(format!("Blocked redirect to disallowed scheme: {scheme}"));
         }
-        let host = url.host_str().unwrap_or("");
-        if is_forbidden_redirect_host(host) {
+        if is_forbidden_redirect_host(&host) {
             return attempt.error(format!("Blocked redirect to private/loopback host: {host}"));
         }
         attempt.follow()
@@ -359,7 +363,7 @@ pub fn fetch_source(
                                         .unwrap_or_else(|| "cache".to_string()),
                                     tid
                                 );
-                                let tmp_path = cache_path.with_name(tmp_name);
+                                let tmp_path = cache_path.with_file_name(tmp_name);
                                 if let Err(err) = fs::write(&tmp_path, encoded).and_then(|()| {
                                     atomic_replace(
                                         &tmp_path,
@@ -553,7 +557,7 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
         }
     }
 
-    let style = CliStyle::default();
+    let style = CliStyle::detect();
     let mut alive_indices: HashSet<usize> = HashSet::new();
     let mut dead_count = 0usize;
     for (idx, name, url) in &urls_to_check {
@@ -586,7 +590,7 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
                 .map(|n| n.to_string_lossy().to_string())
                 .unwrap_or_else(|| "config.json".to_string())
         );
-        let tmp_cfg = config_path.with_name(tmp_name);
+        let tmp_cfg = config_path.with_file_name(tmp_name);
         let json_out = serde_json::to_string_pretty(&Value::Object(config))? + "\n";
         fs::write(&tmp_cfg, json_out.as_bytes())?;
         atomic_replace(&tmp_cfg, config_path, 3, Duration::from_millis(150))?;

@@ -129,7 +129,7 @@ impl DnsCache {
                 .file_name()
                 .map(|n| format!("{}.wal", n.to_string_lossy()))
                 .unwrap_or_else(|| "dns_cache.json.wal".to_string());
-            p.with_name(name)
+            p.with_file_name(name)
         });
         let has_wal = wal_path.as_ref().is_some_and(|p| p.is_file());
 
@@ -256,13 +256,13 @@ impl DnsCache {
             .file_name()
             .map(|n| format!("{}.bad", n.to_string_lossy()))
             .unwrap_or_else(|| "dns_cache.json.bad".to_string());
-        let bad_path = path.with_name(&bad_name);
+        let bad_path = path.with_file_name(&bad_name);
         let kept_as = if fs::rename(path, &bad_path).is_ok() {
             format!(" The old file was kept as {bad_name}.")
         } else {
             String::new()
         };
-        let style = CliStyle::default();
+        let style = CliStyle::detect();
         eprintln!(
             "  {} DNS cache {} {}; starting with an empty cache, so this run re-checks every domain and will take much longer.{}",
             style.yellow("[WARN]"),
@@ -405,7 +405,7 @@ impl DnsCache {
             .file_name()
             .map(|n| format!("{}.{}.tmp", n.to_string_lossy(), tid))
             .unwrap_or_else(|| format!("dns_cache.{tid}.tmp"));
-        let tmp_path = path.with_name(tmp_name);
+        let tmp_path = path.with_file_name(tmp_name);
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }

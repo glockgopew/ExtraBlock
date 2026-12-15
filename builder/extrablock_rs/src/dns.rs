@@ -463,7 +463,7 @@ pub fn filter_dead_domains(
         .build()?;
     let timeout = Duration::from_secs_f64(opts.timeout_secs.max(0.2));
     let total = domains.len();
-    let style = CliStyle::default();
+    let style = CliStyle::detect();
     let start = Instant::now();
     let completed = Arc::new(AtomicUsize::new(0));
     let alive_count = Arc::new(AtomicUsize::new(0));
@@ -513,15 +513,14 @@ pub fn filter_dead_domains(
                     }
                 }
                 if !quiet && (done % 500 == 0 || done == total) {
+                    let _ = &label;
                     render_progress_bar(
                         &st,
-                        &label,
                         done,
                         total,
                         alive_c.load(Ordering::Relaxed),
                         dead_c.load(Ordering::Relaxed),
                         start.elapsed().as_secs_f64(),
-                        done == total,
                     );
                 }
                 (v, win_idx)
@@ -619,7 +618,7 @@ fn filter_dead_domains_doh(
         ..Default::default()
     };
     let mut newly_alive = Vec::new();
-    let style = CliStyle::default();
+    let style = CliStyle::detect();
     let start = Instant::now();
     let total = domains.len();
 
@@ -632,13 +631,16 @@ fn filter_dead_domains_doh(
             .query(&[("name", dom.as_str()), ("type", "A")])
             .header(ACCEPT, "application/dns-json")
             .send();
-        let verdict = match resp.and_then(|r| r.json::<DohResponse>()) {
-            Ok(data) => {
+let verdict = match resp
+            .ok()
+            .and_then(|r| serde_json::from_reader::<_, DohResponse>(r).ok())
+        {
+            Some(data) => {
                 let rcode = data.status.unwrap_or(2);
                 let ancount = data.answer.map(|a| a.len() as u16).unwrap_or(0);
                 judge_a(rcode, ancount)
             }
-            Err(_) => Verdict::Error,
+            None => Verdict::Error,
         };
         match verdict {
             Verdict::Alive => {
@@ -666,13 +668,11 @@ fn filter_dead_domains_doh(
         if !opts.quiet && (done % 100 == 0 || done == total) {
             render_progress_bar(
                 &style,
-                &format!("{} (DoH)", opts.label),
                 done,
                 total,
                 result.alive.len(),
                 result.dropped_count,
                 start.elapsed().as_secs_f64(),
-                done == total,
             );
         }
     }

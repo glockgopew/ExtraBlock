@@ -84,7 +84,7 @@ pub fn download_top_domains_cached(
                 .unwrap_or_else(|| "top_domains".to_string()),
             tid
         );
-        let tmp_path = cache_path.with_name(tmp_name);
+        let tmp_path = cache_path.with_file_name(tmp_name);
 
         let res = (|| -> Result<()> {
             let resp = client
@@ -299,9 +299,9 @@ pub fn build_combined_top_extracted(
         .map(|n| n.to_string_lossy().to_string())
         .unwrap_or_else(|| "combined.txt.gz".to_string());
     let bucket_paths: Vec<PathBuf> = (0..NUM_BUCKETS)
-        .map(|i| combined_path.with_name(format!("{cname}.{tid}.b{i}.tmp")))
+        .map(|i| combined_path.with_file_name(format!("{cname}.{tid}.b{i}.tmp")))
         .collect();
-    let tmp_out = combined_path.with_name(format!("{cname}.{tid}.tmp"));
+    let tmp_out = combined_path.with_file_name(format!("{cname}.{tid}.tmp"));
 
     let cleanup = || {
         for bp in &bucket_paths {
@@ -388,7 +388,7 @@ impl TopExtractedWriter {
             .file_name()
             .map(|n| n.to_string_lossy().to_string())
             .unwrap_or_else(|| "extracted.txt.gz".to_string());
-        let tmp_path = path.with_name(format!("{name}.{tid}.tmp"));
+        let tmp_path = path.with_file_name(format!("{name}.{tid}.tmp"));
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }

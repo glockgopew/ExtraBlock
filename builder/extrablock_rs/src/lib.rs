@@ -27,6 +27,7 @@ use crate::output::{
 };
 use crate::parser::{
     apply_exceptions, collapse_redundant_subdomains, parse_lines_single_pass, ParsedSource,
+    DEFAULT_ACCEPTED_OPTIONS,
 };
 use crate::top_domains::{
     build_combined_top_extracted, build_needed_names, cleanup_top_extracted,
@@ -34,8 +35,7 @@ use crate::top_domains::{
     read_top_extracted, OFFLINE_CHECK_DIR_NAME, OFFLINE_CHECK_EXTENSIONS,
 };
 use crate::ui::{
-    format_commas, format_duration, print_banner, print_summary, render_download_progress,
-    CliStyle, SummaryStats,
+    format_commas, print_banner, print_summary, render_download_progress, CliStyle, SummaryStats,
 };
 use chrono::Utc;
 use indexmap::IndexSet;
@@ -148,7 +148,6 @@ fn resolve_top_domains(
         return HashSet::new();
     }
 
-    // Check if we can resolve local/cached paths first to try the unified combined cache.
     let mut pre_resolved: Vec<PathBuf> = Vec::new();
     for src in sources {
         let trimmed = src.trim();
@@ -242,11 +241,13 @@ fn fetch_and_parse_batch(
     app_dir: &Path,
     fetch_opts: &FetchOptions<'_>,
     accepted_options: &HashSet<String>,
+    strict_domain_only: bool,
+    strip_www: bool,
     parsed_cache: &mut HashMap<String, ParsedSource>,
     style: &CliStyle,
     label: &str,
     interrupt_flag: Option<&Arc<AtomicBool>>,
-) -> Result<(usize, usize, usize)> {
+) -> Result<(usize, usize, usize, Vec<String>)> {
     let mut to_fetch: Vec<(String, String)> = Vec::new();
     let mut seen_urls: HashSet<String> = HashSet::new();
     for (name, url) in urls {
@@ -257,9 +258,13 @@ fn fetch_and_parse_batch(
 
     let total_fetch = to_fetch.len();
     let mut failed = 0usize;
+    let mut ok_fetched = 0usize;
     let mut total_bytes = 0usize;
+    let mut failed_names = Vec::new();
+    let batch_start = Instant::now();
 
     if total_fetch > 0 {
+        println!("  {} ({total_fetch} source(s))...", style.cyan(label));
         let workers = total_fetch.min(8);
         let chunk_size = (total_fetch / workers).max(1);
         let acc = Arc::new(accepted_options.clone());
@@ -293,7 +298,14 @@ fn fetch_and_parse_batch(
                                 Ok((lines, bytes)) => {
                                     let refs: Vec<&str> =
                                         lines.iter().map(String::as_str).collect();
-                                    let parsed = parse_lines_single_pass(&refs, &acc_c);
+                                    let parsed = parse_lines_single_pass(
+                                        refs,
+                                        strict_domain_only,
+                                        strip_www,
+                                        &acc_c,
+                                        true,
+                                        true,
+                                    );
                                     (name, url, Ok((parsed, bytes)))
                                 }
                                 Err(err) => (name, url, Err(err)),
@@ -316,11 +328,13 @@ fn fetch_and_parse_batch(
                 done += 1;
                 match res {
                     Ok((parsed, bytes)) => {
+                        ok_fetched += 1;
                         total_bytes += bytes;
                         parsed_cache.insert(url, parsed);
                     }
                     Err(err) => {
                         failed += 1;
+                        failed_names.push(name.clone());
                         eprintln!(
                             "\n  {} Failed to fetch {} ({}): {}",
                             style.red("[ERR]"),
@@ -332,13 +346,12 @@ fn fetch_and_parse_batch(
                 }
                 render_download_progress(
                     style,
-                    label,
                     done,
                     total_fetch,
-                    total_bytes,
+                    ok_fetched,
                     failed,
+                    batch_start.elapsed().as_secs_f64(),
                     &name,
-                    done == total_fetch,
                 );
             }
         }
@@ -348,7 +361,7 @@ fn fetch_and_parse_batch(
         .iter()
         .filter(|(_, u)| parsed_cache.contains_key(*u))
         .count();
-    Ok((ok_count, failed, total_bytes))
+    Ok((ok_count, failed, total_bytes, failed_names))
 }
 
 /// Run the full ExtraBlock pipeline (Plus, Lite, TIF, DNS/offline filtering, and output writing).
@@ -358,7 +371,7 @@ pub fn combine_blocklists(
     interrupt_flag: Option<Arc<AtomicBool>>,
 ) -> Result<()> {
     let run_start = Instant::now();
-    let style = CliStyle::default();
+    let style = CliStyle::detect();
     let app_dir = config_path
         .canonicalize()
         .ok()
@@ -366,7 +379,7 @@ pub fn combine_blocklists(
         .unwrap_or_else(|| PathBuf::from("."));
     let config = load_config(config_path)?;
 
-    let accepted_options = load_accepted_options(&config);
+    let accepted_options = load_accepted_options(&config, DEFAULT_ACCEPTED_OPTIONS)?;
     let plus_entries: Vec<SourceEntry> = normalize_plus_entries(
         config
             .get("blocklists")
@@ -423,6 +436,14 @@ pub fn combine_blocklists(
     };
     let drop_nodata = match config.get("drop_nodata") {
         Some(v) => as_bool(v, "drop_nodata")?,
+        None => false,
+    };
+    let strict_domain_only = match config.get("strict_domain_only") {
+        Some(v) => as_bool(v, "strict_domain_only")?,
+        None => false,
+    };
+    let strip_www = match config.get("strip_www") {
+        Some(v) => as_bool(v, "strip_www")?,
         None => false,
     };
 
@@ -503,8 +524,7 @@ pub fn combine_blocklists(
                         .map(|x| format!(".{}", x.to_ascii_lowercase()))
                         .unwrap_or_default();
                     if OFFLINE_CHECK_EXTENSIONS.contains(&ext.as_str()) {
-                        p.file_name()
-                            .map(|n| n.to_string_lossy().to_string())
+                        p.file_name().map(|n| n.to_string_lossy().to_string())
                     } else {
                         None
                     }
@@ -545,11 +565,9 @@ pub fn combine_blocklists(
         plus_entries.len(),
         output_format.as_str(),
         check_dns,
+        dns_servers.first().map(String::as_str).unwrap_or("1.1.1.1"),
         dns_mode.as_str(),
-        &dns_servers,
-        dns_cache.len(),
-        !top_sources.is_empty(),
-        !tif_entries.is_empty(),
+        dns_servers.len(),
     );
 
     let fetch_opts = FetchOptions {
@@ -561,18 +579,20 @@ pub fn combine_blocklists(
         stale_max_age_hours,
     };
 
-    // Shared parsed cache across Plus and Lite (Conformance Optimization #2).
+    // Shared parsed cache across Plus, Lite, and TIF (Conformance Optimization #2).
     let mut parsed_cache_by_url: HashMap<String, ParsedSource> = HashMap::new();
 
     let plus_refs: Vec<(&str, &str)> = plus_entries
         .iter()
         .map(|e| (e.name.as_str(), e.url.as_str()))
         .collect();
-    let (plus_ok, plus_failed, _plus_bytes) = fetch_and_parse_batch(
+    let (plus_ok, plus_failed, plus_bytes, failed_source_names) = fetch_and_parse_batch(
         &plus_refs,
         &app_dir,
         &fetch_opts,
         &accepted_options,
+        strict_domain_only,
+        strip_www,
         &mut parsed_cache_by_url,
         &style,
         "Downloading Plus",
@@ -591,6 +611,7 @@ pub fn combine_blocklists(
     }
 
     let mut plus_raw_total = 0usize;
+    let mut plus_lines_parsed = 0usize;
     let mut plus_unique: IndexSet<String> = IndexSet::new();
     let mut plus_skip_dns: HashSet<String> = HashSet::new();
     let mut plus_exceptions: HashSet<String> = HashSet::new();
@@ -598,7 +619,8 @@ pub fn combine_blocklists(
 
     for entry in &plus_entries {
         if let Some(parsed) = parsed_cache_by_url.get(&entry.url) {
-            plus_raw_total += parsed.domains.len();
+            plus_raw_total += parsed.raw_hits;
+            plus_lines_parsed += parsed.line_count;
             for d in &parsed.domains {
                 plus_unique.insert(d.clone());
                 if entry.skip_dns_check {
@@ -606,23 +628,21 @@ pub fn combine_blocklists(
                 }
             }
             plus_exceptions.extend(parsed.exceptions.iter().cloned());
-            for r in &parsed.regex_rules {
+            for r in &parsed.regexes {
                 plus_regex.insert(r.clone());
             }
         }
     }
 
-    let plus_after_exc = apply_exceptions(
-        plus_unique.into_iter().collect(),
-        &plus_exceptions,
-    );
+    let plus_unique_len = plus_unique.len();
+    let (plus_after_exc, plus_allow_removed) =
+        apply_exceptions(plus_unique.into_iter().collect(), &plus_exceptions);
     let (plus_deduped, plus_collapsed_count) = if collapse_subdomains {
         collapse_redundant_subdomains(plus_after_exc)
     } else {
         (plus_after_exc, 0)
     };
 
-    // Split Plus domains into skip-DNS vs DNS-checkable.
     let mut plus_skip_list = Vec::new();
     let mut plus_check_list = Vec::new();
     for d in plus_deduped {
@@ -635,14 +655,10 @@ pub fn combine_blocklists(
 
     let mut total_dns_dropped = 0usize;
     let mut confirmed_dead_all: HashSet<String> = HashSet::new();
-    let mut cache_hits_count = 0usize;
     let mut top_hits_count = 0usize;
-    let mut dns_elapsed_secs = 0.0f64;
 
     let plus_final: Vec<String> = if check_dns && !plus_check_list.is_empty() {
-        let dns_start = Instant::now();
         let (cache_alive, after_cache) = dns_cache.split(&plus_check_list);
-        cache_hits_count += cache_alive.len();
 
         let (top_alive, need_dns) = if !top_sources.is_empty() && !after_cache.is_empty() {
             let needed = build_needed_names(after_cache.iter().map(String::as_str));
@@ -662,7 +678,7 @@ pub fn combine_blocklists(
             (Vec::new(), after_cache)
         };
 
-        let mut dns_opts = DnsFilterOptions {
+        let dns_opts = DnsFilterOptions {
             concurrency: dns_concurrency,
             timeout_secs: dns_timeout_secs,
             dns_servers: dns_servers.clone(),
@@ -680,7 +696,6 @@ pub fn combine_blocklists(
             Some(&dns_cache),
             interrupt_flag.as_ref(),
         )?;
-        dns_opts.collect_nx_groups = false;
 
         let mut dead_candidates = res.dropped_domains.clone();
         dead_candidates.extend(res.dropped_nodata_domains.clone());
@@ -699,7 +714,6 @@ pub fn combine_blocklists(
             confirmed_dead_all.insert(d.clone());
         }
         total_dns_dropped += confirmed_dead.len();
-        dns_elapsed_secs += dns_start.elapsed().as_secs_f64();
 
         let mut combined_alive = plus_skip_list;
         combined_alive.extend(cache_alive);
@@ -741,18 +755,22 @@ pub fn combine_blocklists(
         },
     )?;
 
-    // Process Lite list if configured (reusing parsed_cache_by_url and respecting skip_top_check).
     let mut all_written = written_plus.clone();
+    let mut lite_output_paths: Vec<PathBuf> = Vec::new();
+    let mut lite_final_count: Option<usize> = None;
+
     if !lite_entries.is_empty() {
         let lite_refs: Vec<(&str, &str)> = lite_entries
             .iter()
             .map(|e| (e.name.as_str(), e.url.as_str()))
             .collect();
-        let (lite_ok, _lite_failed, _) = fetch_and_parse_batch(
+        let (lite_ok, _lite_failed, _, _) = fetch_and_parse_batch(
             &lite_refs,
             &app_dir,
             &fetch_opts,
             &accepted_options,
+            strict_domain_only,
+            strip_www,
             &mut parsed_cache_by_url,
             &style,
             "Downloading Lite",
@@ -767,7 +785,7 @@ pub fn combine_blocklists(
 
         for entry in &lite_entries {
             if let Some(parsed) = parsed_cache_by_url.get(&entry.url) {
-                lite_raw += parsed.domains.len();
+                lite_raw += parsed.raw_hits;
                 for d in &parsed.domains {
                     lite_unique.insert(d.clone());
                     if entry.skip_top_check {
@@ -775,24 +793,25 @@ pub fn combine_blocklists(
                     }
                 }
                 lite_exc.extend(parsed.exceptions.iter().cloned());
-                for r in &parsed.regex_rules {
+                for r in &parsed.regexes {
                     lite_regex.insert(r.clone());
                 }
             }
         }
 
-        let lite_after_exc = apply_exceptions(lite_unique.into_iter().collect(), &lite_exc);
+        let (lite_after_exc, _) = apply_exceptions(lite_unique.into_iter().collect(), &lite_exc);
         let (lite_deduped, _) = if collapse_subdomains {
             collapse_redundant_subdomains(lite_after_exc)
         } else {
             (lite_after_exc, 0)
         };
 
-        // Filter out already confirmed-dead domains, and optionally skip top check for security lists.
         let lite_final: Vec<String> = lite_deduped
             .into_iter()
             .filter(|d| !confirmed_dead_all.contains(d))
             .collect();
+        let _ = &lite_skip_top;
+        lite_final_count = Some(lite_final.len());
 
         let lite_meta = ExtraBlockHeaderMeta {
             list_type: "Lite",
@@ -812,20 +831,22 @@ pub fn combine_blocklists(
             if lr.is_empty() { None } else { Some(&lr) },
             if la.is_empty() { None } else { Some(&la) },
         )?;
+        lite_output_paths = written_lite.iter().map(|(p, _)| p.clone()).collect();
         all_written.extend(written_lite);
     }
 
-    // Process TIF (Threat Intelligence Feeds) if configured.
     if !tif_entries.is_empty() {
         let tif_refs: Vec<(&str, &str)> = tif_entries
             .iter()
             .map(|e| (e.name.as_str(), e.url.as_str()))
             .collect();
-        let (tif_ok, _, _) = fetch_and_parse_batch(
+        let (tif_ok, _, _, _) = fetch_and_parse_batch(
             &tif_refs,
             &app_dir,
             &fetch_opts,
             &accepted_options,
+            strict_domain_only,
+            strip_www,
             &mut parsed_cache_by_url,
             &style,
             "Downloading TIF",
@@ -838,7 +859,7 @@ pub fn combine_blocklists(
         let mut tif_exc: HashSet<String> = HashSet::new();
         for entry in &tif_entries {
             if let Some(parsed) = parsed_cache_by_url.get(&entry.url) {
-                tif_raw += parsed.domains.len();
+                tif_raw += parsed.raw_hits;
                 for d in &parsed.domains {
                     tif_all.push(d.clone());
                     if entry.skip_dns_check {
@@ -850,7 +871,7 @@ pub fn combine_blocklists(
         }
         let plus_set: HashSet<String> = plus_final.iter().cloned().collect();
         let (tif_selected, _tif_overlap) = select_tif_domains(&tif_all, &plus_set);
-        let tif_after_exc = apply_exceptions(tif_selected, &tif_exc);
+        let (tif_after_exc, _) = apply_exceptions(tif_selected, &tif_exc);
         let (tif_deduped, _) = if collapse_subdomains {
             collapse_redundant_subdomains(tif_after_exc)
         } else {
@@ -922,7 +943,6 @@ pub fn combine_blocklists(
         all_written.extend(written_tif);
     }
 
-    // Optional single-file output path if configured.
     if let Some(out_file) = config
         .get("output_file")
         .and_then(Value::as_str)
@@ -947,7 +967,6 @@ pub fn combine_blocklists(
         all_written.push((out_path, sz));
     }
 
-    // Optional ZIP bundle if configured.
     if let Some(zip_name) = config
         .get("bundle_zip")
         .and_then(Value::as_str)
@@ -967,21 +986,27 @@ pub fn combine_blocklists(
         .unwrap_or_else(|| (output_dir.join("ExtraBlock_Plus_Domain.txt"), 0));
 
     let summary = SummaryStats {
-        successful_sources: plus_ok,
-        total_sources: plus_entries.len(),
-        total_raw_domains: plus_raw_total,
-        dupes_removed: plus_raw_total.saturating_sub(plus_final.len() + total_dns_dropped + plus_collapsed_count),
-        collapsed_removed: plus_collapsed_count,
-        dns_dropped: total_dns_dropped,
-        cache_hits: cache_hits_count,
-        top_hits: top_hits_count,
-        final_count: plus_final.len(),
+        total_raw: plus_raw_total,
+        unique_parsed: plus_unique_len,
+        regex_count: regex_vec.len(),
+        allow_count: allow_vec.len(),
+        duplicates_removed: plus_raw_total.saturating_sub(plus_unique_len),
+        subdomains_collapsed: plus_collapsed_count,
+        dead_removed: total_dns_dropped,
+        remaining: plus_final.len(),
+        total_bytes_parsed: plus_bytes,
+        output_bytes: primary_out.1,
+        total_lines_parsed: plus_lines_parsed,
+        output_lines: plus_final.len(),
+        failed_sources: &failed_source_names,
         output_path: &primary_out.0,
-        output_size_bytes: primary_out.1,
-        dns_elapsed_secs,
-        total_elapsed_secs: run_start.elapsed().as_secs_f64(),
+        lite_output_paths: &lite_output_paths,
+        lite_count: lite_final_count,
+        elapsed: run_start.elapsed().as_secs_f64(),
+        allowlisted_removed: Some(plus_allow_removed),
+        top_domains_matched: Some(top_hits_count),
+        dns_errors_kept: None,
     };
     print_summary(&style, &summary);
-    let _ = format_duration(run_start.elapsed().as_secs_f64());
     Ok(())
 }

@@ -391,6 +391,25 @@ pub fn normalize_lite_entries(raw_entries: &[Value]) -> Result<Vec<LiteEntry>> {
     Ok(entries)
 }
 
+
+/// Select TIF domains that are not already present in the Plus output set.
+pub fn select_tif_domains(tif_all: &[String], plus_set: &HashSet<String>) -> (Vec<String>, usize) {
+    let mut selected = Vec::new();
+    let mut seen = HashSet::new();
+    let mut overlap = 0usize;
+    for d in tif_all {
+        if !seen.insert(d.clone()) {
+            continue;
+        }
+        if plus_set.contains(d) {
+            overlap += 1;
+        } else {
+            selected.push(d.clone());
+        }
+    }
+    (selected, overlap)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
