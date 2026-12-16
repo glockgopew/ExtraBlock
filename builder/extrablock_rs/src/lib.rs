@@ -242,6 +242,7 @@ fn fetch_and_parse_batch(
     urls: &[(&str, &str)],
     app_dir: &Path,
     fetch_opts: &FetchOptions<'_>,
+    max_workers: usize,
     accepted_options: &HashSet<String>,
     strict_domain_only: bool,
     strip_www: bool,
@@ -267,7 +268,7 @@ fn fetch_and_parse_batch(
 
     if total_fetch > 0 {
         println!("  {} ({total_fetch} source(s))...", style.cyan(label));
-        let workers = total_fetch.min(8);
+        let workers = total_fetch.min(max_workers.max(1));
         let chunk_size = total_fetch.div_ceil(workers);
         let acc = Arc::new(accepted_options.clone());
         let dir = app_dir.to_path_buf();
@@ -473,9 +474,25 @@ pub fn combine_blocklists(
         Some(v) => as_f64(v, "dns_dead_cache_ttl_days", 0.0)?,
         None => DEFAULT_DNS_DEAD_CACHE_TTL_DAYS,
     };
-    let dns_dead_confirm_resolvers = match config.get("dns_dead_confirm_resolvers") {
-        Some(v) => as_usize(v, "dns_dead_confirm_resolvers", 1, Some(16))?,
-        None => DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS,
+    let dns_dead_confirm_resolvers = if let Some(v) = config.get("dns_dead_confirm_resolvers") {
+        as_usize(v, "dns_dead_confirm_resolvers", 1, Some(16))?
+    } else if let Some(v) = config.get("dns_confirm_dead_count") {
+        as_usize(v, "dns_confirm_dead_count", 1, Some(16))?
+    } else {
+        DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS
+    };
+
+    let timeout_seconds = match config.get("timeout_seconds") {
+        Some(v) => as_usize(v, "timeout_seconds", 1, Some(600))? as u64,
+        None => 120,
+    };
+    let download_retries = match config.get("download_retries") {
+        Some(v) => as_usize(v, "download_retries", 1, Some(20))?,
+        None => 3,
+    };
+    let download_workers = match config.get("download_workers") {
+        Some(v) => as_usize(v, "download_workers", 1, Some(64))?,
+        None => 8,
     };
 
     let cache_max_age_hours = match config.get("blocklist_cache_max_age_hours") {
@@ -489,8 +506,13 @@ pub fn combine_blocklists(
 
     let mut dns_servers = string_list_from_config(&config, "dns_servers");
     if dns_servers.is_empty() {
+        dns_servers = string_list_from_config(&config, "dns_resolvers");
+    }
+    if dns_servers.is_empty() {
         dns_servers = DEFAULT_DNS_SERVERS.iter().map(|s| s.to_string()).collect();
     }
+    let plus_allowlist_urls = string_list_from_config(&config, "plus_allowlists");
+    let lite_allowlist_urls = string_list_from_config(&config, "lite_allowlists");
 
     let mut top_sources = string_list_from_config(&config, "top_domains_files");
     if let Some(single) = config
@@ -511,7 +533,7 @@ pub fn combine_blocklists(
     }
 
     let offline_dir = resolve_confined_path(&app_dir, &[OFFLINE_CHECK_DIR_NAME], "offlinecheck")?;
-    if offline_dir.is_dir() {
+    if opts.top_domains_file.is_none() && offline_dir.is_dir() {
         if let Ok(entries) = fs::read_dir(&offline_dir) {
             let mut local_files: Vec<String> = entries
                 .flatten()
@@ -586,8 +608,8 @@ pub fn combine_blocklists(
     );
 
     let fetch_opts = FetchOptions {
-        timeout_secs: 120,
-        retries: 3,
+        timeout_secs: timeout_seconds,
+        retries: download_retries,
         cache_dir: Some(&blocklists_cache_dir),
         cache_max_age_hours,
         cache_name: None,
@@ -605,6 +627,7 @@ pub fn combine_blocklists(
         &plus_refs,
         &app_dir,
         &fetch_opts,
+        download_workers,
         &accepted_options,
         strict_domain_only,
         strip_www,
@@ -645,6 +668,32 @@ pub fn combine_blocklists(
             plus_exceptions.extend(parsed.exceptions.iter().cloned());
             for r in &parsed.regexes {
                 plus_regex.insert(r.clone());
+            }
+        }
+    }
+
+    if !plus_allowlist_urls.is_empty() {
+        let allow_refs: Vec<(&str, &str)> = plus_allowlist_urls
+            .iter()
+            .map(|u| (u.as_str(), u.as_str()))
+            .collect();
+        let _ = fetch_and_parse_batch(
+            &allow_refs,
+            &app_dir,
+            &fetch_opts,
+            download_workers,
+            &accepted_options,
+            strict_domain_only,
+            strip_www,
+            &mut parsed_cache_by_url,
+            &style,
+            "Downloading Plus Allowlists",
+            interrupt_flag.as_ref(),
+        )?;
+        for u in &plus_allowlist_urls {
+            if let Some(parsed) = parsed_cache_by_url.get(u) {
+                plus_exceptions.extend(parsed.exceptions.iter().cloned());
+                plus_exceptions.extend(parsed.domains.iter().cloned());
             }
         }
     }
@@ -752,8 +801,11 @@ pub fn combine_blocklists(
         total_raw_domains: plus_raw_total,
         total_discarded: plus_raw_total.saturating_sub(plus_final.len()),
     };
+    let mut plus_final = plus_final;
+    plus_final.sort_unstable();
     let regex_vec: Vec<String> = plus_regex.into_iter().collect();
-    let allow_vec: Vec<String> = plus_exceptions.into_iter().collect();
+    let mut allow_vec: Vec<String> = plus_exceptions.into_iter().collect();
+    allow_vec.sort_unstable();
     let written_plus = write_extrablock_formats(
         &output_dir,
         &plus_final,
@@ -779,10 +831,11 @@ pub fn combine_blocklists(
             .iter()
             .map(|e| (e.name.as_str(), e.url.as_str()))
             .collect();
-        let (lite_ok, _lite_failed, _, _) = fetch_and_parse_batch(
+        let (lite_ok, lite_failed, _, _) = fetch_and_parse_batch(
             &lite_refs,
             &app_dir,
             &fetch_opts,
+            download_workers,
             &accepted_options,
             strict_domain_only,
             strip_www,
@@ -791,6 +844,16 @@ pub fn combine_blocklists(
             "Downloading Lite",
             interrupt_flag.as_ref(),
         )?;
+        if opts.strict && lite_failed > 0 {
+            return Err(CombinerError::Runtime(format!(
+                "Strict mode: {lite_failed} Lite source(s) failed to fetch."
+            )));
+        }
+        if lite_ok == 0 && !lite_entries.is_empty() {
+            return Err(CombinerError::Runtime(
+                "All Lite blocklist sources failed to fetch.".into(),
+            ));
+        }
 
         let mut lite_raw = 0usize;
         let mut lite_unique: IndexSet<String> = IndexSet::new();
@@ -814,6 +877,31 @@ pub fn combine_blocklists(
             }
         }
 
+        if !lite_allowlist_urls.is_empty() {
+            let allow_refs: Vec<(&str, &str)> = lite_allowlist_urls
+                .iter()
+                .map(|u| (u.as_str(), u.as_str()))
+                .collect();
+            let _ = fetch_and_parse_batch(
+                &allow_refs,
+                &app_dir,
+                &fetch_opts,
+                download_workers,
+                &accepted_options,
+                strict_domain_only,
+                strip_www,
+                &mut parsed_cache_by_url,
+                &style,
+                "Downloading Lite Allowlists",
+                interrupt_flag.as_ref(),
+            )?;
+            for u in &lite_allowlist_urls {
+                if let Some(parsed) = parsed_cache_by_url.get(u) {
+                    lite_exc.extend(parsed.exceptions.iter().cloned());
+                    lite_exc.extend(parsed.domains.iter().cloned());
+                }
+            }
+        }
         let (lite_after_exc, _) = apply_exceptions(lite_unique.into_iter().collect(), &lite_exc);
         let (lite_deduped, _) = if collapse_subdomains {
             collapse_redundant_subdomains(lite_after_exc)
@@ -821,10 +909,11 @@ pub fn combine_blocklists(
             (lite_after_exc, 0)
         };
 
-        let lite_final: Vec<String> = lite_deduped
+        let mut lite_final: Vec<String> = lite_deduped
             .into_iter()
             .filter(|d| !confirmed_dead_all.contains(d))
             .collect();
+        lite_final.sort_unstable();
         let _ = &lite_skip_top;
         lite_final_count = Some(lite_final.len());
 
@@ -838,7 +927,8 @@ pub fn combine_blocklists(
             total_discarded: lite_raw.saturating_sub(lite_final.len()),
         };
         let lr: Vec<String> = lite_regex.into_iter().collect();
-        let la: Vec<String> = lite_exc.into_iter().collect();
+        let mut la: Vec<String> = lite_exc.into_iter().collect();
+        la.sort_unstable();
         let written_lite = write_extrablock_formats(
             &output_dir,
             &lite_final,
@@ -855,10 +945,11 @@ pub fn combine_blocklists(
             .iter()
             .map(|e| (e.name.as_str(), e.url.as_str()))
             .collect();
-        let (tif_ok, _, _, _) = fetch_and_parse_batch(
+        let (tif_ok, tif_failed, _, _) = fetch_and_parse_batch(
             &tif_refs,
             &app_dir,
             &fetch_opts,
+            download_workers,
             &accepted_options,
             strict_domain_only,
             strip_www,
@@ -867,6 +958,16 @@ pub fn combine_blocklists(
             "Downloading TIF",
             interrupt_flag.as_ref(),
         )?;
+        if opts.strict && tif_failed > 0 {
+            return Err(CombinerError::Runtime(format!(
+                "Strict mode: {tif_failed} TIF source(s) failed to fetch."
+            )));
+        }
+        if tif_ok == 0 && !tif_entries.is_empty() {
+            return Err(CombinerError::Runtime(
+                "All TIF blocklist sources failed to fetch.".into(),
+            ));
+        }
 
         let mut tif_raw = 0usize;
         let mut tif_all: Vec<String> = Vec::new();
@@ -904,7 +1005,24 @@ pub fn combine_blocklists(
                     check_list.push(d);
                 }
             }
-            let (cache_alive, need_dns) = dns_cache.split(&check_list);
+            let (cache_alive, after_cache) = dns_cache.split(&check_list);
+            let (top_alive, need_dns) = if !top_sources.is_empty() && !after_cache.is_empty() {
+                let needed = build_needed_names(after_cache.iter().map(String::as_str));
+                let top_set = resolve_top_domains(
+                    &top_sources,
+                    &app_dir,
+                    &offline_dir,
+                    120,
+                    24.0,
+                    &needed,
+                    &style,
+                );
+                let (ta, nd) = partition_known_alive_domains(&after_cache, &top_set);
+                top_hits_count += ta.len();
+                (ta, nd)
+            } else {
+                (Vec::new(), after_cache)
+            };
             let dns_opts = DnsFilterOptions {
                 concurrency: dns_concurrency,
                 timeout_secs: dns_timeout_secs,
@@ -939,11 +1057,15 @@ pub fn combine_blocklists(
             total_dns_dropped += conf_dead.len();
             let mut out = skip_list;
             out.extend(cache_alive);
+            out.extend(top_alive);
             out.extend(res.alive);
             out.extend(rescued);
+            out.sort_unstable();
             out
         } else {
-            tif_deduped
+            let mut out = tif_deduped;
+            out.sort_unstable();
+            out
         };
 
         let tif_meta = ExtraBlockHeaderMeta {
@@ -990,6 +1112,11 @@ pub fn combine_blocklists(
         .filter(|s| !s.is_empty())
     {
         let zip_path = resolve_confined_path(&output_dir, &[zip_name], "bundle_zip")?;
+        if all_written.iter().any(|(p, _)| p == &zip_path) {
+            return Err(CombinerError::InvalidConfig(format!(
+                "bundle_zip '{zip_name}' collides with a generated blocklist file."
+            )));
+        }
         let paths: Vec<PathBuf> = all_written.iter().map(|(p, _)| p.clone()).collect();
         let _ = write_bundle_zip(&zip_path, &paths)?;
     }
@@ -999,8 +1126,14 @@ pub fn combine_blocklists(
     }
     dns_cache.save(true)?;
 
+    let primary_idx = match output_format {
+        OutputFormat::Hosts => 0,
+        OutputFormat::Domains => 1,
+        OutputFormat::Adblock => 2,
+    };
     let primary_out = written_plus
-        .first()
+        .get(primary_idx)
+        .or_else(|| written_plus.first())
         .map(|(p, s)| (p.clone(), *s))
         .unwrap_or_else(|| (output_dir.join("ExtraBlock_Plus_Domain.txt"), 0));
 

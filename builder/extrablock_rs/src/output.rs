@@ -1,11 +1,12 @@
 use crate::config::{resolve_confined_path, OutputFormat};
 use crate::dns_cache::atomic_replace;
+use crate::fetch::unique_tmp_path;
 use crate::error::Result;
 use crate::ui::format_commas;
-use std::fs::{self, File};
+use std::collections::HashSet;
+use std::fs::{self, File, OpenOptions};
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
-use std::thread;
 use std::time::Duration;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
@@ -33,19 +34,13 @@ pub fn write_blocklist_file(
     if let Some(parent) = output_path.parent() {
         fs::create_dir_all(parent)?;
     }
-    let tid = format!("{:?}", thread::current().id());
-    let tmp_name = format!(
-        "{}.{}.tmp",
-        output_path
-            .file_name()
-            .map(|n| n.to_string_lossy().to_string())
-            .unwrap_or_else(|| "blocklist.txt".to_string()),
-        tid
-    );
-    let tmp_path = output_path.with_file_name(tmp_name);
+    let tmp_path = unique_tmp_path(output_path, "blocklist.txt");
 
     let write_res = (|| -> std::io::Result<()> {
-        let file = File::create(&tmp_path)?;
+        let file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&tmp_path)?;
         let mut writer = BufWriter::with_capacity(256 * 1024, file);
         if include_header && !header_lines.is_empty() {
             for line in header_lines {
@@ -184,33 +179,34 @@ pub fn write_bundle_zip(zip_path: &Path, files: &[PathBuf]) -> Result<u64> {
     if let Some(parent) = zip_path.parent() {
         fs::create_dir_all(parent)?;
     }
-    let tid = format!("{:?}", thread::current().id());
-    let tmp_name = format!(
-        "{}.{}.tmp",
-        zip_path
-            .file_name()
-            .map(|n| n.to_string_lossy().to_string())
-            .unwrap_or_else(|| "bundle.zip".to_string()),
-        tid
-    );
-    let tmp_path = zip_path.with_file_name(tmp_name);
+    let tmp_path = unique_tmp_path(zip_path, "bundle.zip");
 
     let res = (|| -> Result<()> {
-        let file = File::create(&tmp_path)?;
+        let file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&tmp_path)?;
         let mut zip = ZipWriter::new(file);
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Deflated)
             .large_file(true);
+        let mut seen_names: HashSet<String> = HashSet::new();
         for f in files {
-            if !f.is_file() {
+            let mut src = match File::open(f) {
+                Ok(fh) => fh,
+                Err(_) => return Err(crate::error::CombinerError::FileNotFound(f.clone())),
+            };
+            if !src.metadata()?.is_file() {
                 return Err(crate::error::CombinerError::FileNotFound(f.clone()));
             }
             let name = f
                 .file_name()
                 .map(|n| n.to_string_lossy().to_string())
                 .unwrap_or_else(|| "blocklist.txt".to_string());
+            if !seen_names.insert(name.clone()) {
+                continue;
+            }
             zip.start_file(name, options)?;
-            let mut src = File::open(f)?;
             std::io::copy(&mut src, &mut zip)?;
         }
         let file = zip.finish()?;

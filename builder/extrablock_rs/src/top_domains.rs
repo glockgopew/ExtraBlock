@@ -1,7 +1,7 @@
 use crate::config::{resolve_confined_path, CISCO_TOP_1M_URL};
 use crate::dns_cache::atomic_replace;
 use crate::error::{CombinerError, Result};
-use crate::fetch::{build_safe_http_client, read_bounded};
+use crate::fetch::{build_safe_http_client, read_bounded, sanitize_cache_filename, unique_tmp_path, validate_outbound_url, MAX_DECOMPRESSED_BYTES};
 use crate::parser::is_valid_domain;
 use crc32fast::Hasher as Crc32;
 use flate2::read::GzDecoder;
@@ -70,21 +70,13 @@ pub fn download_top_domains_cached(
         }
     }
 
+    let _ = validate_outbound_url(url)?;
     let client = build_safe_http_client(Duration::from_secs(timeout_secs))?;
     let attempts = retries.max(1);
     let mut last_err: Option<CombinerError> = None;
 
     for attempt in 1..=attempts {
-        let tid = format!("{:?}", thread::current().id());
-        let tmp_name = format!(
-            "{}.{}.tmp",
-            cache_path
-                .file_name()
-                .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_else(|| "top_domains".to_string()),
-            tid
-        );
-        let tmp_path = cache_path.with_file_name(tmp_name);
+        let tmp_path = unique_tmp_path(cache_path, "top_domains");
 
         let mut non_retryable = false;
         let res = (|| -> Result<()> {
@@ -529,11 +521,10 @@ fn parse_top_stream<R: BufRead>(
     let mut first_data_line = true;
 
     for raw_line in reader.lines().map_while(std::result::Result::ok) {
-        let line = raw_line.trim();
-        if line.is_empty() || matches!(line.as_bytes()[0], b'#' | b'!' | b';') {
+        let line_no_bom = raw_line.trim().trim_start_matches('\u{feff}').trim();
+        if line_no_bom.is_empty() || matches!(line_no_bom.as_bytes()[0], b'#' | b'!' | b';') {
             continue;
         }
-        let line_no_bom = line.strip_prefix('\u{feff}').unwrap_or(line);
         let cand = if line_no_bom.contains(',') {
             let parts = parse_csv_row(line_no_bom);
             if first_data_line {
@@ -629,8 +620,9 @@ pub fn load_top_domains(
             .and_then(|mut s| s.next_back())
             .filter(|s| !s.is_empty())
             .unwrap_or("top-1m.csv.zip");
-        let host_prefix = parsed.host_str().unwrap_or("remote").replace(':', "_");
-        let cache_name = format!("{host_prefix}_{url_name}");
+        let host_prefix = sanitize_cache_filename(parsed.host_str().unwrap_or("remote"));
+        let safe_url_name = sanitize_cache_filename(url_name);
+        let cache_name = format!("{host_prefix}_{safe_url_name}");
         let cache_path = resolve_confined_path(&download_dir, &[&cache_name], "top_domains_file")?;
         let dl = download_top_domains_cached(
             &resolved_source,
@@ -739,13 +731,20 @@ pub fn load_top_domains(
                 ))
             })?;
             let member = archive.by_index(idx)?;
-            let reader = BufReader::with_capacity(256 * 1024, member);
+            if member.size() > MAX_DECOMPRESSED_BYTES as u64 {
+                return Err(CombinerError::SizeLimitExceeded {
+                    limit: MAX_DECOMPRESSED_BYTES,
+                });
+            }
+            let bounded = member.take(MAX_DECOMPRESSED_BYTES as u64 + 1);
+            let reader = BufReader::with_capacity(256 * 1024, bounded);
             return Ok(parse_top_stream(reader, needed, extract_writer.as_mut()));
         }
 
         if is_gz {
             let file = File::open(&local_path)?;
-            let reader = BufReader::with_capacity(256 * 1024, GzDecoder::new(file));
+            let bounded = GzDecoder::new(file).take(MAX_DECOMPRESSED_BYTES as u64 + 1);
+            let reader = BufReader::with_capacity(256 * 1024, bounded);
             return Ok(parse_top_stream(reader, needed, extract_writer.as_mut()));
         }
 

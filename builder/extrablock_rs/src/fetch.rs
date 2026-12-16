@@ -17,7 +17,8 @@ use std::fs;
 use std::io::Read;
 use std::net::{IpAddr, ToSocketAddrs};
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, OnceLock};
 use std::thread;
 use std::time::{Duration, SystemTime};
 use url::Url;
@@ -35,10 +36,23 @@ fn safe_ident_re() -> &'static Regex {
     RE.get_or_init(|| Regex::new(r"[^a-zA-Z0-9._-]+").unwrap())
 }
 
+static NEXT_TMP_ID: AtomicU64 = AtomicU64::new(1);
+
+pub fn unique_tmp_path(target: &Path, fallback_prefix: &str) -> PathBuf {
+    let pid = std::process::id();
+    let seq = NEXT_TMP_ID.fetch_add(1, Ordering::Relaxed);
+    let base = target
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| fallback_prefix.to_string());
+    target.with_file_name(format!("{base}.{pid}.{seq}.tmp"))
+}
+
 /// Return `true` if `ip` is loopback, private, link-local, unspecified, or multicast.
 fn is_non_global_ip(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(v4) => {
+            let o = v4.octets();
             v4.is_loopback()
                 || v4.is_private()
                 || v4.is_link_local()
@@ -46,10 +60,16 @@ fn is_non_global_ip(ip: IpAddr) -> bool {
                 || v4.is_broadcast()
                 || v4.is_multicast()
                 || v4.is_documentation()
-                // CGNAT 100.64.0.0/10
-                || (v4.octets()[0] == 100 && (v4.octets()[1] & 0b1100_0000) == 64)
+                || o[0] == 0
+                || (o[0] == 100 && (o[1] & 0b1100_0000) == 64)
+                || (o[0] == 192 && o[1] == 0 && o[2] == 0)
+                || (o[0] == 198 && (o[1] == 18 || o[1] == 19))
+                || o[0] >= 240
         }
         IpAddr::V6(v6) => {
+            if let Some(v4) = v6.to_ipv4_mapped() {
+                return is_non_global_ip(IpAddr::V4(v4));
+            }
             v6.is_loopback()
                 || v6.is_unspecified()
                 || v6.is_multicast()
@@ -61,20 +81,56 @@ fn is_non_global_ip(ip: IpAddr) -> bool {
 
 /// Return `true` if `host` is empty, `localhost`, or resolves to a non-global IP.
 pub fn is_forbidden_redirect_host(host: &str) -> bool {
-    if host.is_empty() || host.eq_ignore_ascii_case("localhost") {
+    let normalized = host
+        .trim()
+        .strip_prefix('[')
+        .and_then(|s| s.strip_suffix(']'))
+        .unwrap_or(host.trim())
+        .split('%')
+        .next()
+        .unwrap_or("")
+        .trim_end_matches('.');
+    if normalized.is_empty()
+        || normalized.eq_ignore_ascii_case("localhost")
+        || normalized.to_ascii_lowercase().ends_with(".localhost")
+    {
         return true;
     }
-    if let Ok(ip) = host.parse::<IpAddr>() {
+    if let Ok(ip) = normalized.parse::<IpAddr>() {
         return is_non_global_ip(ip);
     }
-    if let Ok(addrs) = (host, 80u16).to_socket_addrs() {
-        for addr in addrs {
-            if is_non_global_ip(addr.ip()) {
-                return true;
+    match (normalized, 80u16).to_socket_addrs() {
+        Ok(addrs) => {
+            let mut any = false;
+            for addr in addrs {
+                any = true;
+                if is_non_global_ip(addr.ip()) {
+                    return true;
+                }
             }
+            !any
         }
+        Err(_) => true,
     }
-    false
+}
+
+/// Validate an outbound HTTP/HTTPS URL against SSRF rules before sending.
+pub fn validate_outbound_url(raw_url: &str) -> Result<Url> {
+    let url = Url::parse(raw_url)
+        .map_err(|e| CombinerError::Runtime(format!("Invalid URL '{raw_url}': {e}")))?;
+    let scheme = url.scheme().to_ascii_lowercase();
+    if scheme != "http" && scheme != "https" {
+        return Err(CombinerError::Runtime(format!(
+            "Blocked disallowed URL scheme '{scheme}' in {raw_url}"
+        )));
+    }
+    let host = url.host_str().unwrap_or("");
+    if is_forbidden_redirect_host(host) {
+        return Err(CombinerError::Runtime(format!(
+            "Blocked private/loopback host '{host}' in {raw_url}"
+        )));
+    }
+    Ok(url)
 }
 
 /// Build a blocking HTTP client with SSRF-safe redirect validation.
@@ -143,22 +199,23 @@ pub fn decode_http_body(
         return Ok(raw_bytes.to_vec());
     }
 
-    let mut current = raw_bytes.to_vec();
+    let mut owned: Option<Vec<u8>> = None;
     for layer in layers.into_iter().rev() {
-        current = match layer.as_str() {
+        let input: &[u8] = owned.as_deref().unwrap_or(raw_bytes);
+        let next = match layer.as_str() {
             "gzip" | "x-gzip" => {
-                let dec = GzDecoder::new(current.as_slice());
+                let dec = GzDecoder::new(input);
                 read_bounded(dec, max_bytes)?
             }
             "deflate" => {
-                let dec = ZlibDecoder::new(current.as_slice());
+                let dec = ZlibDecoder::new(input);
                 match read_bounded(dec, max_bytes) {
                     Ok(out) => out,
                     Err(CombinerError::SizeLimitExceeded { limit }) => {
                         return Err(CombinerError::SizeLimitExceeded { limit });
                     }
                     Err(_) => {
-                        let raw_dec = DeflateDecoder::new(current.as_slice());
+                        let raw_dec = DeflateDecoder::new(input);
                         read_bounded(raw_dec, max_bytes)?
                     }
                 }
@@ -169,8 +226,9 @@ pub fn decode_http_body(
                 )));
             }
         };
+        owned = Some(next);
     }
-    Ok(current)
+    Ok(owned.unwrap_or_else(|| raw_bytes.to_vec()))
 }
 
 /// Sanitize a cache filename component.
@@ -309,6 +367,7 @@ pub fn fetch_source(
     opts: &FetchOptions<'_>,
 ) -> Result<(Vec<String>, usize)> {
     if source.starts_with("http://") || source.starts_with("https://") {
+        let _ = validate_outbound_url(source)?;
         let blocklists_dir = match opts.cache_dir {
             Some(dir) => dir.to_path_buf(),
             None => resolve_confined_path(base_dir, &[BLOCKLISTS_CACHE_DIR_NAME], "blocklists")?,
@@ -319,9 +378,13 @@ pub fn fetch_source(
         if opts.cache_max_age_hours > 0.0 && cache_path.is_file() {
             if let Some(age) = file_age_seconds(&cache_path) {
                 if age >= 0.0 && age < opts.cache_max_age_hours * 3600.0 {
-                    let raw = fs::read(&cache_path)?;
-                    let len = raw.len();
-                    return Ok((split_utf8_lines(&raw), len));
+                    if let Ok(meta) = fs::metadata(&cache_path) {
+                        if meta.len() <= MAX_DECOMPRESSED_BYTES as u64 {
+                            let raw = fs::read(&cache_path)?;
+                            let len = raw.len();
+                            return Ok((split_utf8_lines(&raw), len));
+                        }
+                    }
                 }
             }
         }
@@ -332,6 +395,10 @@ pub fn fetch_source(
             }
             let age = file_age_seconds(&cache_path)?;
             if !(0.0..opts.stale_max_age_hours * 3600.0).contains(&age) {
+                return None;
+            }
+            let meta = fs::metadata(&cache_path).ok()?;
+            if meta.len() > MAX_DECOMPRESSED_BYTES as u64 {
                 return None;
             }
             let raw = fs::read(&cache_path).ok()?;
@@ -388,6 +455,12 @@ pub fn fetch_source(
                         } else {
                             Some(enc_values.join(", "))
                         };
+                        let ctype = resp
+                            .headers()
+                            .get(CONTENT_TYPE)
+                            .and_then(|v| v.to_str().ok())
+                            .unwrap_or("")
+                            .to_ascii_lowercase();
                         let expected_len = resp
                             .headers()
                             .get(reqwest::header::CONTENT_LENGTH)
@@ -395,9 +468,10 @@ pub fn fetch_source(
                             .and_then(|s| s.parse::<usize>().ok());
                         if let Some(exp) = expected_len {
                             if exp > MAX_SOURCE_BYTES {
-                                return Err(CombinerError::SizeLimitExceeded {
+                                last_err = Some(CombinerError::SizeLimitExceeded {
                                     limit: MAX_SOURCE_BYTES,
                                 });
+                                break;
                             }
                         }
 
@@ -415,24 +489,42 @@ pub fn fetch_source(
                                         continue;
                                     }
                                 }
-                                let body = decode_http_body(
+                                let body = match decode_http_body(
                                     &raw_bytes,
                                     content_encoding.as_deref(),
                                     MAX_DECOMPRESSED_BYTES,
-                                )?;
+                                ) {
+                                    Ok(b) => b,
+                                    Err(err) => {
+                                        let is_size_err = matches!(err, CombinerError::SizeLimitExceeded { .. });
+                                        last_err = Some(err);
+                                        if is_size_err {
+                                            break;
+                                        }
+                                        if attempt < attempts {
+                                            thread::sleep(Duration::from_millis(1500 * attempt as u64));
+                                        }
+                                        continue;
+                                    }
+                                };
+                                drop(raw_bytes);
                                 let clean = decode_text_bytes(&body);
-                                let encoded = clean.as_bytes();
-                                let tid = format!("{:?}", thread::current().id());
-                                let tmp_name = format!(
-                                    "{}.{}.tmp",
-                                    cache_path
-                                        .file_name()
-                                        .map(|n| n.to_string_lossy().to_string())
-                                        .unwrap_or_else(|| "cache".to_string()),
-                                    tid
-                                );
-                                let tmp_path = cache_path.with_file_name(tmp_name);
-                                if let Err(err) = fs::write(&tmp_path, encoded).and_then(|()| {
+                                drop(body);
+                                if ctype.contains("text/html") {
+                                    let head = clean.trim_start().get(..64).unwrap_or(clean.trim_start()).to_ascii_lowercase();
+                                    if head.starts_with("<!doctype html") || head.starts_with("<html") {
+                                        last_err = Some(CombinerError::Runtime(format!(
+                                            "Received HTML page instead of blocklist from {source}"
+                                        )));
+                                        if attempt < attempts {
+                                            thread::sleep(Duration::from_millis(1500 * attempt as u64));
+                                        }
+                                        continue;
+                                    }
+                                }
+                                let encoded_len = clean.len();
+                                let tmp_path = unique_tmp_path(&cache_path, "cache");
+                                if let Err(err) = fs::write(&tmp_path, clean.as_bytes()).and_then(|()| {
                                     atomic_replace(
                                         &tmp_path,
                                         &cache_path,
@@ -444,10 +536,14 @@ pub fn fetch_source(
                                     return Err(err.into());
                                 }
                                 let lines = clean.lines().map(|l| l.to_string()).collect();
-                                return Ok((lines, encoded.len()));
+                                return Ok((lines, encoded_len));
                             }
                             Err(err) => {
+                                let is_size_err = matches!(err, CombinerError::SizeLimitExceeded { .. });
                                 last_err = Some(err);
+                                if is_size_err {
+                                    break;
+                                }
                             }
                         }
                     }
@@ -473,7 +569,7 @@ pub fn fetch_source(
         return Err(CombinerError::FileNotFound(local_path));
     }
     let meta = fs::metadata(&local_path)?;
-    if meta.len() as usize > MAX_DECOMPRESSED_BYTES {
+    if meta.len() > MAX_DECOMPRESSED_BYTES as u64 {
         return Err(CombinerError::SizeLimitExceeded {
             limit: MAX_DECOMPRESSED_BYTES,
         });
@@ -493,6 +589,9 @@ pub fn probe_single_source(source: &str, base_dir: &Path, timeout_secs: f64) -> 
         }
     }
 
+    if let Err(err) = validate_outbound_url(source) {
+        return (false, err.to_string());
+    }
     let safe_timeout = if timeout_secs.is_finite() {
         timeout_secs.clamp(1.0, 300.0)
     } else {
@@ -573,10 +672,15 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
     };
 
     let mut urls_to_check: Vec<(usize, String, String)> = Vec::new();
+    let mut preserved_indices: HashSet<usize> = HashSet::new();
     for (idx, item) in raw_entries.iter().enumerate() {
-        let (url, name) = match item {
-            Value::String(s) => (s.trim().to_string(), format!("List {}", idx + 1)),
+        let (url, name, enabled) = match item {
+            Value::String(s) => (s.trim().to_string(), format!("List {}", idx + 1), true),
             Value::Object(map) => {
+                let en = map
+                    .get("enabled")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(true);
                 let u = map
                     .get("url")
                     .and_then(Value::as_str)
@@ -589,11 +693,16 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
                     .map(|s| s.trim().to_string())
                     .filter(|s| !s.is_empty())
                     .unwrap_or_else(|| format!("List {}", idx + 1));
-                (u, n)
+                (u, n, en)
             }
-            _ => continue,
+            _ => {
+                preserved_indices.insert(idx);
+                continue;
+            }
         };
-        if !url.is_empty() {
+        if !enabled || url.is_empty() {
+            preserved_indices.insert(idx);
+        } else {
             urls_to_check.push((idx, name, url));
         }
     }
@@ -604,7 +713,7 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
     );
 
     let mut results: HashMap<usize, (bool, String)> = HashMap::new();
-    let chunk_size = (urls_to_check.len() / 16).max(1);
+    let chunk_size = urls_to_check.len().div_ceil(16).max(1);
     let handles: Vec<_> = urls_to_check
         .chunks(chunk_size)
         .map(|chunk| {
@@ -652,19 +761,12 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
         let kept: Vec<Value> = raw_entries
             .into_iter()
             .enumerate()
-            .filter(|(idx, _)| alive_indices.contains(idx))
+            .filter(|(idx, _)| alive_indices.contains(idx) || preserved_indices.contains(idx))
             .map(|(_, item)| item)
             .collect();
         let kept_len = kept.len();
         config.insert("blocklists".to_string(), Value::Array(kept));
-        let tmp_name = format!(
-            "{}.tmp",
-            config_path
-                .file_name()
-                .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_else(|| "config.json".to_string())
-        );
-        let tmp_cfg = config_path.with_file_name(tmp_name);
+        let tmp_cfg = unique_tmp_path(config_path, "config.json");
         let json_out = serde_json::to_string_pretty(&Value::Object(config))? + "\n";
         fs::write(&tmp_cfg, json_out.as_bytes())?;
         atomic_replace(&tmp_cfg, config_path, 3, Duration::from_millis(150))?;

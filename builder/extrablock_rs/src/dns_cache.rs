@@ -250,11 +250,13 @@ impl DnsCache {
                 continue;
             }
             if kind == "A" {
+                guard.dead.remove(dom);
                 if age >= -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS
                     && age <= self.ttl_seconds * cache_ttl_factor(dom)
                 {
                     guard.alive.insert(dom.to_string(), ts);
-                    guard.dead.remove(dom);
+                } else {
+                    guard.alive.remove(dom);
                 }
             } else if kind == "D" {
                 guard.alive.remove(dom);
@@ -367,6 +369,9 @@ impl DnsCache {
         {
             let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             for d in domains {
+                if d.is_empty() || d.chars().any(|c| c == '\t' || c == '\r' || c == '\n' || c == '\0') {
+                    continue;
+                }
                 guard.alive.insert(d.clone(), now);
                 guard.wal_alive.insert(d.clone(), now);
                 guard.wal_dead.remove(&d);
@@ -395,6 +400,9 @@ impl DnsCache {
         {
             let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             for d in domains {
+                if d.is_empty() || d.chars().any(|c| c == '\t' || c == '\r' || c == '\n' || c == '\0') {
+                    continue;
+                }
                 guard.dead.insert(d.clone(), now);
                 guard.wal_dead.insert(d.clone(), now);
                 guard.wal_alive.remove(&d);
@@ -585,6 +593,31 @@ impl DnsCache {
             }
         }
         Ok(())
+    }
+}
+
+impl Drop for DnsCache {
+    fn drop(&mut self) {
+        {
+            let mut bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(handle) = bg.take() {
+                let _ = handle.join();
+            }
+        }
+        if self.enabled {
+            if let Some(wal_path) = &self.wal_path {
+                let (wa, wd) = {
+                    let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+                    (
+                        std::mem::take(&mut guard.wal_alive),
+                        std::mem::take(&mut guard.wal_dead),
+                    )
+                };
+                if !wa.is_empty() || !wd.is_empty() {
+                    Self::append_wal(wal_path, &self.io_lock, &self.inner, &wa, &wd);
+                }
+            }
+        }
     }
 }
 

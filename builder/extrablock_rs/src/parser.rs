@@ -1,5 +1,6 @@
 use indexmap::IndexSet;
-use regex::Regex;
+use regex::{Regex, RegexBuilder};
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
@@ -21,7 +22,7 @@ static HOSTS_RE: LazyLock<Regex> = LazyLock::new(|| {
     .expect("valid HOSTS_RE")
 });
 static ADBLOCK_DOMAIN_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)(?::\d{1,5})?(?:/?\^|/)?(?:\$(.*))?$")
+    Regex::new(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)(?::\d{1,5})?(?:/?\^\|?|/)?(?:\$(.*))?$")
         .expect("valid ADBLOCK_DOMAIN_RE")
 });
 static ADBLOCK_PATH_RE: LazyLock<Regex> = LazyLock::new(|| {
@@ -102,8 +103,19 @@ fn parse_domains_from_stripped_line(
     strict_domain_only: bool,
     accepted_options: &HashSet<String>,
 ) -> Vec<String> {
-    let mut lower = line.to_ascii_lowercase();
-    let mut hosts_match = if lower.starts_with(['0', '1', ':']) {
+    let mut lower: Cow<'_, str> = if line.bytes().any(|b| b.is_ascii_uppercase()) {
+        Cow::Owned(line.to_ascii_lowercase())
+    } else {
+        Cow::Borrowed(line)
+    };
+
+    if lower.contains(" #") || lower.contains("\t#") {
+        if let Some(m) = INLINE_COMMENT_RE.find(&lower) {
+            lower = Cow::Owned(lower[..m.start()].trim().to_string());
+        }
+    }
+
+    let hosts_match = if lower.starts_with(['0', '1', ':']) {
         HOSTS_RE.captures(&lower)
     } else {
         None
@@ -114,17 +126,6 @@ fn parse_domains_from_stripped_line(
         && COSMETIC_MARKERS.iter().any(|m| lower.contains(m))
     {
         return Vec::new();
-    }
-
-    if lower.contains(" #") || lower.contains("\t#") {
-        if let Some(m) = INLINE_COMMENT_RE.find(&lower) {
-            lower = lower[..m.start()].trim().to_string();
-        }
-        hosts_match = if lower.starts_with(['0', '1', ':']) {
-            HOSTS_RE.captures(&lower)
-        } else {
-            None
-        };
     }
 
     if lower.contains('$') && (lower.contains("$badfilter") || lower.contains(",badfilter")) {
@@ -295,7 +296,7 @@ pub fn parse_regex_from_line(
         if !options_acceptable(opts_lower.as_deref(), accepted_options) {
             return None;
         }
-        Regex::new(pattern).ok()?;
+        RegexBuilder::new(pattern).size_limit(256 * 1024).dfa_size_limit(256 * 1024).build().ok()?;
         return Some(format!("/{pattern}/"));
     }
 
@@ -321,7 +322,7 @@ pub fn parse_regex_from_line(
         {
             return None;
         }
-        Regex::new(&line).ok()?;
+        RegexBuilder::new(&line).size_limit(256 * 1024).dfa_size_limit(256 * 1024).build().ok()?;
         return Some(format!("/{line}/"));
     }
 
@@ -362,12 +363,19 @@ pub fn parse_lines_single_pass<'a>(
             }
             continue;
         }
+        let mut matched_domain = false;
         for mut domain in
             parse_domains_from_stripped_line(line, strict_domain_only, accepted_options)
         {
+            matched_domain = true;
             if strip_www {
                 if let Some(stripped) = domain.strip_prefix("www.") {
-                    if stripped.contains('.') && is_valid_domain(stripped) {
+                    let is_two_label_sld = stripped.matches('.').count() == 1
+                        && matches!(
+                            stripped.split('.').next(),
+                            Some("co" | "com" | "org" | "net" | "edu" | "gov" | "ac" | "mil")
+                        );
+                    if !is_two_label_sld && stripped.contains('.') && is_valid_domain(stripped) {
                         domain = stripped.to_string();
                     }
                 }
@@ -376,6 +384,7 @@ pub fn parse_lines_single_pass<'a>(
             out.domains.insert(domain);
         }
         if collect_regex
+            && !matched_domain
             && !line.starts_with("||")
             && !line.starts_with("0.0.0.0 ")
             && !line.starts_with("127.")
@@ -456,18 +465,38 @@ pub fn apply_exceptions(
 }
 
 /// Drop subdomains already covered by a less-specific parent domain.
-pub fn collapse_redundant_subdomains(domains: Vec<String>) -> (Vec<String>, usize) {
+fn has_ancestor_in_str(domain: &str, set: &HashSet<&str>) -> bool {
+    let mut rest = domain;
+    while let Some(dot) = rest.find('.') {
+        let parent = &rest[dot + 1..];
+        if set.contains(parent) {
+            return true;
+        }
+        rest = parent;
+    }
+    false
+}
+
+pub fn collapse_redundant_subdomains(mut domains: Vec<String>) -> (Vec<String>, usize) {
     if domains.len() < 2 {
         return (domains, 0);
     }
-    let domain_set: HashSet<String> = domains.iter().cloned().collect();
+    let keep_mask: Vec<bool> = {
+        let domain_set: HashSet<&str> = domains.iter().map(String::as_str).collect();
+        domains
+            .iter()
+            .map(|d| !has_ancestor_in_str(d, &domain_set))
+            .collect()
+    };
     let total = domains.len();
-    let kept: Vec<String> = domains
-        .into_iter()
-        .filter(|d| !has_ancestor_in(d, &domain_set))
-        .collect();
-    let collapsed = total - kept.len();
-    (kept, collapsed)
+    let mut idx = 0usize;
+    domains.retain(|_| {
+        let keep = keep_mask[idx];
+        idx += 1;
+        keep
+    });
+    let collapsed = total - domains.len();
+    (domains, collapsed)
 }
 
 #[cfg(test)]

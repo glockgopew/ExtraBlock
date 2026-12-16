@@ -1,4 +1,5 @@
 use std::io::{self, IsTerminal, Write};
+use std::sync::Mutex;
 use std::path::PathBuf;
 
 /// Lightweight ANSI styling that degrades cleanly on non-TTY streams or when `NO_COLOR` is set.
@@ -60,9 +61,16 @@ pub fn format_commas(n: usize) -> String {
 }
 
 /// Format elapsed seconds into human-readable `Xs`, `Xm YYs`, or `Xh YYm ZZs`.
+pub fn sanitize_terminal_text(s: &str) -> String {
+    s.chars().filter(|c| !c.is_control()).collect()
+}
+
 pub fn format_duration(seconds: f64) -> String {
+    if !seconds.is_finite() {
+        return "0.0s".to_string();
+    }
     let clamped = seconds.max(0.0);
-    if clamped < 60.0 {
+    if clamped < 59.95 {
         return format!("{clamped:.1}s");
     }
     let total_sec = clamped.round() as u64;
@@ -84,12 +92,22 @@ fn make_bar(done: usize, total: usize, width: usize) -> String {
     format!("{}{}", "█".repeat(filled), "░".repeat(width - filled))
 }
 
+static PROGRESS_LOCK: Mutex<()> = Mutex::new(());
+
 fn write_progress_line(style: &CliStyle, line: &str, is_final: bool) {
+    let _guard = if is_final {
+        Some(PROGRESS_LOCK.lock().unwrap_or_else(|e| e.into_inner()))
+    } else {
+        match PROGRESS_LOCK.try_lock() {
+            Ok(g) => Some(g),
+            Err(_) => return,
+        }
+    };
     let end = if is_final { "\n" } else { "" };
     if style.enabled {
         print!("\r{line}\x1b[K{end}");
     } else {
-        print!("\r{line:<100}{end}");
+        print!("\r{line:<100}\x1b[K{end}");
     }
     let _ = io::stdout().flush();
 }
@@ -110,11 +128,12 @@ pub fn render_download_progress(
         100.0
     };
     let bar = make_bar(done, total, 18);
-    let label = if current_name.chars().count() > 25 {
-        let prefix: String = current_name.chars().take(22).collect();
+    let safe_name = sanitize_terminal_text(current_name);
+    let label = if safe_name.chars().count() > 25 {
+        let prefix: String = safe_name.chars().take(22).collect();
         format!("{prefix}...")
     } else {
-        current_name.to_string()
+        safe_name
     };
     let line = format!(
         "  [{bar}] {pct:5.1}% ({done}/{total}) | OK: {ok_count} | Fail: {fail_count} | {} | {label}",
@@ -158,7 +177,7 @@ pub fn render_progress_bar(
         format_commas(total),
         format_commas(alive),
         format_commas(dead),
-        format_commas(rate.round() as usize),
+        format_commas(if rate.is_finite() { rate.min(1e12).round() as usize } else { 0 }),
         format_duration(elapsed)
     );
     if io::stdout().is_terminal() {
@@ -184,7 +203,7 @@ pub fn print_banner(
     } else if resolver_count > 1 {
         format!("ON ({resolver_count} resolvers, {dns_mode})")
     } else {
-        format!("ON ({dns_server}, {dns_mode})")
+        format!("ON ({}, {dns_mode})", sanitize_terminal_text(dns_server))
     };
     println!("{}", style.cyan(&border));
     println!("{}", style.bold("  BLOCKLIST COMBINER & DEAD-DOMAIN FILTER"));

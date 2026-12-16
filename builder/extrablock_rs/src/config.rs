@@ -95,6 +95,11 @@ pub struct LiteEntry {
 
 /// Resolve the application root directory (directory containing the executable).
 pub fn resolve_app_dir() -> PathBuf {
+    if Path::new(DEFAULT_CONFIG_NAME).is_file() {
+        if let Ok(cwd) = std::env::current_dir() {
+            return cwd;
+        }
+    }
     std::env::current_exe()
         .ok()
         .and_then(|p| p.parent().map(|d| d.to_path_buf()))
@@ -151,9 +156,41 @@ pub fn resolve_confined_path(base_dir: &Path, parts: &[&str], label: &str) -> Re
     let base_resolved = fs::canonicalize(base_dir).unwrap_or_else(|_| lexical_normalize(base_dir));
     let mut joined = base_resolved.clone();
     for part in parts {
-        joined.push(part);
+        let p = Path::new(part);
+        if p.components()
+            .any(|c| matches!(c, Component::RootDir | Component::Prefix(_)))
+        {
+            return Err(CombinerError::PathEscape {
+                label: label.to_string(),
+                path: parts.join("/"),
+            });
+        }
+        joined.push(p);
     }
-    let target = fs::canonicalize(&joined).unwrap_or_else(|_| lexical_normalize(&joined));
+    let norm = lexical_normalize(&joined);
+    let target = if let Ok(canon) = fs::canonicalize(&norm) {
+        canon
+    } else {
+        let mut tail: Vec<std::ffi::OsString> = Vec::new();
+        let mut cursor = norm.as_path();
+        let resolved_ancestor = loop {
+            if let Ok(canon) = fs::canonicalize(cursor) {
+                break canon;
+            }
+            match (cursor.file_name(), cursor.parent()) {
+                (Some(name), Some(parent)) => {
+                    tail.push(name.to_os_string());
+                    cursor = parent;
+                }
+                _ => break norm.clone(),
+            }
+        };
+        let mut rebuilt = resolved_ancestor;
+        for seg in tail.into_iter().rev() {
+            rebuilt.push(seg);
+        }
+        rebuilt
+    };
     if !target.starts_with(&base_resolved) {
         return Err(CombinerError::PathEscape {
             label: label.to_string(),
@@ -410,10 +447,10 @@ pub fn normalize_lite_entries(raw_entries: &[Value]) -> Result<Vec<LiteEntry>> {
 /// Select TIF domains that are not already present in the Plus output set.
 pub fn select_tif_domains(tif_all: &[String], plus_set: &HashSet<String>) -> (Vec<String>, usize) {
     let mut selected = Vec::new();
-    let mut seen = HashSet::new();
+    let mut seen: HashSet<&str> = HashSet::with_capacity(tif_all.len());
     let mut overlap = 0usize;
     for d in tif_all {
-        if !seen.insert(d.clone()) {
+        if !seen.insert(d.as_str()) {
             continue;
         }
         if plus_set.contains(d) {

@@ -1,7 +1,7 @@
 use crate::config::{DnsMode, DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS};
 use crate::dns_cache::DnsCache;
 use crate::error::{CombinerError, Result};
-use crate::fetch::build_safe_http_client;
+use crate::fetch::{build_safe_http_client, read_bounded};
 use crate::ui::{render_progress_bar, CliStyle};
 use rand::Rng;
 use reqwest::header::ACCEPT;
@@ -53,6 +53,11 @@ pub fn build_dns_query(domain: &str, tx_id: u16, qtype: u16) -> Result<Vec<u8>> 
         pkt.extend_from_slice(label.as_bytes());
     }
     pkt.push(0);
+    if pkt.len() - 12 > 255 {
+        return Err(CombinerError::DnsPacket(format!(
+            "DNS QNAME exceeds 255 octets: {domain}"
+        )));
+    }
     pkt.extend_from_slice(&qtype.to_be_bytes());
     pkt.extend_from_slice(&1u16.to_be_bytes()); // IN class
     Ok(pkt)
@@ -160,11 +165,14 @@ pub fn probe_udp_dns_detail(dns_server: &str, timeout: Duration, port: u16) -> (
     let Ok(pkt) = build_dns_query(DNS_RECHECK_PROBE_DOMAIN, tx_id, DNS_QTYPE_A) else {
         return (false, "query build failed".to_string());
     };
-    if let Err(err) = sock.send_to(&pkt, target) {
+    if let Err(err) = sock.connect(target) {
+        return (false, err.to_string());
+    }
+    if let Err(err) = sock.send(&pkt) {
         return (false, err.to_string());
     }
     let mut buf = [0u8; 512];
-    match sock.recv_from(&mut buf) {
+    match sock.recv(&mut buf) {
         Ok((n, _)) => match parse_dns_response(&buf[..n]) {
             Ok((resp_id, rcode, _)) if resp_id == tx_id && question_matches(&buf[..n], &pkt[12..]) => {
                 (rcode < 6, format!("rcode={rcode}"))
@@ -266,11 +274,12 @@ struct AsyncRateLimiter {
 
 impl AsyncRateLimiter {
     fn new(rate_per_sec: f64) -> Option<Self> {
-        if rate_per_sec <= 0.0 {
+        if !rate_per_sec.is_finite() || rate_per_sec <= 0.0 {
             return None;
         }
+        let interval_secs = (1.0 / rate_per_sec).clamp(1e-6, 60.0);
         Some(Self {
-            interval: Duration::from_secs_f64(1.0 / rate_per_sec),
+            interval: Duration::from_secs_f64(interval_secs),
             next_allowed: TokioMutex::new(Instant::now()),
         })
     }
@@ -447,12 +456,18 @@ pub fn filter_dead_domains(
         opts.dns_servers.clone()
     };
 
-    let use_doh = match opts.dns_mode {
-        DnsMode::Doh => true,
-        DnsMode::Udp => false,
+    let probe_timeout = Duration::from_secs_f64(if opts.timeout_secs.is_finite() {
+        opts.timeout_secs.clamp(0.5, 60.0)
+    } else {
+        2.0
+    });
+    let (use_doh, pre_probed_healthy) = match opts.dns_mode {
+        DnsMode::Doh => (true, None),
+        DnsMode::Udp => (false, None),
         DnsMode::Auto => {
-            let (healthy, _) = probe_udp_resolvers(&servers, Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(0.5, 60.0) } else { 2.0 }));
-            healthy.is_empty()
+            let (healthy, _) = probe_udp_resolvers(&servers, probe_timeout);
+            let doh = healthy.is_empty();
+            (doh, Some(healthy))
         }
     };
 
@@ -460,7 +475,10 @@ pub fn filter_dead_domains(
         return filter_dead_domains_doh(domains, &servers, opts, cache, interrupt_flag);
     }
 
-    let (healthy_servers, _) = probe_udp_resolvers(&servers, Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(0.5, 60.0) } else { 2.0 }));
+    let healthy_servers = match pre_probed_healthy {
+        Some(h) => h,
+        None => probe_udp_resolvers(&servers, probe_timeout).0,
+    };
     let active_servers = if healthy_servers.is_empty() {
         servers.clone()
     } else {
@@ -657,22 +675,31 @@ fn filter_dead_domains_doh(
         if interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed)) {
             return Err(CombinerError::Interrupted);
         }
-        let resp = client
-            .get(&endpoint)
-            .query(&[("name", dom.as_str()), ("type", "A")])
-            .header(ACCEPT, "application/dns-json")
-            .send();
-let verdict = match resp
-            .ok()
-            .and_then(|r| serde_json::from_reader::<_, DohResponse>(r).ok())
-        {
-            Some(data) => {
-                let rcode = data.status.unwrap_or(2);
-                let ancount = data.answer.map(|a| a.len() as u16).unwrap_or(0);
-                judge_a(rcode, ancount)
-            }
+        let query_doh = |qtype: &str| -> Option<(u8, u16)> {
+            let r = client
+                .get(&endpoint)
+                .query(&[("name", dom.as_str()), ("type", qtype)])
+                .header(ACCEPT, "application/dns-json")
+                .send()
+                .ok()?;
+            let bytes = read_bounded(r, 1024 * 1024).ok()?;
+            let data: DohResponse = serde_json::from_slice(&bytes).ok()?;
+            let rcode = data.status.unwrap_or(2);
+            let ancount = data.answer.map(|a| a.len() as u16).unwrap_or(0);
+            Some((rcode, ancount))
+        };
+        let a_verdict = match query_doh("A") {
+            Some((rcode, ancount)) => judge_a(rcode, ancount),
             None => Verdict::Error,
         };
+        let verdict = match a_verdict {
+            Verdict::Alive | Verdict::Error => a_verdict,
+            Verdict::Nx | Verdict::Dead => match query_doh("AAAA") {
+                Some((rcode, ancount)) => judge_aaaa(rcode, ancount, a_verdict, opts.drop_nodata),
+                None => Verdict::Error,
+            },
+        };
+        let doh_group = resolver_group(servers.first().map(|s| s.as_str()).unwrap_or("1.1.1.1"));
         match verdict {
             Verdict::Alive => {
                 result.alive.push(dom.clone());
@@ -684,6 +711,13 @@ let verdict = match resp
             Verdict::Nx => {
                 result.dropped_count += 1;
                 result.dropped_domains.push(dom.clone());
+                if opts.collect_nx_groups {
+                    result
+                        .prior_nx_groups
+                        .entry(dom.clone())
+                        .or_default()
+                        .insert(doh_group);
+                }
             }
             Verdict::Dead => {
                 if opts.drop_nodata {
@@ -804,8 +838,19 @@ pub fn confirm_dead_domains(
                             saw_alive = true;
                             break;
                         }
-                        if va == Verdict::Nx || (drop_nodata && va == Verdict::Dead) {
-                            nx_groups.insert(grp.clone());
+                        if va == Verdict::Nx || va == Verdict::Dead {
+                            if let Ok((rcode6, ancount6)) =
+                                query_with_retry(*addr, &dom_owned, DNS_QTYPE_AAAA, timeout, 1).await
+                            {
+                                let v6 = judge_aaaa(rcode6, ancount6, va, drop_nodata);
+                                if v6 == Verdict::Alive {
+                                    saw_alive = true;
+                                    break;
+                                }
+                                if v6 == Verdict::Nx || (drop_nodata && v6 == Verdict::Dead) {
+                                    nx_groups.insert(grp.clone());
+                                }
+                            }
                         }
                     }
                 }
