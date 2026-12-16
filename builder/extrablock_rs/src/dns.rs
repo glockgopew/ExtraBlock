@@ -173,7 +173,7 @@ pub fn probe_udp_dns_detail(dns_server: &str, timeout: Duration, port: u16) -> (
     }
     let mut buf = [0u8; 512];
     match sock.recv(&mut buf) {
-        Ok((n, _)) => match parse_dns_response(&buf[..n]) {
+        Ok(n) => match parse_dns_response(&buf[..n]) {
             Ok((resp_id, rcode, _)) if resp_id == tx_id && question_matches(&buf[..n], &pkt[12..]) => {
                 (rcode < 6, format!("rcode={rcode}"))
             }
