@@ -3,7 +3,7 @@
   "timeout_seconds": 60,
   "download_retries": 5,
   "download_workers": 32,
-  "dns_concurrency": 1000,
+  "dns_concurrency": 2000,
   "dns_workers": 24,
   "dns_timeout_seconds": 1.2,
   "dns_failover_threshold": 2,
@@ -11,7 +11,7 @@
   "dns_max_error_retries": 1,
   "dns_confirm_dead_count": 1,
   "dns_delay_ms": 1,
-  "dns_max_domains_per_sec": 60,
+  "dns_max_domains_per_sec": 250,
   "dns_cache_ttl_days": 14,
   "blocklist_stale_max_age_days": 14,
   "dns_resolvers": [
