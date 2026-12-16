@@ -66,7 +66,8 @@
     },
     {
       "name": "hagezi/dns-blocklists (adblock/fake.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt"
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
+      "skip_dns_check": true
     },
     {
       "name": "ShadowWhisperer (tracking.txt)",
@@ -183,7 +184,8 @@
   "tif_blocklists": [
     {
       "name": "hagezi/dns-blocklists (adblock/tif.medium.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt"
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt",
+      "skip_dns_check": true
     },
     {
       "name": "NetAPI TIF",
@@ -196,7 +198,8 @@
     },
     {
       "name": "hagezi/dns-blocklists (adblock/fake.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt"
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
+      "skip_dns_check": true
     },
     {
       "name": "ShadowWhisperer (malware.txt)",
@@ -216,7 +219,8 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
+      "skip_dns_check": true
     },
     {
       "name": "APT Watch (aptw-apt-domains-plain.txt)",
@@ -228,7 +232,8 @@
     },
     {
       "name": "Phishing-Database/Phishing.Database (phishing-domains-ACTIVE.txt)",
-      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt"
+      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
+      "skip_dns_check": true
     },
     {
       "name": "romainmarcoux/malicious-domains (full-domains-aa.txt)",
