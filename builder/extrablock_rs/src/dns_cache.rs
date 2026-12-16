@@ -62,8 +62,16 @@ pub fn atomic_replace(src: &Path, dst: &Path, attempts: usize, delay: Duration) 
     for attempt in 0..tries {
         match fs::rename(src, dst) {
             Ok(()) => return Ok(()),
-            Err(err) if attempt + 1 < tries => {
-                let _ = err;
+            Err(err)
+                if attempt + 1 < tries
+                    && matches!(
+                        err.kind(),
+                        std::io::ErrorKind::PermissionDenied
+                            | std::io::ErrorKind::AlreadyExists
+                            | std::io::ErrorKind::WouldBlock
+                            | std::io::ErrorKind::Interrupted
+                    ) =>
+            {
                 thread::sleep(delay);
             }
             Err(err) => return Err(err),
@@ -146,7 +154,11 @@ impl DnsCache {
             dead_ttl_seconds,
             enabled,
             dead_enabled,
-            save_interval: Duration::from_secs_f64(save_interval_secs.max(0.1)),
+            save_interval: Duration::from_secs_f64(if save_interval_secs.is_finite() {
+                save_interval_secs.clamp(0.1, 86_400.0)
+            } else {
+                30.0
+            }),
             inner: Arc::new(Mutex::new(inner)),
             io_lock: Arc::new(Mutex::new(())),
             bg_thread: Mutex::new(None),
@@ -232,6 +244,11 @@ impl DnsCache {
                 continue;
             };
             let age = now - ts as f64;
+            let cur_alive = guard.alive.get(dom).copied().unwrap_or(i64::MIN);
+            let cur_dead = guard.dead.get(dom).copied().unwrap_or(i64::MIN);
+            if ts < cur_alive || ts < cur_dead {
+                continue;
+            }
             if kind == "A" {
                 if age >= -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS
                     && age <= self.ttl_seconds * cache_ttl_factor(dom)
@@ -239,13 +256,16 @@ impl DnsCache {
                     guard.alive.insert(dom.to_string(), ts);
                     guard.dead.remove(dom);
                 }
-            } else if kind == "D"
-                && self.dead_enabled
-                && age >= -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS
-                && age <= self.dead_ttl_seconds * cache_ttl_factor(dom)
-            {
-                guard.dead.insert(dom.to_string(), ts);
+            } else if kind == "D" {
                 guard.alive.remove(dom);
+                if self.dead_enabled
+                    && age >= -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS
+                    && age <= self.dead_ttl_seconds * cache_ttl_factor(dom)
+                {
+                    guard.dead.insert(dom.to_string(), ts);
+                } else {
+                    guard.dead.remove(dom);
+                }
             }
         }
     }
@@ -343,16 +363,23 @@ impl DnsCache {
             return;
         }
         let now = now_unix_secs();
-        if let Ok(mut guard) = self.inner.lock() {
+        let mut changed = false;
+        {
+            let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             for d in domains {
                 guard.alive.insert(d.clone(), now);
                 guard.wal_alive.insert(d.clone(), now);
                 guard.wal_dead.remove(&d);
                 guard.dead.remove(&d);
+                changed = true;
             }
-            guard.dirty = true;
+            if changed {
+                guard.dirty = true;
+            }
         }
-        let _ = self.save(false);
+        if changed {
+            let _ = self.save(false);
+        }
     }
 
     /// Record domains as confirmed dead and trigger periodic WAL flush if due.
@@ -364,16 +391,23 @@ impl DnsCache {
             return;
         }
         let now = now_unix_secs();
-        if let Ok(mut guard) = self.inner.lock() {
+        let mut changed = false;
+        {
+            let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             for d in domains {
                 guard.dead.insert(d.clone(), now);
                 guard.wal_dead.insert(d.clone(), now);
                 guard.wal_alive.remove(&d);
                 guard.alive.remove(&d);
+                changed = true;
             }
-            guard.dirty = true;
+            if changed {
+                guard.dirty = true;
+            }
         }
-        let _ = self.save(false);
+        if changed {
+            let _ = self.save(false);
+        }
     }
 
     /// Return a cloned set of currently cached alive domain names.
@@ -399,7 +433,7 @@ impl DnsCache {
             dead: dead_snap,
         };
         let payload = serde_json::to_string(&doc)?;
-        let _io = io_lock.lock().ok();
+        let _io = io_lock.lock().unwrap_or_else(|e| e.into_inner());
         let tid = format!("{:?}", thread::current().id());
         let tmp_name = path
             .file_name()
@@ -419,7 +453,11 @@ impl DnsCache {
             return Err(err.into());
         }
         if let Some(wal) = wal_path {
-            let _ = fs::remove_file(wal);
+            if let Err(err) = fs::remove_file(wal) {
+                if err.kind() != std::io::ErrorKind::NotFound {
+                    let _ = OpenOptions::new().write(true).truncate(true).open(wal);
+                }
+            }
         }
         Ok(())
     }
@@ -441,7 +479,7 @@ impl DnsCache {
         for (d, ts) in wal_dead {
             payload.push_str(&format!("D\t{ts}\t{d}\n"));
         }
-        let _io = io_lock.lock().ok();
+        let _io = io_lock.lock().unwrap_or_else(|e| e.into_inner());
         let res = (|| -> std::io::Result<()> {
             if let Some(parent) = wal_path.parent() {
                 fs::create_dir_all(parent)?;
@@ -475,7 +513,8 @@ impl DnsCache {
             return Ok(());
         };
         if force {
-            if let Ok(mut bg) = self.bg_thread.lock() {
+            {
+                let mut bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
                 if let Some(handle) = bg.take() {
                     let _ = handle.join();
                 }
@@ -496,7 +535,8 @@ impl DnsCache {
                         return Ok(());
                     }
                 }
-                if let Ok(bg) = self.bg_thread.lock() {
+                {
+                    let bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
                     if bg.as_ref().is_some_and(|h| !h.is_finished()) {
                         return Ok(());
                     }
@@ -539,7 +579,8 @@ impl DnsCache {
             let handle = thread::spawn(move || {
                 Self::append_wal(&wal_path, &io_lock, &inner, &wa, &wd);
             });
-            if let Ok(mut bg) = self.bg_thread.lock() {
+            {
+                let mut bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
                 *bg = Some(handle);
             }
         }

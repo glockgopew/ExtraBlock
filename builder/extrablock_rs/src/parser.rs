@@ -15,15 +15,18 @@ static DOMAIN_RE: LazyLock<Regex> = LazyLock::new(|| {
     .expect("valid DOMAIN_RE")
 });
 static HOSTS_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(?:0\.0\.0\.0|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|::1|::)\s+(.+)$")
-        .expect("valid HOSTS_RE")
+    Regex::new(
+        r"^(?:0\.0\.0\.0|127\.(?:25[0-5]|2[0-4]\d|[01]?\d?\d)\.(?:25[0-5]|2[0-4]\d|[01]?\d?\d)\.(?:25[0-5]|2[0-4]\d|[01]?\d?\d)|::1|::|\[::\]|0:0:0:0:0:0:0:1)\s+(.+)$",
+    )
+    .expect("valid HOSTS_RE")
 });
 static ADBLOCK_DOMAIN_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)(?:/?\^|/)?(?:\$(.*))?$")
+    Regex::new(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)(?::\d{1,5})?(?:/?\^|/)?(?:\$(.*))?$")
         .expect("valid ADBLOCK_DOMAIN_RE")
 });
-static ADBLOCK_PATH_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)/.*$").expect("valid ADBLOCK_PATH_RE"));
+static ADBLOCK_PATH_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^\|\|(?:\*\.)?([a-z0-9._-]+?)(?::\d{1,5})?/.*$").expect("valid ADBLOCK_PATH_RE")
+});
 static INLINE_COMMENT_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"[ \t]+#").expect("valid INLINE_COMMENT_RE"));
 static SLASH_REGEX_RE: LazyLock<Regex> =
@@ -31,7 +34,7 @@ static SLASH_REGEX_RE: LazyLock<Regex> =
 static UNESCAPED_SLASH_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(^|[^\\])/").expect("valid UNESCAPED_SLASH_RE"));
 static DOLLAR_OPT_TAIL_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)(^|[^\\])\$[a-z0-9_~,-]+$").expect("valid DOLLAR_OPT_TAIL_RE"));
+    LazyLock::new(|| Regex::new(r"(?i)(^|[^\\])\$[a-z0-9_~,|=-]+$").expect("valid DOLLAR_OPT_TAIL_RE"));
 
 fn is_localhost_name(candidate: &str) -> bool {
     matches!(
@@ -134,9 +137,14 @@ fn parse_domains_from_stripped_line(
             if token.starts_with('#') {
                 break;
             }
-            let cleaned = strip_wildcard_prefix_and_trailing_dot(token);
+            let no_comment = token.split('#').next().unwrap_or("");
+            let host_only = no_comment.split(':').next().unwrap_or("");
+            let cleaned = strip_wildcard_prefix_and_trailing_dot(host_only);
             if is_valid_domain(cleaned) {
                 domains.push(cleaned.to_string());
+            }
+            if no_comment.len() != token.len() {
+                break;
             }
         }
         return domains;
@@ -161,7 +169,7 @@ fn parse_domains_from_stripped_line(
 
     if !strict_domain_only {
         if let Some(caps) = ADBLOCK_PATH_RE.captures(&lower) {
-            let tail = lower.rsplit_once('$').map(|(_, t)| t);
+            let tail = lower.rsplit_once('$').filter(|(_, t)| !t.contains('/')).map(|(_, t)| t);
             if !options_acceptable(tail, accepted_options) {
                 return Vec::new();
             }
@@ -195,7 +203,7 @@ pub fn parse_domains_from_line(
     strict_domain_only: bool,
     accepted_options: &HashSet<String>,
 ) -> Vec<String> {
-    let line = raw_line.trim();
+    let line = raw_line.trim().trim_start_matches('\u{feff}');
     if line.is_empty()
         || line.starts_with(['#', '!', ';', '['])
         || line.starts_with("@@")
@@ -214,7 +222,12 @@ pub fn parse_exception_domains(
     let Some(rest) = line.strip_prefix("@@") else {
         return Vec::new();
     };
-    let rule = rest.trim().to_ascii_lowercase();
+    let mut rule = rest.trim().to_ascii_lowercase();
+    if rule.contains(" #") || rule.contains("\t#") {
+        if let Some(m) = INLINE_COMMENT_RE.find(&rule) {
+            rule = rule[..m.start()].trim().to_string();
+        }
+    }
     if COSMETIC_MARKERS.iter().any(|m| rule.contains(m)) {
         return Vec::new();
     }
@@ -224,9 +237,6 @@ pub fn parse_exception_domains(
     };
     if address.ends_with("^|") {
         address.pop();
-    }
-    if address.starts_with('|') && !address.starts_with("||") {
-        address.insert(0, '|');
     }
     let normalized = format!("{address}{options_part}");
     if let Some(caps) = ADBLOCK_DOMAIN_RE.captures(&normalized) {
@@ -247,7 +257,7 @@ pub fn parse_regex_from_line(
     raw_line: &str,
     accepted_options: &HashSet<String>,
 ) -> Option<String> {
-    let mut line = raw_line.trim().to_string();
+    let mut line = raw_line.trim().trim_start_matches('\u{feff}').to_string();
     if line.is_empty()
         || line.starts_with(['#', '!', ';', '['])
         || line.starts_with("@@")
@@ -340,7 +350,7 @@ pub fn parse_lines_single_pass<'a>(
     let mut out = ParsedSource::default();
     for raw_line in lines {
         out.line_count += 1;
-        let line = raw_line.trim();
+        let line = raw_line.trim().trim_start_matches('\u{feff}');
         if line.is_empty() || line.starts_with(['#', '!', ';', '[']) {
             continue;
         }
@@ -357,7 +367,7 @@ pub fn parse_lines_single_pass<'a>(
         {
             if strip_www {
                 if let Some(stripped) = domain.strip_prefix("www.") {
-                    if is_valid_domain(stripped) {
+                    if stripped.contains('.') && is_valid_domain(stripped) {
                         domain = stripped.to_string();
                     }
                 }

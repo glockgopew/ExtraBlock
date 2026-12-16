@@ -89,6 +89,7 @@ pub fn write_blocklist_file(
             }
         }
         writer.flush()?;
+        writer.get_ref().sync_all()?;
         Ok(())
     })();
 
@@ -197,10 +198,12 @@ pub fn write_bundle_zip(zip_path: &Path, files: &[PathBuf]) -> Result<u64> {
     let res = (|| -> Result<()> {
         let file = File::create(&tmp_path)?;
         let mut zip = ZipWriter::new(file);
-        let options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
+        let options = SimpleFileOptions::default()
+            .compression_method(CompressionMethod::Deflated)
+            .large_file(true);
         for f in files {
             if !f.is_file() {
-                continue;
+                return Err(crate::error::CombinerError::FileNotFound(f.clone()));
             }
             let name = f
                 .file_name()
@@ -210,7 +213,8 @@ pub fn write_bundle_zip(zip_path: &Path, files: &[PathBuf]) -> Result<u64> {
             let mut src = File::open(f)?;
             std::io::copy(&mut src, &mut zip)?;
         }
-        zip.finish()?;
+        let file = zip.finish()?;
+        file.sync_all()?;
         Ok(())
     })();
 

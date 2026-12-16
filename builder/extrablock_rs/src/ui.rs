@@ -77,7 +77,7 @@ pub fn format_duration(seconds: f64) -> String {
 
 fn make_bar(done: usize, total: usize, width: usize) -> String {
     let filled = if total > 0 {
-        (width * done / total).min(width)
+        ((width as u128 * done as u128 / total as u128) as usize).min(width)
     } else {
         width
     };
@@ -141,7 +141,7 @@ pub fn render_progress_bar(
     } else {
         100.0
     };
-    let rate = if elapsed > 0.0 {
+    let rate = if elapsed.is_finite() && elapsed > 0.0 {
         checked as f64 / elapsed
     } else {
         0.0

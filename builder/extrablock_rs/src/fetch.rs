@@ -129,23 +129,48 @@ pub fn decode_http_body(
     content_encoding: Option<&str>,
     max_bytes: usize,
 ) -> Result<Vec<u8>> {
-    let enc = content_encoding.unwrap_or("").to_ascii_lowercase();
-    if enc.contains("gzip") {
-        let dec = GzDecoder::new(raw_bytes);
-        return read_bounded(dec, max_bytes);
-    }
-    if enc.contains("deflate") {
-        let dec = ZlibDecoder::new(raw_bytes);
-        if let Ok(out) = read_bounded(dec, max_bytes) {
-            return Ok(out);
+    let layers: Vec<String> = content_encoding
+        .unwrap_or("")
+        .split(',')
+        .map(|part| part.trim().to_ascii_lowercase())
+        .filter(|part| !part.is_empty() && part != "identity")
+        .collect();
+
+    if layers.is_empty() {
+        if raw_bytes.len() > max_bytes {
+            return Err(CombinerError::SizeLimitExceeded { limit: max_bytes });
         }
-        let raw_dec = DeflateDecoder::new(raw_bytes);
-        return read_bounded(raw_dec, max_bytes);
+        return Ok(raw_bytes.to_vec());
     }
-    if raw_bytes.len() > max_bytes {
-        return Err(CombinerError::SizeLimitExceeded { limit: max_bytes });
+
+    let mut current = raw_bytes.to_vec();
+    for layer in layers.into_iter().rev() {
+        current = match layer.as_str() {
+            "gzip" | "x-gzip" => {
+                let dec = GzDecoder::new(current.as_slice());
+                read_bounded(dec, max_bytes)?
+            }
+            "deflate" => {
+                let dec = ZlibDecoder::new(current.as_slice());
+                match read_bounded(dec, max_bytes) {
+                    Ok(out) => out,
+                    Err(CombinerError::SizeLimitExceeded { limit }) => {
+                        return Err(CombinerError::SizeLimitExceeded { limit });
+                    }
+                    Err(_) => {
+                        let raw_dec = DeflateDecoder::new(current.as_slice());
+                        read_bounded(raw_dec, max_bytes)?
+                    }
+                }
+            }
+            other => {
+                return Err(CombinerError::Runtime(format!(
+                    "Unsupported Content-Encoding '{other}'"
+                )));
+            }
+        };
     }
-    Ok(raw_bytes.to_vec())
+    Ok(current)
 }
 
 /// Sanitize a cache filename component.
@@ -213,14 +238,44 @@ pub fn blocklist_cache_path(
 fn file_age_seconds(path: &Path) -> Option<f64> {
     let meta = fs::metadata(path).ok()?;
     let mtime = meta.modified().ok()?;
-    let elapsed = SystemTime::now().duration_since(mtime).ok()?;
-    Some(elapsed.as_secs_f64())
+    match SystemTime::now().duration_since(mtime) {
+        Ok(elapsed) => Some(elapsed.as_secs_f64()),
+        Err(_) => Some(0.0),
+    }
+}
+
+fn decode_text_bytes(bytes: &[u8]) -> String {
+    if bytes.starts_with(&[0xFF, 0xFE]) {
+        let units = bytes[2..]
+            .chunks_exact(2)
+            .map(|c| u16::from_le_bytes([c[0], c[1]]));
+        let mut out: String = char::decode_utf16(units)
+            .map(|r| r.unwrap_or(char::REPLACEMENT_CHARACTER))
+            .collect();
+        if let Some(rest) = out.strip_prefix('\u{feff}') {
+            out = rest.to_string();
+        }
+        return out;
+    }
+    if bytes.starts_with(&[0xFE, 0xFF]) {
+        let units = bytes[2..]
+            .chunks_exact(2)
+            .map(|c| u16::from_be_bytes([c[0], c[1]]));
+        let mut out: String = char::decode_utf16(units)
+            .map(|r| r.unwrap_or(char::REPLACEMENT_CHARACTER))
+            .collect();
+        if let Some(rest) = out.strip_prefix('\u{feff}') {
+            out = rest.to_string();
+        }
+        return out;
+    }
+    let slice = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
+    let text = String::from_utf8_lossy(slice);
+    text.strip_prefix('\u{feff}').unwrap_or(&text).to_string()
 }
 
 fn split_utf8_lines(bytes: &[u8]) -> Vec<String> {
-    let text = String::from_utf8_lossy(bytes);
-    let stripped = text.strip_prefix('\u{feff}').unwrap_or(&text);
-    stripped.lines().map(|l| l.to_string()).collect()
+    decode_text_bytes(bytes).lines().map(|l| l.to_string()).collect()
 }
 
 /// Options controlling `fetch_source`.
@@ -316,21 +371,35 @@ pub fn fetch_source(
                             "HTTP error {status} fetching {source}"
                         )));
                     }
-                    if !status.is_success() {
+                    if status.as_u16() != 200 {
                         last_err = Some(CombinerError::Runtime(format!(
                             "HTTP error {status} fetching {source}"
                         )));
                     } else {
-                        let content_encoding = resp
+                        let enc_values: Vec<String> = resp
                             .headers()
-                            .get(CONTENT_ENCODING)
-                            .and_then(|v| v.to_str().ok())
-                            .map(|s| s.to_string());
+                            .get_all(CONTENT_ENCODING)
+                            .iter()
+                            .filter_map(|v| v.to_str().ok())
+                            .map(|v| v.to_string())
+                            .collect();
+                        let content_encoding = if enc_values.is_empty() {
+                            None
+                        } else {
+                            Some(enc_values.join(", "))
+                        };
                         let expected_len = resp
                             .headers()
                             .get(reqwest::header::CONTENT_LENGTH)
                             .and_then(|v| v.to_str().ok())
                             .and_then(|s| s.parse::<usize>().ok());
+                        if let Some(exp) = expected_len {
+                            if exp > MAX_SOURCE_BYTES {
+                                return Err(CombinerError::SizeLimitExceeded {
+                                    limit: MAX_SOURCE_BYTES,
+                                });
+                            }
+                        }
 
                         match read_bounded(resp, MAX_SOURCE_BYTES) {
                             Ok(raw_bytes) => {
@@ -351,8 +420,7 @@ pub fn fetch_source(
                                     content_encoding.as_deref(),
                                     MAX_DECOMPRESSED_BYTES,
                                 )?;
-                                let text = String::from_utf8_lossy(&body);
-                                let clean = text.strip_prefix('\u{feff}').unwrap_or(&text);
+                                let clean = decode_text_bytes(&body);
                                 let encoded = clean.as_bytes();
                                 let tid = format!("{:?}", thread::current().id());
                                 let tmp_name = format!(
@@ -425,7 +493,12 @@ pub fn probe_single_source(source: &str, base_dir: &Path, timeout_secs: f64) -> 
         }
     }
 
-    let Ok(client) = build_safe_http_client(Duration::from_secs_f64(timeout_secs.max(1.0))) else {
+    let safe_timeout = if timeout_secs.is_finite() {
+        timeout_secs.clamp(1.0, 300.0)
+    } else {
+        15.0
+    };
+    let Ok(client) = build_safe_http_client(Duration::from_secs_f64(safe_timeout)) else {
         return (false, "http client error".to_string());
     };
 
@@ -494,10 +567,10 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
         ));
     }
 
-    let timeout = config
-        .get("source_check_timeout_seconds")
-        .and_then(Value::as_f64)
-        .unwrap_or(15.0);
+    let timeout = match config.get("source_check_timeout_seconds") {
+        Some(v) => crate::config::as_f64(v, "source_check_timeout_seconds", 0.1)?.min(300.0),
+        None => 15.0,
+    };
 
     let mut urls_to_check: Vec<(usize, String, String)> = Vec::new();
     for (idx, item) in raw_entries.iter().enumerate() {
@@ -550,10 +623,11 @@ pub fn check_sources_reachability(config_path: &Path, prune: bool) -> Result<(us
         .collect();
 
     for h in handles {
-        if let Ok(list) = h.join() {
-            for (idx, ok, detail) in list {
-                results.insert(idx, (ok, detail));
-            }
+        let list = h.join().map_err(|_| {
+            CombinerError::Runtime("Source reachability worker thread panicked".to_string())
+        })?;
+        for (idx, ok, detail) in list {
+            results.insert(idx, (ok, detail));
         }
     }
 

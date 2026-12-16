@@ -68,6 +68,9 @@ pub fn parse_dns_response(data: &[u8]) -> Result<(u16, u8, u16)> {
     if (flags & 0x8000) == 0 {
         return Err(CombinerError::DnsPacket("Packet is not a DNS response".into()));
     }
+    if (flags & 0x0200) != 0 {
+        return Err(CombinerError::DnsPacket("Truncated DNS response (TC=1)".into()));
+    }
     let rcode = (flags & 0x000F) as u8;
     let ancount = u16::from_be_bytes([data[6], data[7]]);
     Ok((tx_id, rcode, ancount))
@@ -94,15 +97,19 @@ pub fn judge_a(rcode: u8, ancount: u16) -> Verdict {
     }
 }
 
-pub fn judge_aaaa(rcode: u8, ancount: u16, a_verdict: Verdict, drop_nodata: bool) -> Verdict {
+pub fn judge_aaaa(rcode: u8, ancount: u16, a_verdict: Verdict, _drop_nodata: bool) -> Verdict {
     if rcode == 0 && ancount > 0 {
         Verdict::Alive
-    } else if a_verdict == Verdict::Nx || rcode == 3 {
+    } else if a_verdict == Verdict::Nx && rcode == 3 {
         Verdict::Nx
-    } else if drop_nodata && a_verdict == Verdict::Dead && rcode == 0 {
+    } else if a_verdict == Verdict::Nx {
+        if rcode == 0 {
+            Verdict::Dead
+        } else {
+            Verdict::Error
+        }
+    } else if a_verdict == Verdict::Dead && (rcode == 0 || rcode == 3) {
         Verdict::Dead
-    } else if rcode == 0 {
-        Verdict::Alive
     } else {
         Verdict::Error
     }
@@ -190,10 +197,13 @@ pub fn probe_udp_resolvers(
 /// Identify the operator group of a DNS resolver (well-known provider or `/16`/`/32` prefix).
 pub fn resolver_group(server: &str) -> String {
     let text = server.trim().to_ascii_lowercase();
-    let ip_opt = text
+    let stripped = text
+        .trim_start_matches('[')
+        .trim_end_matches(']')
         .split('%')
         .next()
-        .unwrap_or("")
+        .unwrap_or("");
+    let ip_opt = stripped
         .parse::<IpAddr>()
         .ok()
         .or_else(|| {
@@ -224,11 +234,26 @@ pub fn resolver_group(server: &str) -> String {
             if o[0] == 94 && o[1] == 140 && (o[2] == 14 || o[2] == 15) {
                 return "adguard".to_string();
             }
-            format!("{}.{}.0.0/16", o[0], o[1])
+            format!("{}.{}.{}.0/24", o[0], o[1], o[2])
         }
         IpAddr::V6(v6) => {
             let seg = v6.segments();
-            format!("{:x}:{:x}::/32", seg[0], seg[1])
+            if seg[0] == 0x2606 && seg[1] == 0x4700 && seg[2] == 0x4700 {
+                return "cloudflare".to_string();
+            }
+            if seg[0] == 0x2001 && seg[1] == 0x4860 && seg[2] == 0x4860 {
+                return "google".to_string();
+            }
+            if seg[0] == 0x2620 && (seg[1] == 0x00fe || seg[1] == 0x00ff) {
+                return "quad9".to_string();
+            }
+            if seg[0] == 0x2620 && seg[1] == 0x0119 {
+                return "opendns".to_string();
+            }
+            if seg[0] == 0x2a10 && seg[1] == 0x50c0 {
+                return "adguard".to_string();
+            }
+            format!("{:x}:{:x}:{:x}::/48", seg[0], seg[1], seg[2])
         }
     }
 }
@@ -426,7 +451,7 @@ pub fn filter_dead_domains(
         DnsMode::Doh => true,
         DnsMode::Udp => false,
         DnsMode::Auto => {
-            let (healthy, _) = probe_udp_resolvers(&servers, Duration::from_secs_f64(opts.timeout_secs.max(0.5)));
+            let (healthy, _) = probe_udp_resolvers(&servers, Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(0.5, 60.0) } else { 2.0 }));
             healthy.is_empty()
         }
     };
@@ -435,7 +460,7 @@ pub fn filter_dead_domains(
         return filter_dead_domains_doh(domains, &servers, opts, cache, interrupt_flag);
     }
 
-    let (healthy_servers, _) = probe_udp_resolvers(&servers, Duration::from_secs_f64(opts.timeout_secs.max(0.5)));
+    let (healthy_servers, _) = probe_udp_resolvers(&servers, Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(0.5, 60.0) } else { 2.0 }));
     let active_servers = if healthy_servers.is_empty() {
         servers.clone()
     } else {
@@ -461,7 +486,7 @@ pub fn filter_dead_domains(
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
-    let timeout = Duration::from_secs_f64(opts.timeout_secs.max(0.2));
+    let timeout = Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(0.2, 60.0) } else { 2.0 });
     let total = domains.len();
     let style = CliStyle::detect();
     let start = Instant::now();
@@ -527,6 +552,12 @@ pub fn filter_dead_domains(
             }));
         }
 
+        let interrupted = interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed));
+        if interrupted {
+            for h in &handles {
+                h.abort();
+            }
+        }
         let mut out = Vec::with_capacity(handles.len());
         for h in handles {
             match h.await {
@@ -598,7 +629,7 @@ fn doh_endpoint_for_server(server: &str) -> String {
     match server {
         "1.1.1.1" | "1.0.0.1" => "https://cloudflare-dns.com/dns-query".to_string(),
         "8.8.8.8" | "8.8.4.4" => "https://dns.google/resolve".to_string(),
-        "9.9.9.9" | "149.112.112.112" => "https://dns.quad9.net:5053/dns-query".to_string(),
+        "9.9.9.9" | "149.112.112.112" => "https://cloudflare-dns.com/dns-query".to_string(),
         "94.140.14.14" | "94.140.15.15" => "https://dns.adguard-dns.com/resolve".to_string(),
         _ => "https://cloudflare-dns.com/dns-query".to_string(),
     }
@@ -611,7 +642,7 @@ fn filter_dead_domains_doh(
     cache: Option<&DnsCache>,
     interrupt_flag: Option<&Arc<AtomicBool>>,
 ) -> Result<DnsFilterResult> {
-    let client = build_safe_http_client(Duration::from_secs_f64(opts.timeout_secs.max(1.0)))?;
+    let client = build_safe_http_client(Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(1.0, 60.0) } else { 2.0 }))?;
     let endpoint = doh_endpoint_for_server(servers.first().map(|s| s.as_str()).unwrap_or("1.1.1.1"));
     let mut result = DnsFilterResult {
         used_doh: true,
@@ -705,23 +736,32 @@ pub fn confirm_dead_domains(
     if domains.is_empty() {
         return Ok(ConfirmDeadResult::default());
     }
-    let required = required_resolvers.max(DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS.min(1));
+    let required = if required_resolvers == 0 {
+        DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS.max(1)
+    } else {
+        required_resolvers
+    };
     let mut unique_servers: Vec<String> = Vec::new();
     for srv in resolvers {
         if !srv.is_empty() && !unique_servers.contains(srv) {
             unique_servers.push(srv.clone());
         }
     }
-    let groups: HashMap<String, String> = unique_servers
-        .iter()
-        .map(|s| (s.clone(), resolver_group(s)))
-        .collect();
-    let distinct_groups: HashSet<&String> = groups.values().collect();
+    let mut srv_addrs: Vec<(String, SocketAddr, String)> = Vec::new();
+    for srv in &unique_servers {
+        if let Ok(mut addrs) = (srv.as_str(), 53u16).to_socket_addrs() {
+            if let Some(addr) = addrs.next() {
+                let grp = resolver_group(&addr.ip().to_string());
+                srv_addrs.push((srv.clone(), addr, grp));
+            }
+        }
+    }
+    let distinct_groups: HashSet<&str> = srv_addrs.iter().map(|(_, _, g)| g.as_str()).collect();
     if distinct_groups.len() < required {
         return Ok(ConfirmDeadResult {
             inconclusive: domains.to_vec(),
             skipped_reason: Some(format!(
-                "only {} different DNS provider(s) are configured and {} are needed",
+                "only {} different DNS provider(s) are reachable/configured and {} are needed",
                 distinct_groups.len(),
                 required
             )),
@@ -729,20 +769,10 @@ pub fn confirm_dead_domains(
         });
     }
 
-    let mut srv_addrs: Vec<(String, SocketAddr, String)> = Vec::new();
-    for srv in &unique_servers {
-        if let Ok(mut addrs) = (srv.as_str(), 53u16).to_socket_addrs() {
-            if let Some(addr) = addrs.next() {
-                let grp = groups.get(srv).cloned().unwrap_or_else(|| srv.clone());
-                srv_addrs.push((srv.clone(), addr, grp));
-            }
-        }
-    }
-
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
-    let timeout = Duration::from_secs_f64(timeout_secs.max(0.2));
+    let timeout = Duration::from_secs_f64(if timeout_secs.is_finite() { timeout_secs.clamp(0.2, 60.0) } else { 2.0 });
     let sem = Arc::new(Semaphore::new(concurrency.max(1)));
     let addrs_arc = Arc::new(srv_addrs);
     let prior_arc = Arc::new(prior_nx_groups.cloned().unwrap_or_default());

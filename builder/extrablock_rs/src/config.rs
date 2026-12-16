@@ -1,5 +1,4 @@
 use crate::error::{CombinerError, Result};
-use serde::Deserialize;
 use serde_json::Value;
 use std::collections::HashSet;
 use std::fs;
@@ -94,12 +93,6 @@ pub struct LiteEntry {
     pub skip_top_check: bool,
 }
 
-/// Raw JSON representation of `config.json`, preserving unknown keys if rewritten.
-#[derive(Debug, Clone, Deserialize)]
-pub struct RawConfig {
-    pub blocklists: Vec<Value>,
-}
-
 /// Resolve the application root directory (directory containing the executable).
 pub fn resolve_app_dir() -> PathBuf {
     std::env::current_exe()
@@ -110,10 +103,13 @@ pub fn resolve_app_dir() -> PathBuf {
 
 /// Load and validate `config.json` as a JSON object containing a `blocklists` array.
 pub fn load_config(config_path: &Path) -> Result<serde_json::Map<String, Value>> {
-    if !config_path.exists() {
-        return Err(CombinerError::ConfigNotFound(config_path.to_path_buf()));
-    }
-    let text = fs::read_to_string(config_path)?;
+    let text = match fs::read_to_string(config_path) {
+        Ok(t) => t,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            return Err(CombinerError::ConfigNotFound(config_path.to_path_buf()));
+        }
+        Err(err) => return Err(err.into()),
+    };
     let value: Value = serde_json::from_str(&text)?;
     let obj = value.as_object().ok_or_else(|| {
         CombinerError::InvalidConfig(
@@ -135,7 +131,12 @@ fn lexical_normalize(path: &Path) -> PathBuf {
         match comp {
             Component::CurDir => {}
             Component::ParentDir => {
-                if !matches!(out.components().next_back(), Some(Component::RootDir | Component::Prefix(_))) {
+                if matches!(out.components().next_back(), None | Some(Component::ParentDir)) {
+                    out.push(Component::ParentDir);
+                } else if !matches!(
+                    out.components().next_back(),
+                    Some(Component::RootDir | Component::Prefix(_))
+                ) {
                     out.pop();
                 }
             }
@@ -204,17 +205,31 @@ pub fn as_usize(
             "Config key '{key}' must be a number (got {value})."
         )));
     }
-    let parsed: Option<i64> = match value {
-        Value::Number(n) => n.as_i64().or_else(|| n.as_f64().map(|f| f as i64)),
-        Value::String(s) => s.trim().parse::<i64>().ok(),
+    let parsed: Option<usize> = match value {
+        Value::Number(n) => {
+            if let Some(u) = n.as_u64() {
+                usize::try_from(u).ok()
+            } else if let Some(i) = n.as_i64() {
+                usize::try_from(i).ok()
+            } else if let Some(f) = n.as_f64() {
+                if f.is_finite() && f >= 0.0 && f.fract() == 0.0 && f <= (usize::MAX as f64) {
+                    Some(f as usize)
+                } else {
+                    None
+                }
+            } else {
+                None
+            }
+        }
+        Value::String(s) => s.trim().parse::<usize>().ok(),
         _ => None,
     };
     let num = parsed.ok_or_else(|| {
         CombinerError::InvalidConfig(format!(
-            "Config key '{key}' must be a number (got {value})."
+            "Config key '{key}' must be a non-negative integer (got {value})."
         ))
     })?;
-    if num < minimum as i64 || maximum.is_some_and(|m| num > m as i64) {
+    if num < minimum || maximum.is_some_and(|m| num > m) {
         let limit = match maximum {
             Some(m) => format!("between {minimum} and {m}"),
             None => format!(">= {minimum}"),
@@ -223,7 +238,7 @@ pub fn as_usize(
             "Config key '{key}' must be {limit} (got {value})."
         )));
     }
-    Ok(num as usize)
+    Ok(num)
 }
 
 /// Parse a JSON value as `f64` with `>= minimum`.
@@ -248,7 +263,7 @@ pub fn as_f64(value: &Value, key: &str, minimum: f64) -> Result<f64> {
             "Config key '{key}' must be >= {minimum} (got {value})."
         )));
     }
-    Ok(num)
+    Ok(if num == 0.0 { 0.0 } else { num })
 }
 
 /// Extract accepted Adblock option names from `config["adblock_accept_options"]`.

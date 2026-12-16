@@ -184,6 +184,8 @@ fn resolve_top_domains(
                     format_commas(hit.len())
                 );
                 return hit;
+            } else if combined_path.is_file() {
+                let _ = fs::remove_file(&combined_path);
             }
         }
     }
@@ -266,7 +268,7 @@ fn fetch_and_parse_batch(
     if total_fetch > 0 {
         println!("  {} ({total_fetch} source(s))...", style.cyan(label));
         let workers = total_fetch.min(8);
-        let chunk_size = (total_fetch / workers).max(1);
+        let chunk_size = total_fetch.div_ceil(workers);
         let acc = Arc::new(accepted_options.clone());
         let dir = app_dir.to_path_buf();
         let cache_dir = fetch_opts.cache_dir.map(|p| p.to_path_buf());
@@ -532,12 +534,25 @@ pub fn combine_blocklists(
                 .collect();
             local_files.sort();
             for lf in local_files {
-                if !top_sources.iter().any(|s| s == &lf) {
+                let lf_path = offline_dir.join(&lf);
+                let lf_canon = fs::canonicalize(&lf_path).unwrap_or(lf_path);
+                let already = top_sources.iter().any(|s| {
+                    if s == &lf {
+                        return true;
+                    }
+                    let cand = if Path::new(s).is_absolute() {
+                        PathBuf::from(s)
+                    } else {
+                        let b = app_dir.join(s);
+                        if b.is_file() { b } else { offline_dir.join(s) }
+                    };
+                    fs::canonicalize(&cand).ok().as_ref() == Some(&lf_canon)
+                });
+                if !already {
                     top_sources.push(lf);
                 }
             }
         }
-        let _ = cleanup_top_extracted(&offline_dir, 14.0);
     }
 
     let output_dir_str = config
@@ -705,7 +720,7 @@ pub fn combine_blocklists(
             &dns_servers,
             dns_timeout_secs,
             dns_dead_confirm_resolvers,
-            16,
+            dns_concurrency,
             drop_nodata,
             Some(&res.prior_nx_groups),
             &style,
@@ -869,7 +884,8 @@ pub fn combine_blocklists(
                 tif_exc.extend(parsed.exceptions.iter().cloned());
             }
         }
-        let plus_set: HashSet<String> = plus_final.iter().cloned().collect();
+        let mut plus_set: HashSet<String> = plus_final.iter().cloned().collect();
+        plus_set.extend(confirmed_dead_all.iter().cloned());
         let (tif_selected, _tif_overlap) = select_tif_domains(&tif_all, &plus_set);
         let (tif_after_exc, _) = apply_exceptions(tif_selected, &tif_exc);
         let (tif_deduped, _) = if collapse_subdomains {
@@ -915,7 +931,7 @@ pub fn combine_blocklists(
                 &dns_servers,
                 dns_timeout_secs,
                 dns_dead_confirm_resolvers,
-                16,
+                dns_concurrency,
                 drop_nodata,
                 Some(&res.prior_nx_groups),
                 &style,
@@ -978,6 +994,9 @@ pub fn combine_blocklists(
         let _ = write_bundle_zip(&zip_path, &paths)?;
     }
 
+    if check_dns && !top_sources.is_empty() {
+        let _ = cleanup_top_extracted(&offline_dir, 14.0);
+    }
     dns_cache.save(true)?;
 
     let primary_out = written_plus

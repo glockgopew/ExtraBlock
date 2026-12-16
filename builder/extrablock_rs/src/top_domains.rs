@@ -10,7 +10,7 @@ use flate2::Compression;
 use reqwest::header::USER_AGENT;
 use sha1::{Digest, Sha1};
 use std::collections::HashSet;
-use std::fs::{self, File};
+use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 use std::thread;
@@ -86,6 +86,7 @@ pub fn download_top_domains_cached(
         );
         let tmp_path = cache_path.with_file_name(tmp_name);
 
+        let mut non_retryable = false;
         let res = (|| -> Result<()> {
             let resp = client
                 .get(url)
@@ -93,6 +94,7 @@ pub fn download_top_domains_cached(
                 .send()?;
             let status = resp.status();
             if status.is_client_error() && status.as_u16() != 408 && status.as_u16() != 429 {
+                non_retryable = true;
                 return Err(CombinerError::Runtime(format!("HTTP {status} for {url}")));
             }
             if !status.is_success() {
@@ -126,6 +128,9 @@ pub fn download_top_domains_cached(
                 let _ = fs::remove_file(&tmp_path);
                 last_err = Some(err);
             }
+        }
+        if non_retryable {
+            break;
         }
         if attempt < attempts {
             thread::sleep(Duration::from_millis(1500 * attempt as u64));
@@ -198,6 +203,9 @@ pub fn read_top_extracted(
             }
             Err(_) => return None,
         }
+    }
+    if let Ok(f) = OpenOptions::new().write(true).open(path) {
+        let _ = f.set_modified(SystemTime::now());
     }
     Some(found)
 }
@@ -462,45 +470,52 @@ fn extract_candidate(raw_val: &str) -> String {
     let mut val = raw_val
         .trim()
         .trim_matches('"')
-        .to_ascii_lowercase()
-        .trim_end_matches('.')
-        .to_string();
-    if let Some(rest) = val.strip_prefix("https://") {
-        val = rest
-            .split('/')
-            .next()
-            .unwrap_or("")
-            .split(':')
-            .next()
-            .unwrap_or("")
-            .trim_end_matches('.')
-            .to_string();
-    } else if let Some(rest) = val.strip_prefix("http://") {
-        val = rest
-            .split('/')
-            .next()
-            .unwrap_or("")
-            .split(':')
-            .next()
-            .unwrap_or("")
-            .trim_end_matches('.')
-            .to_string();
+        .to_ascii_lowercase();
+    if let Some(rest) = val.strip_prefix("https://").or_else(|| val.strip_prefix("http://")) {
+        val = rest.to_string();
     }
-    val
+    let authority = val
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or("");
+    let host_port = authority
+        .rsplit_once('@')
+        .map(|(_, h)| h)
+        .unwrap_or(authority);
+    let host = if let Some(after_open) = host_port.strip_prefix('[') {
+        after_open.split(']').next().unwrap_or("")
+    } else {
+        host_port.split(':').next().unwrap_or("")
+    };
+    host.trim_end_matches('.').to_string()
 }
 
 fn parse_csv_row(line: &str) -> Vec<String> {
     if !line.contains('"') {
         return line.split(',').map(|s| s.to_string()).collect();
     }
-    let mut rdr = csv::ReaderBuilder::new()
-        .has_headers(false)
-        .from_reader(line.as_bytes());
-    if let Some(Ok(record)) = rdr.records().next() {
-        record.iter().map(|s| s.to_string()).collect()
-    } else {
-        line.split(',').map(|s| s.to_string()).collect()
+    let mut fields = Vec::new();
+    let mut cur = String::new();
+    let mut in_quotes = false;
+    let mut chars = line.chars().peekable();
+    while let Some(ch) = chars.next() {
+        match ch {
+            '"' => {
+                if in_quotes && chars.peek() == Some(&'"') {
+                    cur.push('"');
+                    chars.next();
+                } else {
+                    in_quotes = !in_quotes;
+                }
+            }
+            ',' if !in_quotes => {
+                fields.push(std::mem::take(&mut cur));
+            }
+            _ => cur.push(ch),
+        }
     }
+    fields.push(cur);
+    fields
 }
 
 fn parse_top_stream<R: BufRead>(
@@ -525,7 +540,13 @@ fn parse_top_stream<R: BufRead>(
                 first_data_line = false;
                 let lowered: Vec<String> = parts
                     .iter()
-                    .map(|p| p.trim().trim_matches('"').to_ascii_lowercase())
+                    .map(|p| {
+                        p.trim()
+                            .trim_start_matches('\u{feff}')
+                            .trim_matches('"')
+                            .trim()
+                            .to_ascii_lowercase()
+                    })
                     .collect();
                 if let Some(pos) = lowered.iter().position(|p| p == "domain") {
                     domain_col_idx = Some(pos);
@@ -556,7 +577,7 @@ fn parse_top_stream<R: BufRead>(
             plausible_rows += 1;
         }
         if let Some(w) = extract_writer.as_deref_mut() {
-            if !cand.is_empty() {
+            if is_valid_domain(&cand) {
                 w.add(&cand);
             }
         }

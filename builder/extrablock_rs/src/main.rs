@@ -86,11 +86,11 @@ struct Cli {
     strict: bool,
 
     /// Check all configured blocklist URLs for reachability and exit
-    #[arg(long = "check-sources")]
+    #[arg(long = "check-sources", conflicts_with = "prune_dead_sources")]
     check_sources: bool,
 
     /// Remove unreachable blocklist URLs from config.json and exit
-    #[arg(long = "prune-dead-sources")]
+    #[arg(long = "prune-dead-sources", conflicts_with = "check_sources")]
     prune_dead_sources: bool,
 
     /// Override logging verbosity
@@ -118,15 +118,21 @@ fn main() -> ExitCode {
     if cli.check_sources || cli.prune_dead_sources {
         return match check_sources_reachability(&config_path, cli.prune_dead_sources) {
             Ok((_alive, dead)) => {
-                if dead > 0 && !cli.prune_dead_sources {
+                if interrupt_flag.load(Ordering::Relaxed) {
+                    ExitCode::from(130)
+                } else if dead > 0 && !cli.prune_dead_sources {
                     ExitCode::from(1)
                 } else {
                     ExitCode::SUCCESS
                 }
             }
             Err(err) => {
-                eprintln!("[ERROR] {err}");
-                ExitCode::from(1)
+                if interrupt_flag.load(Ordering::Relaxed) {
+                    ExitCode::from(130)
+                } else {
+                    eprintln!("[ERROR] {err}");
+                    ExitCode::from(1)
+                }
             }
         };
     }
