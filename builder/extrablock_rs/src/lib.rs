@@ -26,8 +26,8 @@ use crate::output::{
     write_blocklist_file, write_bundle_zip, write_extrablock_formats, ExtraBlockHeaderMeta,
 };
 use crate::parser::{
-    apply_exceptions, collapse_redundant_subdomains, parse_lines_single_pass, ParsedSource,
-    DEFAULT_ACCEPTED_OPTIONS,
+    apply_exceptions, apply_path_exceptions, collapse_redundant_subdomains,
+    parse_lines_single_pass, ParsedSource, DEFAULT_ACCEPTED_OPTIONS,
 };
 use crate::top_domains::{
     build_combined_top_extracted, build_needed_names, cleanup_top_extracted,
@@ -653,6 +653,7 @@ pub fn combine_blocklists(
     let mut plus_unique: IndexSet<String> = IndexSet::new();
     let mut plus_skip_dns: HashSet<String> = HashSet::new();
     let mut plus_exceptions: HashSet<String> = HashSet::new();
+    let mut plus_path_rules: IndexSet<String> = IndexSet::new();
     let mut plus_regex: IndexSet<String> = IndexSet::new();
 
     for entry in &plus_entries {
@@ -666,6 +667,9 @@ pub fn combine_blocklists(
                 }
             }
             plus_exceptions.extend(parsed.exceptions.iter().cloned());
+            for p in &parsed.path_rules {
+                plus_path_rules.insert(p.clone());
+            }
             for r in &parsed.regexes {
                 plus_regex.insert(r.clone());
             }
@@ -803,17 +807,21 @@ pub fn combine_blocklists(
     };
     let mut plus_final = plus_final;
     plus_final.sort_unstable();
-    let regex_vec: Vec<String> = plus_regex.into_iter().collect();
+    let mut path_vec = apply_path_exceptions(plus_path_rules.into_iter().collect(), &plus_exceptions);
+    path_vec.sort_unstable();
+    let regex_count = plus_regex.len();
+    let mut extras_vec = path_vec;
+    extras_vec.extend(plus_regex);
     let mut allow_vec: Vec<String> = plus_exceptions.into_iter().collect();
     allow_vec.sort_unstable();
     let written_plus = write_extrablock_formats(
         &output_dir,
         &plus_final,
         &plus_meta,
-        if regex_vec.is_empty() {
+        if extras_vec.is_empty() {
             None
         } else {
-            Some(&regex_vec)
+            Some(&extras_vec)
         },
         if allow_vec.is_empty() {
             None
@@ -859,6 +867,7 @@ pub fn combine_blocklists(
         let mut lite_unique: IndexSet<String> = IndexSet::new();
         let mut lite_skip_top: HashSet<String> = HashSet::new();
         let mut lite_exc: HashSet<String> = HashSet::new();
+        let mut lite_path_rules: IndexSet<String> = IndexSet::new();
         let mut lite_regex: IndexSet<String> = IndexSet::new();
 
         for entry in &lite_entries {
@@ -871,6 +880,9 @@ pub fn combine_blocklists(
                     }
                 }
                 lite_exc.extend(parsed.exceptions.iter().cloned());
+                for p in &parsed.path_rules {
+                    lite_path_rules.insert(p.clone());
+                }
                 for r in &parsed.regexes {
                     lite_regex.insert(r.clone());
                 }
@@ -926,14 +938,16 @@ pub fn combine_blocklists(
             total_raw_domains: lite_raw,
             total_discarded: lite_raw.saturating_sub(lite_final.len()),
         };
-        let lr: Vec<String> = lite_regex.into_iter().collect();
+        let mut lp = apply_path_exceptions(lite_path_rules.into_iter().collect(), &lite_exc);
+        lp.sort_unstable();
+        lp.extend(lite_regex);
         let mut la: Vec<String> = lite_exc.into_iter().collect();
         la.sort_unstable();
         let written_lite = write_extrablock_formats(
             &output_dir,
             &lite_final,
             &lite_meta,
-            if lr.is_empty() { None } else { Some(&lr) },
+            if lp.is_empty() { None } else { Some(&lp) },
             if la.is_empty() { None } else { Some(&la) },
         )?;
         lite_output_paths = written_lite.iter().map(|(p, _)| p.clone()).collect();
@@ -1093,14 +1107,23 @@ pub fn combine_blocklists(
             format!("# Generated: {timestamp}"),
             String::new(),
         ];
+        let is_adblock = output_format == OutputFormat::Adblock;
         let sz = write_blocklist_file(
             &out_path,
             &plus_final,
             output_format,
             include_header,
             &hdr,
-            None,
-            None,
+            if is_adblock && !extras_vec.is_empty() {
+                Some(&extras_vec)
+            } else {
+                None
+            },
+            if is_adblock && !allow_vec.is_empty() {
+                Some(&allow_vec)
+            } else {
+                None
+            },
         )?;
         all_written.push((out_path, sz));
     }
@@ -1140,7 +1163,7 @@ pub fn combine_blocklists(
     let summary = SummaryStats {
         total_raw: plus_raw_total,
         unique_parsed: plus_unique_len,
-        regex_count: regex_vec.len(),
+        regex_count,
         allow_count: allow_vec.len(),
         duplicates_removed: plus_raw_total.saturating_sub(plus_unique_len),
         subdomains_collapsed: plus_collapsed_count,

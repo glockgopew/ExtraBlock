@@ -16,7 +16,7 @@ fn end_to_end_plus_lite_tif_pipeline() {
 
     fs::write(
         root.join("plus.txt"),
-        "||ads.example.com^\n||sub.ads.example.com^\n0.0.0.0 tracker.example.org\n@@||allowed.example.net^\n||allowed.example.net^\n",
+        "||ads.example.com^\n||sub.ads.example.com^\n0.0.0.0 tracker.example.org\n@@||allowed.example.net^\n||allowed.example.net^\n||googlevideo.com/generate_204\n||gstatic.com/gen_204?\n",
     )
     .unwrap();
     fs::write(
@@ -60,8 +60,13 @@ fn end_to_end_plus_lite_tif_pipeline() {
     assert!(plus_domains.contains("tracker.example.org"));
     assert!(!plus_domains.contains("allowed.example.net")); // exception applied
 
+    assert!(!plus_domains.contains("googlevideo.com"));
+    assert!(!plus_domains.contains("gstatic.com"));
+
     let plus_adblock = fs::read_to_string(root.join("out/ExtraBlock_Plus_Adblock.txt")).unwrap();
     assert!(plus_adblock.contains("@@||allowed.example.net^"));
+    assert!(plus_adblock.contains("||googlevideo.com/generate_204"));
+    assert!(plus_adblock.contains("||gstatic.com/gen_204?"));
 
     let lite_domains = fs::read_to_string(root.join("out/ExtraBlock_Lite_Domain.txt")).unwrap();
     assert!(lite_domains.contains("liteonly.example.io"));

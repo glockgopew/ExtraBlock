@@ -329,12 +329,50 @@ pub fn parse_regex_from_line(
     None
 }
 
+/// Extract a path-level Adblock rule (e.g. `||googlevideo.com/generate_204`) without stripping the path.
+pub fn parse_path_rule_from_stripped_line(
+    line: &str,
+    accepted_options: &HashSet<String>,
+) -> Option<String> {
+    let mut clean = line.trim();
+    if clean.contains(" #") || clean.contains("\t#") {
+        if let Some(m) = INLINE_COMMENT_RE.find(clean) {
+            clean = clean[..m.start()].trim();
+        }
+    }
+    let lower: Cow<'_, str> = if clean.bytes().any(|b| b.is_ascii_uppercase()) {
+        Cow::Owned(clean.to_ascii_lowercase())
+    } else {
+        Cow::Borrowed(clean)
+    };
+    if lower.contains('#') && COSMETIC_MARKERS.iter().any(|m| lower.contains(m)) {
+        return None;
+    }
+    if lower.contains('$') && (lower.contains("$badfilter") || lower.contains(",badfilter")) {
+        return None;
+    }
+    let caps = ADBLOCK_PATH_RE.captures(&lower)?;
+    let tail = lower
+        .rsplit_once('$')
+        .filter(|(_, t)| !t.contains('/'))
+        .map(|(_, t)| t);
+    if !options_acceptable(tail, accepted_options) {
+        return None;
+    }
+    let candidate = caps[1].trim_end_matches('.');
+    if !is_valid_domain(candidate) {
+        return None;
+    }
+    Some(clean.to_string())
+}
+
 /// Output of [`parse_lines_single_pass`].
 #[derive(Debug, Clone, Default)]
 pub struct ParsedSource {
     pub domains: IndexSet<String>,
     pub raw_hits: usize,
     pub line_count: usize,
+    pub path_rules: IndexSet<String>,
     pub regexes: IndexSet<String>,
     pub exceptions: HashSet<String>,
 }
@@ -364,9 +402,7 @@ pub fn parse_lines_single_pass<'a>(
             continue;
         }
         let mut matched_domain = false;
-        for mut domain in
-            parse_domains_from_stripped_line(line, strict_domain_only, accepted_options)
-        {
+        for mut domain in parse_domains_from_stripped_line(line, true, accepted_options) {
             matched_domain = true;
             if strip_www {
                 if let Some(stripped) = domain.strip_prefix("www.") {
@@ -382,6 +418,12 @@ pub fn parse_lines_single_pass<'a>(
             }
             out.raw_hits += 1;
             out.domains.insert(domain);
+        }
+        if !matched_domain && !strict_domain_only && line.starts_with("||") {
+            if let Some(path_rule) = parse_path_rule_from_stripped_line(line, accepted_options) {
+                out.path_rules.insert(path_rule);
+                continue;
+            }
         }
         if collect_regex
             && !matched_domain
@@ -464,6 +506,27 @@ pub fn apply_exceptions(
     (kept, removed)
 }
 
+/// Drop path-level rules whose domain is covered by an allowlist entry or any parent in `exceptions`.
+pub fn apply_path_exceptions(
+    path_rules: Vec<String>,
+    exceptions: &HashSet<String>,
+) -> Vec<String> {
+    if exceptions.is_empty() {
+        return path_rules;
+    }
+    path_rules
+        .into_iter()
+        .filter(|rule| {
+            let lower = rule.to_ascii_lowercase();
+            let Some(caps) = ADBLOCK_PATH_RE.captures(&lower) else {
+                return false;
+            };
+            let dom = caps[1].trim_end_matches('.');
+            !exceptions.contains(dom) && !has_ancestor_in(dom, exceptions)
+        })
+        .collect()
+}
+
 /// Drop subdomains already covered by a less-specific parent domain.
 fn has_ancestor_in_str(domain: &str, set: &HashSet<&str>) -> bool {
     let mut rest = domain;
@@ -540,6 +603,24 @@ mod tests {
         assert_eq!(parsed.line_count, 9);
         assert!(parsed.regexes.contains(r"/^ad[0-9]+\.example\.com$/"));
         assert!(parsed.exceptions.contains("allow.example.com"));
+    }
+
+    #[test]
+    fn test_preserves_path_rules_without_stripping_domain() {
+        let opts = default_opts();
+        let sample = [
+            "||googlevideo.com/generate_204",
+            "||gstatic.com/gen_204?",
+            "||ads.example.com^",
+            "||blocked.example.com/tracker.js$script,domain=foo.com",
+        ];
+        let parsed = parse_lines_single_pass(sample, false, false, &opts, true, true);
+        assert!(!parsed.domains.contains("googlevideo.com"));
+        assert!(!parsed.domains.contains("gstatic.com"));
+        assert!(parsed.domains.contains("ads.example.com"));
+        assert!(parsed.path_rules.contains("||googlevideo.com/generate_204"));
+        assert!(parsed.path_rules.contains("||gstatic.com/gen_204?"));
+        assert_eq!(parsed.path_rules.len(), 2);
     }
 
     #[test]
