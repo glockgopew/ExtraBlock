@@ -36,6 +36,9 @@ jobs:
         with:
           workspaces: builder/extrablock_rs
 
+      - name: Run unit and integration tests
+        run: cargo test --manifest-path extrablock_rs/Cargo.toml
+
       - name: Build extrablock binary
         run: cargo build --release --manifest-path extrablock_rs/Cargo.toml
 
@@ -50,7 +53,7 @@ jobs:
             builder/dns_cache.json
             builder/dns_cache.json.wal
             builder/blocklists
-          key: state-${{ github.run_id }}
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
 
       - name: Restore top-domain lists
@@ -58,8 +61,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: builder/offlinecheck
-          key: toplists-${{ steps.day.outputs.day }}
-          restore-keys: toplists-
+          key: toplists-${{ steps.day.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            toplists-${{ steps.day.outputs.day }}-
+            toplists-
 
       # Optional. Never committed: Cloudflare Radar data is CC BY-NC 4.0.
       - name: Download the Cloudflare Radar top 1M (once a day)
@@ -87,12 +92,25 @@ jobs:
 
       - name: Fill in private links from secrets
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
-        run: python3 private_links.py fill config.json
+          UMBRELLA_TOP1M_URL: ${{ secrets.UMBRELLA_TOP1M_URL }}
+          TRANCO_TOP1M_URL: ${{ secrets.TRANCO_TOP1M_URL }}
+          BUILTWITH_TOP1M_URL: ${{ secrets.BUILTWITH_TOP1M_URL }}
+          OPENPAGERANK_TOP10M_URL: ${{ secrets.OPENPAGERANK_TOP10M_URL }}
+          PGL_YOYO_URL: ${{ secrets.PGL_YOYO_URL }}
+          NETAPI_TIF_URL: ${{ secrets.NETAPI_TIF_URL }}
+        run: |
+          SECRETS_JSON="$(jq -n '{
+            UMBRELLA_TOP1M_URL: env.UMBRELLA_TOP1M_URL,
+            TRANCO_TOP1M_URL: env.TRANCO_TOP1M_URL,
+            BUILTWITH_TOP1M_URL: env.BUILTWITH_TOP1M_URL,
+            OPENPAGERANK_TOP10M_URL: env.OPENPAGERANK_TOP10M_URL,
+            PGL_YOYO_URL: env.PGL_YOYO_URL,
+            NETAPI_TIF_URL: env.NETAPI_TIF_URL
+          }')" python3 private_links.py fill config.json
 
       - name: Build the lists
         id: build
-        timeout-minutes: 225 # leaves 15 minutes to publish and save the cache
+        timeout-minutes: 200 # leaves 40 minutes for build, publish, and cache save
         env:
           NO_COLOR: "1"
         run: |
@@ -153,6 +171,13 @@ jobs:
           echo "::error::Could not push the new lists."
           exit 1
 
+      - name: Prune stale blocklist cache files
+        if: always()
+        run: |
+          if [ -d blocklists ]; then
+            find blocklists -type f -mtime +14 -delete
+          fi
+
       - name: Save DNS cache and blocklist downloads
         if: always()
         uses: actions/cache/save@v6
@@ -164,18 +189,34 @@ jobs:
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save top-domain lists
-        if: always() && steps.build.outcome == 'success' && steps.toplists.outputs.cache-hit != 'true'
+        if: always() && steps.build.outcome == 'success'
         uses: actions/cache/save@v6
         with:
           path: builder/offlinecheck
-          key: toplists-${{ steps.day.outputs.day }}
+          key: toplists-${{ steps.day.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Remove private links from the log
         id: redact
         if: always()
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
-        run: python3 private_links.py redact combine_blocklists.log
+          UMBRELLA_TOP1M_URL: ${{ secrets.UMBRELLA_TOP1M_URL }}
+          TRANCO_TOP1M_URL: ${{ secrets.TRANCO_TOP1M_URL }}
+          BUILTWITH_TOP1M_URL: ${{ secrets.BUILTWITH_TOP1M_URL }}
+          OPENPAGERANK_TOP10M_URL: ${{ secrets.OPENPAGERANK_TOP10M_URL }}
+          PGL_YOYO_URL: ${{ secrets.PGL_YOYO_URL }}
+          NETAPI_TIF_URL: ${{ secrets.NETAPI_TIF_URL }}
+        run: |
+          if [ ! -f combine_blocklists.log ]; then
+            exit 0
+          fi
+          SECRETS_JSON="$(jq -n '{
+            UMBRELLA_TOP1M_URL: env.UMBRELLA_TOP1M_URL,
+            TRANCO_TOP1M_URL: env.TRANCO_TOP1M_URL,
+            BUILTWITH_TOP1M_URL: env.BUILTWITH_TOP1M_URL,
+            OPENPAGERANK_TOP10M_URL: env.OPENPAGERANK_TOP10M_URL,
+            PGL_YOYO_URL: env.PGL_YOYO_URL,
+            NETAPI_TIF_URL: env.NETAPI_TIF_URL
+          }')" python3 private_links.py redact combine_blocklists.log
 
       - name: Show the end of the log
         if: failure() && steps.redact.outcome == 'success'
