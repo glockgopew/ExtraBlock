@@ -147,16 +147,28 @@ fn parse_domains_from_stripped_line(
         Cow::Borrowed(line)
     };
 
-    let hosts_match = if lower.starts_with(['0', '1', ':', '[']) {
-        HOSTS_RE.captures(&lower)
-    } else {
-        None
-    };
+    if lower.starts_with(['0', '1', ':', '[']) {
+        if let Some(caps) = HOSTS_RE.captures(&lower) {
+            let mut domains = Vec::new();
+            for token in caps[1].split_whitespace() {
+                if token.starts_with('#') {
+                    break;
+                }
+                let no_comment = token.split('#').next().unwrap_or("");
+                let host_only = no_comment.split(':').next().unwrap_or("");
+                let cleaned = strip_wildcard_prefix_and_trailing_dot(host_only);
+                if is_valid_domain(cleaned) {
+                    domains.push(cleaned.to_string());
+                }
+                if no_comment.len() != token.len() {
+                    break;
+                }
+            }
+            return domains;
+        }
+    }
 
-    if hosts_match.is_none()
-        && lower.contains('#')
-        && COSMETIC_MARKERS.iter().any(|m| lower.contains(m))
-    {
+    if lower.contains('#') && COSMETIC_MARKERS.iter().any(|m| lower.contains(m)) {
         return Vec::new();
     }
 
@@ -168,25 +180,6 @@ fn parse_domains_from_stripped_line(
 
     if lower.contains('$') && (lower.contains("$badfilter") || lower.contains(",badfilter")) {
         return Vec::new();
-    }
-
-    if let Some(caps) = hosts_match {
-        let mut domains = Vec::new();
-        for token in caps[1].split_whitespace() {
-            if token.starts_with('#') {
-                break;
-            }
-            let no_comment = token.split('#').next().unwrap_or("");
-            let host_only = no_comment.split(':').next().unwrap_or("");
-            let cleaned = strip_wildcard_prefix_and_trailing_dot(host_only);
-            if is_valid_domain(cleaned) {
-                domains.push(cleaned.to_string());
-            }
-            if no_comment.len() != token.len() {
-                break;
-            }
-        }
-        return domains;
     }
 
     if let Some(dnsmasq) = parse_dnsmasq_line(&lower) {
