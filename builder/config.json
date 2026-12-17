@@ -4,11 +4,11 @@
   "download_retries": 5,
   "download_workers": 32,
   "dns_concurrency": 512,
-  "dns_timeout_seconds": 1.5,
+  "dns_timeout_seconds": 1.2,
   "dns_failover_threshold": 2,
   "dns_retries": 1,
-  "dns_confirm_dead_count": 2,
-  "dns_max_domains_per_sec": 60,
+  "dns_confirm_dead_count": 1,
+  "dns_max_domains_per_sec": 2000,
   "dns_cache_ttl_days": 14,
   "blocklist_stale_max_age_days": 14,
   "dns_resolvers": [
@@ -146,6 +146,14 @@
     {
       "name": "nsfw.oisd.nl (nsfw-small)",
       "url": "https://nsfw-small.oisd.nl"
+    },
+    {
+      "name": "hBlock (hosts_adblock.txt)",
+      "url": "https://hblock.molinero.dev/hosts_adblock.txt"
+    },
+    {
+      "name": "lightswitch05/hosts (ads-and-tracking-extended.txt)",
+      "url": "https://raw.githubusercontent.com/lightswitch05/hosts/master/docs/lists/ads-and-tracking-extended.txt"
     }
   ],
   "lite_blocklists": [
