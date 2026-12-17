@@ -138,7 +138,7 @@ fn strip_wildcard_prefix_and_trailing_dot(s: &str) -> &str {
 
 fn parse_domains_from_stripped_line(
     line: &str,
-    strict_domain_only: bool,
+    _strict_domain_only: bool,
     accepted_options: &HashSet<String>,
 ) -> Vec<String> {
     let mut lower: Cow<'_, str> = if line.bytes().any(|b| b.is_ascii_uppercase()) {
@@ -197,21 +197,6 @@ fn parse_domains_from_stripped_line(
         } else {
             Vec::new()
         };
-    }
-
-    if !strict_domain_only {
-        if let Some(caps) = ADBLOCK_PATH_RE.captures(&lower) {
-            let tail = lower.rsplit_once('$').filter(|(_, t)| !t.contains('/')).map(|(_, t)| t);
-            if !options_acceptable(tail, accepted_options) {
-                return Vec::new();
-            }
-            let candidate = caps[1].trim_end_matches('.');
-            return if is_valid_domain(candidate) {
-                vec![candidate.to_string()]
-            } else {
-                Vec::new()
-            };
-        }
     }
 
     let candidate = strip_wildcard_prefix_and_trailing_dot(&lower);
