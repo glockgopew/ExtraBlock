@@ -10,6 +10,10 @@ on:
         description: "Publish even if a list shrinks by more than 20% (only after removing sources on purpose)"
         type: boolean
         default: false
+      clear_dead_dns_cache:
+        description: "Clear cached dead domains from dns_cache.json before building (keeps alive cache)"
+        type: boolean
+        default: false
 
 concurrency:
   group: build-lists
@@ -54,6 +58,18 @@ jobs:
             builder/blocklists
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
+
+      - name: Clear cached dead domains (optional)
+        if: github.event_name == 'workflow_dispatch' && inputs.clear_dead_dns_cache
+        run: |
+          if [ ! -f dns_cache.json ]; then
+            echo "No dns_cache.json found; nothing to clear."
+            exit 0
+          fi
+          before=$(jq '.dead | length' dns_cache.json)
+          jq '.dead = {}' dns_cache.json > dns_cache.json.tmp
+          mv dns_cache.json.tmp dns_cache.json
+          echo "Cleared $before cached dead domain(s); alive cache kept."
 
       - name: Restore top-domain lists
         id: toplists
