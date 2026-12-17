@@ -28,6 +28,8 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
 | HaGeZi (cbuijs) | [combo/alt-suggested-mini/domains.adblock](https://raw.githubusercontent.com/cbuijs/hagezi/refs/heads/main/combo/alt-suggested-mini/domains.adblock) | GPL-3.0 |
+| hBlock | [hosts_adblock.txt](https://hblock.molinero.dev/hosts_adblock.txt) | MIT |
+| lightswitch05/hosts | [ads-and-tracking-extended.txt](https://raw.githubusercontent.com/lightswitch05/hosts/master/docs/lists/ads-and-tracking-extended.txt) | Apache-2.0 |
 | NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | nolovia | [hosts-nolovia.txt](https://raw.githubusercontent.com/parseword/nolovia/refs/heads/master/skel/hosts-nolovia.txt) | Apache-2.0 |
 | OISD | [big](https://big.oisd.nl) | GPL-3.0 |
