@@ -523,6 +523,5 @@
 @@||learn.khanacademy.org^
 @@||thumbnail.thench.net^
 @@||www.daraz.pk^
-
 ! ---- From uBlock Origin unbreak.txt (https://github.com/uBlockOrigin/uAssets), GPL-3.0: 1 entry
 @@||coral.coralproject.net^
