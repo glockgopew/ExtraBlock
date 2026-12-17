@@ -37,7 +37,7 @@ jobs:
           workspaces: builder/extrablock_rs
 
       - name: Run unit and integration tests
-        run: cargo test --manifest-path extrablock_rs/Cargo.toml
+        run: cargo test --release --manifest-path extrablock_rs/Cargo.toml
 
       - name: Build extrablock binary
         run: cargo build --release --manifest-path extrablock_rs/Cargo.toml
@@ -51,7 +51,6 @@ jobs:
         with:
           path: |
             builder/dns_cache.json
-            builder/dns_cache.json.wal
             builder/blocklists
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
@@ -61,9 +60,8 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: builder/offlinecheck
-          key: toplists-${{ steps.day.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: toplists-${{ steps.day.outputs.day }}
           restore-keys: |
-            toplists-${{ steps.day.outputs.day }}-
             toplists-
 
       # Optional. Never committed: Cloudflare Radar data is CC BY-NC 4.0.
@@ -184,7 +182,6 @@ jobs:
         with:
           path: |
             builder/dns_cache.json
-            builder/dns_cache.json.wal
             builder/blocklists
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
@@ -193,7 +190,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: builder/offlinecheck
-          key: toplists-${{ steps.day.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: toplists-${{ steps.day.outputs.day }}
 
       - name: Remove private links from the log
         id: redact
