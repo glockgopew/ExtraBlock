@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-17 15:54:04 UTC
+# Generated: 2026-12-17 18:02:23 UTC
 # Sources merged: 14/14
 # Total domains parsed: 1,851,631
-# Total discarded (dupes, dead domains): 808,670
-# Remaining domains (output): 1,042,961
+# Total discarded (dupes, dead domains): 808,678
+# Remaining domains (output): 1,042,953
 # Format: hosts
 # License: GPL-3.0
 
@@ -840996,7 +840996,6 @@
 0.0.0.0 s.team-rus.com
 0.0.0.0 s.team-ry.com
 0.0.0.0 s.team-s.me
-0.0.0.0 s.team-s.my
 0.0.0.0 s.team-sd.com
 0.0.0.0 s.team-sth.com
 0.0.0.0 s.team-su.com
@@ -896791,7 +896790,6 @@
 0.0.0.0 sunpashlxe.cfd
 0.0.0.0 sunpashlxv.cfd
 0.0.0.0 sunpashlxx.cfd
-0.0.0.0 sunpass.com-pac.vip
 0.0.0.0 sunpathze.vercel.app
 0.0.0.0 sunpharmapbp.ca
 0.0.0.0 sunpharmarxcom.com
@@ -998656,7 +998654,6 @@
 0.0.0.0 www.aldiuk.toquet.shop
 0.0.0.0 www.aldorycenvesta.com
 0.0.0.0 www.aldrevok.it
-0.0.0.0 www.alebilet.7qcv27euqcv803jw73g.cfd
 0.0.0.0 www.alebilet.8361132.top
 0.0.0.0 www.alebilet.bedoes2115.shop
 0.0.0.0 www.alebilet.eplatnosci.xyz
@@ -1000288,7 +1000285,6 @@
 0.0.0.0 www.brenvalaine.net
 0.0.0.0 www.brenvalis.world
 0.0.0.0 www.breville-polska.com
-0.0.0.0 www.brevio.pl
 0.0.0.0 www.brevioneira-pt.net
 0.0.0.0 www.brevundar-it.com
 0.0.0.0 www.brevundar-it.net
@@ -1005842,7 +1005838,6 @@
 0.0.0.0 www.magia-zacisza.com
 0.0.0.0 www.magiccandles.eu
 0.0.0.0 www.magicznedopalacze.com
-0.0.0.0 www.magliq.pl
 0.0.0.0 www.magnumator-es.org
 0.0.0.0 www.magnumbd.com
 0.0.0.0 www.maholie.com
@@ -1009474,7 +1009469,6 @@
 0.0.0.0 www.similares.cl
 0.0.0.0 www.similarmids.com
 0.0.0.0 www.simplifymultiply.com
-0.0.0.0 www.simplytech.pl
 0.0.0.0 www.simpole.nl
 0.0.0.0 www.simubukiff.com
 0.0.0.0 www.simubukiff.pro
@@ -1009813,7 +1009807,6 @@
 0.0.0.0 www.spotify-clone-xi-indol.vercel.app
 0.0.0.0 www.spotify-clone-xi-one.vercel.app
 0.0.0.0 www.spotify-premium.multinfo.shop
-0.0.0.0 www.spotify.narayanispices.com
 0.0.0.0 www.spotifypremiumapk.pk
 0.0.0.0 www.spotlessweb.com
 0.0.0.0 www.spotlexapronxsoftware-com.pages.dev
@@ -1010020,7 +1010013,6 @@
 0.0.0.0 www.stormverdis.store
 0.0.0.0 www.stradivarius-polska.pl
 0.0.0.0 www.stradivarius.com.pl
-0.0.0.0 www.stradivariuspolska.pl
 0.0.0.0 www.stradivariussales.shop
 0.0.0.0 www.straebcore.net
 0.0.0.0 www.strangefullthiggngs.com

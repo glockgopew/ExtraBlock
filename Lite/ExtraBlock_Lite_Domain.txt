@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-17 15:54:04 UTC
+# Generated: 2026-12-17 18:02:23 UTC
 # Sources merged: 6/6
 # Total domains parsed: 148,251
-# Total discarded (dupes, dead domains): 24,179
-# Remaining domains (output): 124,072
+# Total discarded (dupes, dead domains): 24,184
+# Remaining domains (output): 124,067
 # Format: domains
 # License: GPL-3.0
 
@@ -9919,7 +9919,6 @@ ads.uxs.at
 ads.v-lazer.com
 ads.v2.fi
 ads.v3mh.com
-ads.valuelabs.net
 ads.vantosh.com
 ads.varldenidag.se
 ads.vdv-online.de
@@ -13825,7 +13824,6 @@ ajfm.org
 ajfnee.com
 ajfqftuacgmkq.site
 ajggnilcptlgz.site
-ajgmkcjhdnbld.space
 ajgqizdtuox.in
 ajhoorj.com
 ajirockcreditunion.com
@@ -21968,7 +21966,6 @@ bfhrwqaroikoo.site
 bfhzgexcyhyvi.site
 bfiaccczaok.in
 bfifntelwmswz.online
-bfitszkluhhnv.site
 bfjflpryolthp.online
 bfksfssj.top
 bfksnozigjoeu.online
@@ -67088,7 +67085,6 @@ lunio.ai
 lunion.ch
 lunlllxfmkvxr.site
 lunlyqvavjkfc.website
-lunrac.com
 lunvia.de
 lunygdgezgtnh.site
 luphmjsczvmgx.online
@@ -116786,7 +116782,6 @@ weather-analytics-events.apple.com
 weather-analytics-events.news.apple-dns.net
 weather-checker.com
 weather-community-drcn.weather.dbankcloud.cn
-weather-in.xyz
 weather-network.com
 weather-search.com
 weather360.co

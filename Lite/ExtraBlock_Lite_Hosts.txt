@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-17 15:54:04 UTC
+# Generated: 2026-12-17 18:02:23 UTC
 # Sources merged: 6/6
 # Total domains parsed: 148,251
-# Total discarded (dupes, dead domains): 24,179
-# Remaining domains (output): 124,072
+# Total discarded (dupes, dead domains): 24,184
+# Remaining domains (output): 124,067
 # Format: hosts
 # License: GPL-3.0
 
@@ -9919,7 +9919,6 @@
 0.0.0.0 ads.v-lazer.com
 0.0.0.0 ads.v2.fi
 0.0.0.0 ads.v3mh.com
-0.0.0.0 ads.valuelabs.net
 0.0.0.0 ads.vantosh.com
 0.0.0.0 ads.varldenidag.se
 0.0.0.0 ads.vdv-online.de
@@ -13825,7 +13824,6 @@
 0.0.0.0 ajfnee.com
 0.0.0.0 ajfqftuacgmkq.site
 0.0.0.0 ajggnilcptlgz.site
-0.0.0.0 ajgmkcjhdnbld.space
 0.0.0.0 ajgqizdtuox.in
 0.0.0.0 ajhoorj.com
 0.0.0.0 ajirockcreditunion.com
@@ -21968,7 +21966,6 @@
 0.0.0.0 bfhzgexcyhyvi.site
 0.0.0.0 bfiaccczaok.in
 0.0.0.0 bfifntelwmswz.online
-0.0.0.0 bfitszkluhhnv.site
 0.0.0.0 bfjflpryolthp.online
 0.0.0.0 bfksfssj.top
 0.0.0.0 bfksnozigjoeu.online
@@ -67088,7 +67085,6 @@
 0.0.0.0 lunion.ch
 0.0.0.0 lunlllxfmkvxr.site
 0.0.0.0 lunlyqvavjkfc.website
-0.0.0.0 lunrac.com
 0.0.0.0 lunvia.de
 0.0.0.0 lunygdgezgtnh.site
 0.0.0.0 luphmjsczvmgx.online
@@ -116786,7 +116782,6 @@
 0.0.0.0 weather-analytics-events.news.apple-dns.net
 0.0.0.0 weather-checker.com
 0.0.0.0 weather-community-drcn.weather.dbankcloud.cn
-0.0.0.0 weather-in.xyz
 0.0.0.0 weather-network.com
 0.0.0.0 weather-search.com
 0.0.0.0 weather360.co

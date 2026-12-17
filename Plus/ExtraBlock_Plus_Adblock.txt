@@ -1,9 +1,9 @@
 ! ExtraBlock Plus List
-! Generated: 2026-12-17 15:54:04 UTC
+! Generated: 2026-12-17 18:02:23 UTC
 ! Sources merged: 23/23
 ! Total domains parsed: 1,530,424
-! Total discarded (dupes, dead domains): 826,662
-! Remaining domains (output): 703,762
+! Total discarded (dupes, dead domains): 826,689
+! Remaining domains (output): 703,735
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -8573,7 +8573,6 @@
 ||388024.vm.spacecore.network^
 ||3883191920234871.cfd^
 ||3889.casino^
-||3889082.dev.att.llabs.io^
 ||388bet.us^
 ||388e03bd-b022-4448-8099-79af0fda2f69.mailbutler.link^
 ||388hero.bio^
@@ -34903,7 +34902,6 @@
 ||ads.v2.fi^
 ||ads.v3.com^
 ||ads.v3mh.com^
-||ads.valuelabs.net^
 ||ads.vantosh.com^
 ||ads.vapims.tms.aws.toyota.com^
 ||ads.varldenidag.se^
@@ -44564,7 +44562,6 @@
 ||ajfqftuacgmkq.site^
 ||ajggnilcptlgz.site^
 ||ajgkdt.eazy.de^
-||ajgmkcjhdnbld.space^
 ||ajgqizdtuox.in^
 ||ajh.academy.cdn.cloudflare.net^
 ||ajh.college^
@@ -57183,7 +57180,6 @@
 ||amzbr.com^
 ||amzdigitaldownloads.edgesuite.net^
 ||amzfepdudlyvb.site^
-||amzjob.biz^
 ||amzl-shipment-tracker.prod-eu.aviary-component-assets.cs.amazon.dev^
 ||amzli.fr^
 ||amzmartstore.shop^
@@ -59617,7 +59613,6 @@
 ||analytics.arestaclimb.com^
 ||analytics.argeton.com^
 ||analytics.argonautas.pro^
-||analytics.argontv.nl^
 ||analytics.argumentia.de^
 ||analytics.argusfinds.com^
 ||analytics.argust.my.id^
@@ -105030,7 +105025,6 @@
 ||bfin.technology^
 ||bfinisha.buzz^
 ||bfirstmail.com^
-||bfitszkluhhnv.site^
 ||bfiuaebeufbefbo.ws^
 ||bfjflpryolthp.online^
 ||bfjmrems564.cfd^
@@ -118411,7 +118405,6 @@
 ||branch-ylefi.yle.fi^
 ||branch.agmt.it^
 ||branch.appryse.com^
-||branch.att.llabs.io^
 ||branch.backbon3.com^
 ||branch.bottradionetwork.com^
 ||branch.callbridge.rocks^
@@ -118422,7 +118415,6 @@
 ||branch.codepressapp.com^
 ||branch.connect.actionnetwork.com^
 ||branch.craftsmanrepublic.com^
-||branch.dev.att.llabs.io^
 ||branch.devishetty.net^
 ||branch.dstreet.finance^
 ||branch.eccocar.com^
@@ -146659,7 +146651,6 @@
 ||climatedesigns.co.uk^
 ||climateeducationca.org^
 ||climateexhaustingconfidentiality.com^
-||climatemoods.com^
 ||climatepandemic.com^
 ||climatescience.press^
 ||climatetrade.com^
@@ -201975,7 +201966,6 @@
 ||dumnyfinara-software.com^
 ||dumozaj.com^
 ||dump.com^
-||dump.mewcdn.online^
 ||dump4barn.com^
 ||dumpalink.com^
 ||dumpbooking.xyz^
@@ -304626,7 +304616,6 @@
 ||invite.sadapay.pk^
 ||invite.soundcloud.com^
 ||invite.traktivity.com^
-||invite.trueteams.co^
 ||invite.urbanclap.com^
 ||invite.youmail.com^
 ||invite081-zoom.cv^
@@ -322588,7 +322577,6 @@
 ||kidenai.com^
 ||kideqf.com^
 ||kidgames.life^
-||kidguard.app^
 ||kidguard.com^
 ||kidguard.net^
 ||kidgy.com^
@@ -327939,7 +327927,6 @@
 ||ksrqsw.slim9.co.kr^
 ||ksrsy.com^
 ||kss-flaco.de^
-||kss-kwt.cam^
 ||ksseot.europcar.pt^
 ||kssld.nustone.co.uk^
 ||kssmon.voga.co.kr^
@@ -357359,7 +357346,6 @@
 ||lunoxyremsolution.digital^
 ||lunqabi.shop^
 ||lunqaro.ru^
-||lunrac.com^
 ||lunskecor.com^
 ||lunteraviah.info^
 ||lunterisah.info^
@@ -377409,7 +377395,6 @@
 ||mdws.assiniboine.mb.ca^
 ||mdws.awccu.com^
 ||mdws.banquelaurentienne.ca^
-||mdws.battlerivercreditunion.com^
 ||mdws.bayviewnb.com^
 ||mdws.beaubear.ca^
 ||mdws.belgianalliancecu.mb.ca^
@@ -389699,7 +389684,6 @@
 ||mint-drum12.pages.dev^
 ||mint-frame40.pages.dev^
 ||mint-scale95.pages.dev^
-||mint-star.pl^
 ||mint-stealer.top^
 ||mint-sun.pages.dev^
 ||mint-vale77.pages.dev^
@@ -414154,7 +414138,6 @@
 ||new-orleans.pl^
 ||new-panel-8ik.pages.dev^
 ||new-passkey.com^
-||new-paypal-authorization.com.kennyandka.com^
 ||new-platinum.tokyo^
 ||new-porn.video^
 ||new-pornmovies.com^
@@ -433052,7 +433035,6 @@
 ||onlinee6.sg-host.com^
 ||onlineearnedmoney.finance.blog^
 ||onlineefaxservices.github.io^
-||onlineentryhub.ru^
 ||onlineexhibit.com^
 ||onlineeylity.com^
 ||onlinefakebillsdoc.com^
@@ -462128,7 +462110,6 @@
 ||plausible.nirzhuk.dev^
 ||plausible.nismidigital.com^
 ||plausible.nitrokey.com^
-||plausible.nocode-to-knowcode.com^
 ||plausible.node12.snoei.net^
 ||plausible.nodecook.com^
 ||plausible.noewen.com^
@@ -474834,7 +474815,6 @@
 ||propermessage.io^
 ||propermusiciananvil.com^
 ||propersbacalao.rest^
-||propert-booking.com^
 ||properties-oman.com^
 ||properties.insiterealestate.com^
 ||propertiesbyxcel.com^
@@ -493428,7 +493408,6 @@
 ||ren-betalvik.live^
 ||ren-evobit-system.com^
 ||ren-finthra-system.com^
-||ren-whatsapp.com^
 ||ren.wesrki2bil.info^
 ||ren7oaks.co.uk^
 ||renace-re.es^
@@ -560020,7 +559999,6 @@
 ||ss.buytitachef.com^
 ||ss.buyturbodrain.com^
 ||ss.buytvantenna.com^
-||ss.buyvoltcore.com^
 ||ss.buywellanail.com^
 ||ss.byeblues.fr^
 ||ss.bygadehusene-salg.dk^
@@ -560422,7 +560400,6 @@
 ||ss.dulceriacoca.cl^
 ||ss.dulo.dk^
 ||ss.dumortier.be^
-||ss.dustaclean.com^
 ||ss.dustapro.com^
 ||ss.dustavacuum.com^
 ||ss.duurzaamxl.nl^
@@ -565868,7 +565845,6 @@
 ||sst.careerlearninghubsg.com^
 ||sst.careless.no^
 ||sst.careskincare.com^
-||sst.carevobd.com^
 ||sst.carfinanceclaimspcp.com^
 ||sst.carglass.nl^
 ||sst.cargobull.com^
@@ -624842,7 +624818,6 @@
 ||tr.promotion.lexpress.fr^
 ||tr.prosfores-companeo.gr^
 ||tr.prosfores-etairias.gr^
-||tr.psaparts.com^
 ||tr.pudgypandas.io^
 ||tr.purelysolutions.ca^
 ||tr.qualite.groupama.com^
@@ -649251,7 +649226,6 @@
 ||url4.eu^
 ||url4.uk^
 ||url4102.request.justfoia.com^
-||url4142.dev.att.llabs.io^
 ||url4324.affirm.ca^
 ||url4369.plusportals.com^
 ||url485.yourname.tantawy.app^
@@ -670330,7 +670304,6 @@
 ||weather-checker.com^
 ||weather-community-drcn.weather.dbankcloud.cn^
 ||weather-doc.com^
-||weather-in.xyz^
 ||weather-network.com^
 ||weather-search.com^
 ||weather.cm^

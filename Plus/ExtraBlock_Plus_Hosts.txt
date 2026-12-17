@@ -1,9 +1,9 @@
 # ExtraBlock Plus List
-# Generated: 2026-12-17 15:54:04 UTC
+# Generated: 2026-12-17 18:02:23 UTC
 # Sources merged: 23/23
 # Total domains parsed: 1,530,424
-# Total discarded (dupes, dead domains): 826,662
-# Remaining domains (output): 703,762
+# Total discarded (dupes, dead domains): 826,689
+# Remaining domains (output): 703,735
 # Format: hosts
 # License: GPL-3.0
 
@@ -8573,7 +8573,6 @@
 0.0.0.0 388024.vm.spacecore.network
 0.0.0.0 3883191920234871.cfd
 0.0.0.0 3889.casino
-0.0.0.0 3889082.dev.att.llabs.io
 0.0.0.0 388bet.us
 0.0.0.0 388e03bd-b022-4448-8099-79af0fda2f69.mailbutler.link
 0.0.0.0 388hero.bio
@@ -34903,7 +34902,6 @@
 0.0.0.0 ads.v2.fi
 0.0.0.0 ads.v3.com
 0.0.0.0 ads.v3mh.com
-0.0.0.0 ads.valuelabs.net
 0.0.0.0 ads.vantosh.com
 0.0.0.0 ads.vapims.tms.aws.toyota.com
 0.0.0.0 ads.varldenidag.se
@@ -44564,7 +44562,6 @@
 0.0.0.0 ajfqftuacgmkq.site
 0.0.0.0 ajggnilcptlgz.site
 0.0.0.0 ajgkdt.eazy.de
-0.0.0.0 ajgmkcjhdnbld.space
 0.0.0.0 ajgqizdtuox.in
 0.0.0.0 ajh.academy.cdn.cloudflare.net
 0.0.0.0 ajh.college
@@ -57183,7 +57180,6 @@
 0.0.0.0 amzbr.com
 0.0.0.0 amzdigitaldownloads.edgesuite.net
 0.0.0.0 amzfepdudlyvb.site
-0.0.0.0 amzjob.biz
 0.0.0.0 amzl-shipment-tracker.prod-eu.aviary-component-assets.cs.amazon.dev
 0.0.0.0 amzli.fr
 0.0.0.0 amzmartstore.shop
@@ -59617,7 +59613,6 @@
 0.0.0.0 analytics.arestaclimb.com
 0.0.0.0 analytics.argeton.com
 0.0.0.0 analytics.argonautas.pro
-0.0.0.0 analytics.argontv.nl
 0.0.0.0 analytics.argumentia.de
 0.0.0.0 analytics.argusfinds.com
 0.0.0.0 analytics.argust.my.id
@@ -105030,7 +105025,6 @@
 0.0.0.0 bfin.technology
 0.0.0.0 bfinisha.buzz
 0.0.0.0 bfirstmail.com
-0.0.0.0 bfitszkluhhnv.site
 0.0.0.0 bfiuaebeufbefbo.ws
 0.0.0.0 bfjflpryolthp.online
 0.0.0.0 bfjmrems564.cfd
@@ -118411,7 +118405,6 @@
 0.0.0.0 branch-ylefi.yle.fi
 0.0.0.0 branch.agmt.it
 0.0.0.0 branch.appryse.com
-0.0.0.0 branch.att.llabs.io
 0.0.0.0 branch.backbon3.com
 0.0.0.0 branch.bottradionetwork.com
 0.0.0.0 branch.callbridge.rocks
@@ -118422,7 +118415,6 @@
 0.0.0.0 branch.codepressapp.com
 0.0.0.0 branch.connect.actionnetwork.com
 0.0.0.0 branch.craftsmanrepublic.com
-0.0.0.0 branch.dev.att.llabs.io
 0.0.0.0 branch.devishetty.net
 0.0.0.0 branch.dstreet.finance
 0.0.0.0 branch.eccocar.com
@@ -146659,7 +146651,6 @@
 0.0.0.0 climatedesigns.co.uk
 0.0.0.0 climateeducationca.org
 0.0.0.0 climateexhaustingconfidentiality.com
-0.0.0.0 climatemoods.com
 0.0.0.0 climatepandemic.com
 0.0.0.0 climatescience.press
 0.0.0.0 climatetrade.com
@@ -201975,7 +201966,6 @@
 0.0.0.0 dumnyfinara-software.com
 0.0.0.0 dumozaj.com
 0.0.0.0 dump.com
-0.0.0.0 dump.mewcdn.online
 0.0.0.0 dump4barn.com
 0.0.0.0 dumpalink.com
 0.0.0.0 dumpbooking.xyz
@@ -304626,7 +304616,6 @@
 0.0.0.0 invite.sadapay.pk
 0.0.0.0 invite.soundcloud.com
 0.0.0.0 invite.traktivity.com
-0.0.0.0 invite.trueteams.co
 0.0.0.0 invite.urbanclap.com
 0.0.0.0 invite.youmail.com
 0.0.0.0 invite081-zoom.cv
@@ -322588,7 +322577,6 @@
 0.0.0.0 kidenai.com
 0.0.0.0 kideqf.com
 0.0.0.0 kidgames.life
-0.0.0.0 kidguard.app
 0.0.0.0 kidguard.com
 0.0.0.0 kidguard.net
 0.0.0.0 kidgy.com
@@ -327939,7 +327927,6 @@
 0.0.0.0 ksrqsw.slim9.co.kr
 0.0.0.0 ksrsy.com
 0.0.0.0 kss-flaco.de
-0.0.0.0 kss-kwt.cam
 0.0.0.0 ksseot.europcar.pt
 0.0.0.0 kssld.nustone.co.uk
 0.0.0.0 kssmon.voga.co.kr
@@ -357359,7 +357346,6 @@
 0.0.0.0 lunoxyremsolution.digital
 0.0.0.0 lunqabi.shop
 0.0.0.0 lunqaro.ru
-0.0.0.0 lunrac.com
 0.0.0.0 lunskecor.com
 0.0.0.0 lunteraviah.info
 0.0.0.0 lunterisah.info
@@ -377409,7 +377395,6 @@
 0.0.0.0 mdws.assiniboine.mb.ca
 0.0.0.0 mdws.awccu.com
 0.0.0.0 mdws.banquelaurentienne.ca
-0.0.0.0 mdws.battlerivercreditunion.com
 0.0.0.0 mdws.bayviewnb.com
 0.0.0.0 mdws.beaubear.ca
 0.0.0.0 mdws.belgianalliancecu.mb.ca
@@ -389699,7 +389684,6 @@
 0.0.0.0 mint-drum12.pages.dev
 0.0.0.0 mint-frame40.pages.dev
 0.0.0.0 mint-scale95.pages.dev
-0.0.0.0 mint-star.pl
 0.0.0.0 mint-stealer.top
 0.0.0.0 mint-sun.pages.dev
 0.0.0.0 mint-vale77.pages.dev
@@ -414154,7 +414138,6 @@
 0.0.0.0 new-orleans.pl
 0.0.0.0 new-panel-8ik.pages.dev
 0.0.0.0 new-passkey.com
-0.0.0.0 new-paypal-authorization.com.kennyandka.com
 0.0.0.0 new-platinum.tokyo
 0.0.0.0 new-porn.video
 0.0.0.0 new-pornmovies.com
@@ -433052,7 +433035,6 @@
 0.0.0.0 onlinee6.sg-host.com
 0.0.0.0 onlineearnedmoney.finance.blog
 0.0.0.0 onlineefaxservices.github.io
-0.0.0.0 onlineentryhub.ru
 0.0.0.0 onlineexhibit.com
 0.0.0.0 onlineeylity.com
 0.0.0.0 onlinefakebillsdoc.com
@@ -462128,7 +462110,6 @@
 0.0.0.0 plausible.nirzhuk.dev
 0.0.0.0 plausible.nismidigital.com
 0.0.0.0 plausible.nitrokey.com
-0.0.0.0 plausible.nocode-to-knowcode.com
 0.0.0.0 plausible.node12.snoei.net
 0.0.0.0 plausible.nodecook.com
 0.0.0.0 plausible.noewen.com
@@ -474834,7 +474815,6 @@
 0.0.0.0 propermessage.io
 0.0.0.0 propermusiciananvil.com
 0.0.0.0 propersbacalao.rest
-0.0.0.0 propert-booking.com
 0.0.0.0 properties-oman.com
 0.0.0.0 properties.insiterealestate.com
 0.0.0.0 propertiesbyxcel.com
@@ -493428,7 +493408,6 @@
 0.0.0.0 ren-betalvik.live
 0.0.0.0 ren-evobit-system.com
 0.0.0.0 ren-finthra-system.com
-0.0.0.0 ren-whatsapp.com
 0.0.0.0 ren.wesrki2bil.info
 0.0.0.0 ren7oaks.co.uk
 0.0.0.0 renace-re.es
@@ -560020,7 +559999,6 @@
 0.0.0.0 ss.buytitachef.com
 0.0.0.0 ss.buyturbodrain.com
 0.0.0.0 ss.buytvantenna.com
-0.0.0.0 ss.buyvoltcore.com
 0.0.0.0 ss.buywellanail.com
 0.0.0.0 ss.byeblues.fr
 0.0.0.0 ss.bygadehusene-salg.dk
@@ -560422,7 +560400,6 @@
 0.0.0.0 ss.dulceriacoca.cl
 0.0.0.0 ss.dulo.dk
 0.0.0.0 ss.dumortier.be
-0.0.0.0 ss.dustaclean.com
 0.0.0.0 ss.dustapro.com
 0.0.0.0 ss.dustavacuum.com
 0.0.0.0 ss.duurzaamxl.nl
@@ -565868,7 +565845,6 @@
 0.0.0.0 sst.careerlearninghubsg.com
 0.0.0.0 sst.careless.no
 0.0.0.0 sst.careskincare.com
-0.0.0.0 sst.carevobd.com
 0.0.0.0 sst.carfinanceclaimspcp.com
 0.0.0.0 sst.carglass.nl
 0.0.0.0 sst.cargobull.com
@@ -624842,7 +624818,6 @@
 0.0.0.0 tr.promotion.lexpress.fr
 0.0.0.0 tr.prosfores-companeo.gr
 0.0.0.0 tr.prosfores-etairias.gr
-0.0.0.0 tr.psaparts.com
 0.0.0.0 tr.pudgypandas.io
 0.0.0.0 tr.purelysolutions.ca
 0.0.0.0 tr.qualite.groupama.com
@@ -649251,7 +649226,6 @@
 0.0.0.0 url4.eu
 0.0.0.0 url4.uk
 0.0.0.0 url4102.request.justfoia.com
-0.0.0.0 url4142.dev.att.llabs.io
 0.0.0.0 url4324.affirm.ca
 0.0.0.0 url4369.plusportals.com
 0.0.0.0 url485.yourname.tantawy.app
@@ -670330,7 +670304,6 @@
 0.0.0.0 weather-checker.com
 0.0.0.0 weather-community-drcn.weather.dbankcloud.cn
 0.0.0.0 weather-doc.com
-0.0.0.0 weather-in.xyz
 0.0.0.0 weather-network.com
 0.0.0.0 weather-search.com
 0.0.0.0 weather.cm

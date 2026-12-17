@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-17 15:54:04 UTC
+# Generated: 2026-12-17 18:02:23 UTC
 # Sources merged: 14/14
 # Total domains parsed: 1,851,631
-# Total discarded (dupes, dead domains): 808,670
-# Remaining domains (output): 1,042,961
+# Total discarded (dupes, dead domains): 808,678
+# Remaining domains (output): 1,042,953
 # Format: domains
 # License: GPL-3.0
 
@@ -840996,7 +840996,6 @@ s.team-rq.com
 s.team-rus.com
 s.team-ry.com
 s.team-s.me
-s.team-s.my
 s.team-sd.com
 s.team-sth.com
 s.team-su.com
@@ -896791,7 +896790,6 @@ sunpashlxa.cfd
 sunpashlxe.cfd
 sunpashlxv.cfd
 sunpashlxx.cfd
-sunpass.com-pac.vip
 sunpathze.vercel.app
 sunpharmapbp.ca
 sunpharmarxcom.com
@@ -998656,7 +998654,6 @@ www.aldidiscount.shop
 www.aldiuk.toquet.shop
 www.aldorycenvesta.com
 www.aldrevok.it
-www.alebilet.7qcv27euqcv803jw73g.cfd
 www.alebilet.8361132.top
 www.alebilet.bedoes2115.shop
 www.alebilet.eplatnosci.xyz
@@ -1000288,7 +1000285,6 @@ www.brentocauzirio.biz
 www.brenvalaine.net
 www.brenvalis.world
 www.breville-polska.com
-www.brevio.pl
 www.brevioneira-pt.net
 www.brevundar-it.com
 www.brevundar-it.net
@@ -1005842,7 +1005838,6 @@ www.mafeurope.it
 www.magia-zacisza.com
 www.magiccandles.eu
 www.magicznedopalacze.com
-www.magliq.pl
 www.magnumator-es.org
 www.magnumbd.com
 www.maholie.com
@@ -1009474,7 +1009469,6 @@ www.silvets.pl
 www.similares.cl
 www.similarmids.com
 www.simplifymultiply.com
-www.simplytech.pl
 www.simpole.nl
 www.simubukiff.com
 www.simubukiff.pro
@@ -1009813,7 +1009807,6 @@ www.spot-7c-totraxsolution-com.pages.dev
 www.spotify-clone-xi-indol.vercel.app
 www.spotify-clone-xi-one.vercel.app
 www.spotify-premium.multinfo.shop
-www.spotify.narayanispices.com
 www.spotifypremiumapk.pk
 www.spotlessweb.com
 www.spotlexapronxsoftware-com.pages.dev
@@ -1010020,7 +1010013,6 @@ www.stormrendisborg.store
 www.stormverdis.store
 www.stradivarius-polska.pl
 www.stradivarius.com.pl
-www.stradivariuspolska.pl
 www.stradivariussales.shop
 www.straebcore.net
 www.strangefullthiggngs.com
