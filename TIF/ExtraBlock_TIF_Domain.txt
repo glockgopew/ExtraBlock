@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-17 19:12:41 UTC
+# Generated: 2026-12-17 20:48:55 UTC
 # Sources merged: 14/14
 # Total domains parsed: 1,851,099
-# Total discarded (dupes, dead domains): 809,961
-# Remaining domains (output): 1,041,138
+# Total discarded (dupes, dead domains): 810,511
+# Remaining domains (output): 1,040,588
 # Format: domains
 # License: GPL-3.0
 
@@ -6110,31 +6110,13 @@
 113-30-150-26.cprapid.com
 113-30-189-125.cprapid.com
 113.adkb.my.id
-1130867761-doradztwo.storage.googleapis.com
 11310911.com
 113113-bab9a5.ingress-baronn.ewp.live
 113115617289.duckdns.org
 1131487.cc
 11315c8.wcomhost.com
 113163.com
-1131998548-doradztwo.storage.googleapis.com
-1132038135-doradztwo.storage.googleapis.com
-1132164733-doradztwo.storage.googleapis.com
-1132789769-doradztwo.storage.googleapis.com
-1132837296-doradztwo.storage.googleapis.com
-1132945666-doradztwo.storage.googleapis.com
-1133032620-doradztwo.storage.googleapis.com
-1133050440-doradztwo.storage.googleapis.com
-1133053674-doradztwo.storage.googleapis.com
-1133061478-doradztwo.storage.googleapis.com
-1133078510-doradztwo.storage.googleapis.com
-1133099050-doradztwo.storage.googleapis.com
 113310.com
-1133104437-doradztwo.storage.googleapis.com
-1133112402-doradztwo.storage.googleapis.com
-1133118770-doradztwo.storage.googleapis.com
-1133122820-doradztwo.storage.googleapis.com
-1133125267-doradztwo.storage.googleapis.com
 1133221.com
 113324.com
 11333.rabdino123kk.repl.co
@@ -6442,20 +6424,8 @@
 118.grandhoteltartous.com
 1180997b9411260c.com
 1181235-coinbase.com
-1181411769-doradztwo.storage.googleapis.com
-1181606740-doradztwo.storage.googleapis.com
-1181706051-doradztwo.storage.googleapis.com
-1181782394-doradztwo.storage.googleapis.com
 118195118.com
-1182075954-doradztwo.storage.googleapis.com
-1182121720-doradztwo.storage.googleapis.com
-1182192192-doradztwo.storage.googleapis.com
 11822099378.duckdns.org
-1182219229-doradztwo.storage.googleapis.com
-1182226525-doradztwo.storage.googleapis.com
-1182232537-doradztwo.storage.googleapis.com
-1182270532-doradztwo.storage.googleapis.com
-1182277416-doradztwo.storage.googleapis.com
 118253-google.com
 11826.net
 1182luck.vip
@@ -6944,9 +6914,7 @@
 12306yy.com
 1231003719.rsc.cdn77.org
 1231060069.rsc.cdn77.org
-1231069676-doradztwo.storage.googleapis.com
 1231146469849.blogspot.pt
-1231150183-doradztwo.storage.googleapis.com
 123123.cyou
 123123123.cfd
 12312321455.net
@@ -6956,8 +6924,6 @@
 12314-f-a-c-e-1235.000webhostapp.com
 12315-12366.com
 12315000.com
-1231517347-doradztwo.storage.googleapis.com
-1231551462-doradztwo.storage.googleapis.com
 12315app.com
 12315gc.cn
 12315yt.cc
@@ -7271,12 +7237,10 @@
 125.156.72.34.bc.googleusercontent.com
 1250-euro-maxima.click
 125029t-coinbase.com
-1250425534-doradztwo.storage.googleapis.com
 125106.com
 12512.qpon
 125125121.click
 1251255455589990.xyz
-1251455968-doradztwo.storage.googleapis.com
 1251487.cc
 12524989.ixcb.sa.com
 12535.eu.cc
@@ -15476,7 +15440,6 @@
 222.2d07grm1.workers.dev
 2220.pages.net.br
 222009.atwebpages.com
-2220875948-doradztwo.storage.googleapis.com
 2221-325-2279.click
 22212-4618.s1.webspace.re
 2221272922212729.koreacosland.com
@@ -17111,7 +17074,6 @@
 252pgpt.com
 252rti6f.letrungkien.info
 253.nhksf.com
-2530276768-doradztwo.storage.googleapis.com
 253137.8b.io
 253173.xyz
 25317j.com
@@ -28747,7 +28709,6 @@
 4289e053aea257d8.top
 428win.app
 429.338.paryatanaadhar.com
-4290042901-doradztwo.storage.googleapis.com
 4291ee512d6a523c.com
 42937156.gggk.sa.com
 429384coinbase.com
@@ -29861,7 +29822,6 @@
 4657uhjjgfasd.pp.ua
 465y.short.gy
 46602006.com
-4660389650-prawnicy.storage.googleapis.com
 46613.my
 4662.win
 4663.info
@@ -30672,7 +30632,6 @@
 495c09e23d94f185.com
 495xf.net
 496021.eu.cc
-4960230184-doradztwo.storage.googleapis.com
 49603.id
 49617.update-business2354.xyz
 496773-coinbase.com
@@ -32298,9 +32257,6 @@
 501drive.com
 501yx.com
 502.fxjkd.es
-5020094113-doradztwo.storage.googleapis.com
-5020094113-prawnicy.storage.googleapis.com
-5020094113-rejestr.storage.googleapis.com
 50216.cfd
 50217632541189173.xyz
 5022063422.haztedigital.cl
@@ -32321,7 +32277,6 @@
 503-host.xyz
 5030-lhcgroup.com
 5030.bluefin.pr.app.bluefin.foundation
-5030019975-prawnicy.storage.googleapis.com
 503172.xyz
 50322.show
 5033bb00001.top
@@ -32627,7 +32582,6 @@
 512b231b7989.top
 512bdab6ca8b69b57692279000a4b312-dot-spow3039.df.r.appspot.com
 512dwi.harrondiscovery.com
-5130123608-prawnicy.storage.googleapis.com
 5132.lol
 5132l4.garden
 513311.com
@@ -32707,7 +32661,6 @@
 516tea.com
 517.157.alohahosts.com
 517018685491696-dot-crafty-shade-294422.uk.r.appspot.com
-5170201881-prawnicy.storage.googleapis.com
 5171461-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 5171944283594.us-south.cf.appdomain.cloud
 517220.eu.cc
@@ -32976,25 +32929,11 @@
 52111c.com
 52111p.com
 52111qp.com
-5211725145-doradztwo.storage.googleapis.com
 521253277719474470452735585024048830.hanefra7bikiemta.com
 52126.cfd
 521265662323212323.blogspot.be
 521265662323212323.blogspot.in
-5213174985-doradztwo.storage.googleapis.com
-5213369996-doradztwo.storage.googleapis.com
-5213498245-doradztwo.storage.googleapis.com
-5213852273-doradztwo.storage.googleapis.com
-5213941404-doradztwo.storage.googleapis.com
-5213955725-doradztwo.storage.googleapis.com
-5213958333-doradztwo.storage.googleapis.com
-5213961186-doradztwo.storage.googleapis.com
-5213963877-doradztwo.storage.googleapis.com
 5214.dbjngn.com
-5214005440-doradztwo.storage.googleapis.com
-5214030053-doradztwo.storage.googleapis.com
-5214054059-doradztwo.storage.googleapis.com
-5214068469-doradztwo.storage.googleapis.com
 521440ee-d6c1-42d8-82d7-311ba5547b69-00-1jv5l1xc7fn39.riker.replit.dev
 521582.xyz
 5216441684.pages.dev
@@ -33015,20 +32954,11 @@
 521zasx.com
 522-107038.weeblysite.com
 522-google.com
-5221237789-doradztwo.storage.googleapis.com
-5221423919-telefony.storage.googleapis.com
-5221701910-doradztwo.storage.googleapis.com
 5221733462.zotoco.com
 5221862.com
 5221e8e7363344.xyz
 52220040.com
 52227.eu.cc
-5222739889-doradztwo.storage.googleapis.com
-5222801134-doradztwo.storage.googleapis.com
-5222837149-doradztwo.storage.googleapis.com
-5222988598-doradztwo.storage.googleapis.com
-5223213959-doradztwo.storage.googleapis.com
-5223289394-doradztwo.storage.googleapis.com
 522334.com
 522450877525508-dot-charming-sky-2700.sepa-00980-force-drop.oa.r.appspot.com
 522450877525508.sepa-00980-force-drop.oa.r.appspot.com
@@ -33058,12 +32988,6 @@
 523yc.vip
 52415947.com
 52421398.top
-5242678688-doradztwo.storage.googleapis.com
-5242714987-doradztwo.storage.googleapis.com
-5242911920-doradztwo.storage.googleapis.com
-5242929966-doradztwo.storage.googleapis.com
-5242990440-doradztwo.storage.googleapis.com
-5243009707-doradztwo.storage.googleapis.com
 524312.cc
 524422.xyz
 524446913.xyz
@@ -33077,23 +33001,10 @@
 524fb8att0w2curr3ntly82view9ir58ios2.netlify.app
 524ftx.lol
 525120707886-525120707886525120707886525120707886525120707886.optomaindustries.com
-5251478807-doradztwo.storage.googleapis.com
 5252-25252.pages.net.br
-5252351090-doradztwo.storage.googleapis.com
 5252352rqm.duckdns.org
-5252380708-doradztwo.storage.googleapis.com
-5252489227-doradztwo.storage.googleapis.com
 52525-99889.pages.net.br
-5252740621-doradztwo.storage.googleapis.com
-5252793770-doradztwo.storage.googleapis.com
-5252916600-doradztwo.storage.googleapis.com
-5252925912-doradztwo.storage.googleapis.com
-5252941526-doradztwo.storage.googleapis.com
-5252952814-doradztwo.storage.googleapis.com
-5252965656-doradztwo.storage.googleapis.com
-5252966259-doradztwo.storage.googleapis.com
 5252hu.cn
-5253001601-doradztwo.storage.googleapis.com
 52531.xyz
 525555445151545.000webhostapp.com
 5255vv.cc
@@ -33114,10 +33025,8 @@
 526043-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 52611188.he11.cn
 52611v.com
-5261286564-doradztwo.storage.googleapis.com
 52612c.com
 5262.bluefin.pr.app.bluefin.foundation
-5262297624-doradztwo.storage.googleapis.com
 526237.com
 52624erdhd2361211f9813c0c4d18f2a5f.com
 5263782339.gal1c1a.repl.co
@@ -33145,14 +33054,6 @@
 52707.vip
 52719.net
 52722s.com
-5272593821-doradztwo.storage.googleapis.com
-5272672710-doradztwo.storage.googleapis.com
-5272968190-doradztwo.storage.googleapis.com
-5273052211-doradztwo.storage.googleapis.com
-5273077702-doradztwo.storage.googleapis.com
-5273094474-doradztwo.storage.googleapis.com
-5273111095-doradztwo.storage.googleapis.com
-5273128026-doradztwo.storage.googleapis.com
 527321.com
 52738895513--5273889551352738895513--5273889551352738895513.skylightsurgical.com
 5276t.com
@@ -33338,7 +33239,6 @@
 530aaccounts.com
 530b48443ab56aa8.com
 530f1cd33ee610f2440a9a8751caf7df5e5366a7233b35a9ea80ee065b.pages.dev
-5311720466-doradztwo.storage.googleapis.com
 531225d2361211f9813c0c4d1238f2a5f.com
 53131.ru.com
 53145846135132654.duckdns.org
@@ -33356,9 +33256,6 @@
 5320440a.d26218.cn
 532053328810066249.weebly.com
 5320d600.qepfmq.shop
-5321141965-doradztwo.storage.googleapis.com
-5321738462-doradztwo.storage.googleapis.com
-5321897232-doradztwo.storage.googleapis.com
 5321b01406d0220fc8696b2fa9770b04-dot-gle9392420309493993.rj.r.appspot.com
 532222343.bluestudio.es
 5322f506.jie0kslki.cloud
@@ -33406,11 +33303,7 @@
 534-763-334.click
 5340ae9a5e.nxcli.io
 53415e86fc9f.xyz
-5342204748-doradztwo.storage.googleapis.com
 5342343542.hyperphp.com
-5342353000-doradztwo.storage.googleapis.com
-5342621972-doradztwo.storage.googleapis.com
-5342651654-doradztwo.storage.googleapis.com
 53430.weebly.com
 53440.40261.81935.m.shuaihu99.com
 5344637.mywebsites360.com
@@ -33461,11 +33354,6 @@
 53708-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 537154.vip
 5372365.com
-5372580367-prawnicy.storage.googleapis.com
-5372585531-doradztwo.storage.googleapis.com
-5372585531-firmy.storage.googleapis.com
-5372585531-prawnicy.storage.googleapis.com
-5372585531-rejestr.storage.googleapis.com
 53728v.com
 5372913.elianalovely.eu.org
 53738c6c458db374.com
@@ -33810,8 +33698,6 @@
 546betcup.com
 5470653be913c9572c623482aabfd4b1.com
 547114-coinbase.com
-5472057530-prawnicy.storage.googleapis.com
-5472220906-prawnicy.storage.googleapis.com
 54724.cfd
 54725r1rcfofwvot3ledmts.ddns.net
 54734876465438763437.duckdns.org
@@ -33851,7 +33737,6 @@
 549111.duckdns.org
 549177.duckdns.org
 5491c421d21871b6.com
-5492151321-prawnicy.storage.googleapis.com
 5492637.xyz
 54938f2c45fe1c6.top
 5495819.coda-shop.my.id
@@ -34215,10 +34100,6 @@
 551199v.com
 5511tt.com
 551241.top
-5512442560-prawnicy.storage.googleapis.com
-5512467637-prawnicy.storage.googleapis.com
-5512549275-prawnicy.storage.googleapis.com
-5512572357-prawnicy.storage.googleapis.com
 551323.com
 551358a5.voag.cn
 551368.com
@@ -34235,10 +34116,6 @@
 551ce5f3.sibforms.com
 551xbetmn.com
 5520-stl-1282-fast-uri-dependabot.pr.dsc.party
-5521648284-doradztwo.storage.googleapis.com
-5521648284-prawnicy.storage.googleapis.com
-5521648284-rejestr.storage.googleapis.com
-5521668789-prawnicy.storage.googleapis.com
 552203.selcdn.ru
 552208.selcdn.ru
 552209.selcdn.ru
@@ -34295,9 +34172,6 @@
 552yw.com
 553.fxjkd.es
 55322186365.com
-5532353374-prawnicy.storage.googleapis.com
-5532412237-prawnicy.storage.googleapis.com
-5532573294-prawnicy.storage.googleapis.com
 553311c.com
 55333pj.com
 55333qp.com
@@ -34454,7 +34328,6 @@
 555yingyuankk.hl.cn
 55600x.blogspot.com
 55623j.com
-5562595389-prawnicy.storage.googleapis.com
 5562a.vip
 556349.com
 556435443.duckdns.org
@@ -34982,11 +34855,6 @@
 568seattles-kunky.pages.dev
 569.360-insurance.com
 56905.cfd
-5691854321-doradztwo.storage.googleapis.com
-5691854321-firmy.storage.googleapis.com
-5691854321-miejsca.storage.googleapis.com
-5691854321-prawnicy.storage.googleapis.com
-5691854321-rejestr.storage.googleapis.com
 56920.40261.81935.m.shuaihu99.com
 569240.xyz
 569407.selcdn.ru
@@ -35115,7 +34983,6 @@
 570e839c.c5a8cfc77fdb4ac8082822bc.workers.dev
 570f2f31afac8fe4.com
 57107.cc
-5711498416-doradztwo.storage.googleapis.com
 5712038.xyz
 571225.selcdn.ru
 57123749.dmfr.sa.com
@@ -35156,10 +35023,6 @@
 572tyc.com
 573106gfepft.melesh.blog
 57325433.herj6jtbf.com.cn
-5732762143-doradztwo.storage.googleapis.com
-5732762143-firmy.storage.googleapis.com
-5732762143-prawnicy.storage.googleapis.com
-5732762143-rejestr.storage.googleapis.com
 573575734u6jgtdfdgncjgcdjcdgjm.000webhostapp.com
 5736365.com
 57365.com
@@ -35851,7 +35714,6 @@
 59213v.com
 592184.xyz
 59218407.xyz
-5922058654-prawnicy.storage.googleapis.com
 59223db6.solow.pages.dev
 59230c70-28a8-428a-94a5-8ca4fba9c787.usrfiles.com
 59239v.com
@@ -35999,7 +35861,6 @@
 599116.selcdn.ru
 59916.cc
 599227.selcdn.ru
-5992943901-prawnicy.storage.googleapis.com
 5993228-9892376-dot-bles05.wn.r.appspot.com
 599346f80bdae339.com
 59949c760470474f995b7a1b0dd41a5a.yatu.ws
@@ -38645,10 +38506,6 @@
 601bet.la
 601bet.win
 602--893648.repl.co
-6020071615-doradztwo.storage.googleapis.com
-6020071615-prawnicy.storage.googleapis.com
-6020071615-rejestr.storage.googleapis.com
-6020129533-prawnicy.storage.googleapis.com
 60203608.flyjasper.ca
 6022bc8f-f072-4f13-81a6-99fb7a04ff6d-00-114zws21t3sny.pike.replit.dev
 602400171602216.graficaaoquadrado.com.br
@@ -38845,18 +38702,10 @@
 610ole2k4ibmno21.ddns.net
 611061ccbb.com
 61109375l3.cc
-6111003890-prawnicy.storage.googleapis.com
 611104.com
 611110.xyz
 611201-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
-6112358632-prawnicy.storage.googleapis.com
 61123v.com
-6112506624-prawnicy.storage.googleapis.com
-6112591191-prawnicy.storage.googleapis.com
-6112600197-prawnicy.storage.googleapis.com
-6112660006-prawnicy.storage.googleapis.com
-6112676102-prawnicy.storage.googleapis.com
-6112697831-prawnicy.storage.googleapis.com
 61128.net
 6112b18a.hi8lsm.shop
 61133629.com
@@ -38882,7 +38731,6 @@
 611timebet.com
 611us.com
 611xzdda.cyou
-6120009538-prawnicy.storage.googleapis.com
 61201b83.voag.cn
 612050612050612050612050612050612050-dot-onk89909.wn.r.appspot.com
 61218v.com
@@ -38949,7 +38797,6 @@
 614.155.myftpupload.com
 61406.cc
 614110.xyz
-6141618389-prawnicy.storage.googleapis.com
 61427.xyz
 61439.xyz
 61451.xyz
@@ -38963,9 +38810,7 @@
 614e80210bbc912.top
 615.z6c.belkatours-dmc.com
 6151768.com
-6151815281-prawnicy.storage.googleapis.com
 6151946.xyz
-6151968234-prawnicy.storage.googleapis.com
 61522.cc
 615284.xyz
 6152847.xyz
@@ -39076,7 +38921,6 @@
 6191.ddns.net
 6191ffe5.satgrjtxcvdv.org.cn
 6191yfd05j.bond
-6192061962-prawnicy.storage.googleapis.com
 61927j.com
 6194752.xyz
 61948.id
@@ -39311,7 +39155,6 @@
 6251.eu.cc
 6251247e.kjd4-li3yd.cn
 625203.com
-6252407023-prawnicy.storage.googleapis.com
 62526839.com
 625327.selcdn.ru
 62534.click
@@ -39403,7 +39246,6 @@
 629132.blog
 629184.xyz
 6292052736o-hp.000webhostapp.com
-6292424743-prawnicy.storage.googleapis.com
 62927.cc
 629364.cc
 6293677291mruwmedawdia.my.id
@@ -39497,7 +39339,6 @@
 63111pj.com
 63117j.com
 6312211422245222224552245592.xyz
-6312572844-prawnicy.storage.googleapis.com
 63127j.com
 63128063.webku.buzz
 6314ffba00ed39311bd43616--celadon-melba-c5b19f.netlify.app
@@ -39635,11 +39476,8 @@
 6371.us
 63716e78f9a8caf.top
 63719.vip
-6371975006-doradztwo.storage.googleapis.com
-6371995368-prawnicy.storage.googleapis.com
 63719v.com
 6371ff0391423.site123.me
-6372023779-prawnicy.storage.googleapis.com
 6372365.com
 63737.lol
 63738.vu
@@ -39666,9 +39504,6 @@
 638125343f0ba6752219212f--reliable-shortbread-2f88ef.netlify.app
 6381292189f6417959e8eff5--luxury-tulumba-22cc0b.netlify.app
 638129aad901c56f4413888a--statuesque-blini-3e01a0.netlify.app
-6381671012-prawnicy.storage.googleapis.com
-6381763435-prawnicy.storage.googleapis.com
-6381846983-prawnicy.storage.googleapis.com
 6381863365.com
 638264.duckdns.org
 6382643.weebly.com
@@ -39691,8 +39526,6 @@
 6390cee93af8c54ad7bfaca9--delicate-sopapillas-a26247.netlify.app
 63911303b0b0fa21f8f045d7--frolicking-eclair-8bb40d.netlify.app
 6391827.xyz
-6391872545-prawnicy.storage.googleapis.com
-6391902453-prawnicy.storage.googleapis.com
 63920da1.satgrjtxcvdv.org.cn
 63928v.com
 63943.top
@@ -39822,10 +39655,6 @@
 641d189dbc3b73315b5db76f0759566b-dot-gle9392420309493993.rj.r.appspot.com
 642-wells-acceweb-auth.click
 6422d7ea1c5a9fa95345f7917451ce4b.com
-6423109500-doradztwo.storage.googleapis.com
-6423109500-firmy.storage.googleapis.com
-6423109500-prawnicy.storage.googleapis.com
-6423109500-telefony.storage.googleapis.com
 64274.ml
 64282386.virtualagro.ro
 64289385.okjhvcfgh5.org.cn
@@ -39872,7 +39701,6 @@
 6441056b613c32a9.jabbnhyr1.duckdns.org
 6441056b613c32a9.jaertgw.duckdns.org
 6441056b613c32a9.nwerfas.duckdns.org
-6441381810-prawnicy.storage.googleapis.com
 6441bet9.com
 6441vip3.com
 64429be0473b090084e5ac83--stellar-cucurucho-ec5a57.netlify.app
@@ -39890,7 +39718,6 @@
 64515506.awi.za.com
 6451924157881055761.eu-gb.cf.appdomain.cloud
 6452124321208.work.gd
-6452558117-prawnicy.storage.googleapis.com
 64527d124ceffe29d6cf0468--bejewelled-melba-6e8a14.netlify.app
 64528.com
 6452grubwhatsapp.ddns.net
@@ -40135,7 +39962,6 @@
 651c4138-96f4e-90104-9167-81s7t28d91b4-671c6hj.com
 651d5bf8d1ace.site123.me
 6520k0oq.yachts
-6521629979-prawnicy.storage.googleapis.com
 65222pj.com
 652306.selcdn.ru
 65235.xyz
@@ -40263,7 +40089,6 @@
 6550802823.com
 6550n.com
 6551641545744.hyperphp.com
-6551794246-prawnicy.storage.googleapis.com
 65528.vip
 6553060445462876.us-south.cf.appdomain.cloud
 65533935accc88f9e8cd60a1389320c7-dot-gle9392420309493993.rj.r.appspot.com
@@ -40288,7 +40113,6 @@
 65602.xyz
 656115.selcdn.ru
 656141414142.hyperphp.com
-6562254967-prawnicy.storage.googleapis.com
 6562325.cfd
 6562623.cfd
 656276-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
@@ -40319,7 +40143,6 @@
 656eff59df.mywebsites360.com
 657.fxjkd.es
 6570086.remaxcapitals.com
-6570615902-prawnicy.storage.googleapis.com
 65711cp.cc
 6571c4aa.liftmyresume.com
 65721463707930825.pages.dev
@@ -40327,8 +40150,6 @@
 657226703365.com
 657234.com
 65724766hd.com
-6572591212-prawnicy.storage.googleapis.com
-6572894473-prawnicy.storage.googleapis.com
 65730fc78f8f.info
 6573775.weebly.com
 65744.76454.repl.co
@@ -40353,7 +40174,6 @@
 65805d9ba2cd9.site123.me
 65807.top
 6581-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
-6581959769-prawnicy.storage.googleapis.com
 6581bae28fe815292095a1da--stupendous-gnome-0b3f5f.netlify.app
 6582a1afcac015ca.com
 65832j.com
@@ -40663,7 +40483,6 @@
 66527.cc
 66527.top
 66527v.com
-6652869514-prawnicy.storage.googleapis.com
 665346b7f9308b72f04604f6--unrivaled-conkies-f2f5b1.netlify.app
 66543514.virtualagro.ro
 6654514154154451.hyperphp.com
@@ -41206,17 +41025,7 @@
 674win.win
 675.alan.solaini.tkaa.us
 67500.xyz
-6751262620-prawnicy.storage.googleapis.com
-6751304749-prawnicy.storage.googleapis.com
 67513v.com
-6751599118-rejestr.storage.googleapis.com
-6751745471-doradztwo.storage.googleapis.com
-6751745471-firmy.storage.googleapis.com
-6751745471-prawnicy.storage.googleapis.com
-6751745471-rejestr.storage.googleapis.com
-6751761151-prawnicy.storage.googleapis.com
-6751764238-prawnicy.storage.googleapis.com
-6751784235-prawnicy.storage.googleapis.com
 6752365.com
 67523815387624789356926.web.id
 675260758508965.uel-geq-ndk.xyxn.net
@@ -41246,25 +41055,10 @@
 675win.cc
 675yhgrt.gb.net
 67612v.com
-6761313129-prawnicy.storage.googleapis.com
 67614410oa.duckdns.org
-6761641394-prawnicy.storage.googleapis.com
-6761717329-prawnicy.storage.googleapis.com
 67621j.com
-6762262463-prawnicy.storage.googleapis.com
-6762330791-doradztwo.storage.googleapis.com
-6762330791-firmy.storage.googleapis.com
-6762330791-prawnicy.storage.googleapis.com
-6762330791-rejestr.storage.googleapis.com
-6762330791-telefony.storage.googleapis.com
-6762338887-prawnicy.storage.googleapis.com
-6762385705-doradztwo.storage.googleapis.com
-6762385705-prawnicy.storage.googleapis.com
-6762385705-rejestr.storage.googleapis.com
-6762512641-prawnicy.storage.googleapis.com
 67626.cfd
 67626.xyz
-6762627657-prawnicy.storage.googleapis.com
 67628j.com
 6762bde964efce21.com
 6763816.xyz
@@ -41292,33 +41086,15 @@
 67700.xyz
 67704e.com
 6771.duckdns.org
-6771084038-prawnicy.storage.googleapis.com
 67712.simplo7.net
 67712.xyz
 677137.org
 677137.shop
 677139.com
 677141.com
-6771429253-prawnicy.storage.googleapis.com
 67716.xyz
 6771da0546bef491d8efef766cadacee.store
 6772.091.bayi1453osmanli.com
-6772222301-doradztwo.storage.googleapis.com
-6772222301-firmy.storage.googleapis.com
-6772222301-prawnicy.storage.googleapis.com
-6772270547-doradztwo.storage.googleapis.com
-6772270547-firmy.storage.googleapis.com
-6772270547-prawnicy.storage.googleapis.com
-6772270547-rejestr.storage.googleapis.com
-6772270547-telefony.storage.googleapis.com
-6772301319-doradztwo.storage.googleapis.com
-6772301319-prawnicy.storage.googleapis.com
-6772441322-prawnicy.storage.googleapis.com
-6772465676-prawnicy.storage.googleapis.com
-6772481451-doradztwo.storage.googleapis.com
-6772481451-prawnicy.storage.googleapis.com
-6772511258-prawnicy.storage.googleapis.com
-6772514073-prawnicy.storage.googleapis.com
 67728j.com
 67729.xyz
 6773345577.xyz
@@ -41352,11 +41128,7 @@
 678133.com
 6781499.com
 6782.info
-6782025430-prawnicy.storage.googleapis.com
 678223193006774-dot-ifile-document.appspot.com
-6783113001-doradztwo.storage.googleapis.com
-6783113001-prawnicy.storage.googleapis.com
-6783194258-prawnicy.storage.googleapis.com
 678350.com
 6783656.com
 678460.com
@@ -41409,10 +41181,8 @@
 67903ec96c4073a5943213b9--lustrous-sherbet-afcaca.netlify.app
 679043.weebly.com
 679206067b9096b54a2fc452ebe8423f0b.pages.dev
-6792974145-prawnicy.storage.googleapis.com
 67931v.com
 67932.xyz
-6793275604-prawnicy.storage.googleapis.com
 679341-coinbase.com
 679474ef46501c4ba80f8423556e6ebd.serveo.net
 67958bae0f7c6112ee630d88--genuine-dusk-8255ed.netlify.app
@@ -41549,8 +41319,6 @@
 680wgh.qwo231sdx.club
 68109f1419f1363c053e5282--regal-dodol-ac2577.netlify.app
 681200.selcdn.ru
-6812103650-prawnicy.storage.googleapis.com
-6812104201-prawnicy.storage.googleapis.com
 68127.my
 68128804a6734427b4d22afe--elaborate-hummingbird-cc8ffa.netlify.app
 68133001.com
@@ -41570,11 +41338,7 @@
 681f1ae6ee86c8ac180f96a4--cheery-pudding-68677e.netlify.app
 6820062.xyz
 682112.com
-6821620008-prawnicy.storage.googleapis.com
-6821719103-prawnicy.storage.googleapis.com
 682174.xyz
-6821781289-prawnicy.storage.googleapis.com
-6821790472-prawnicy.storage.googleapis.com
 682220.com
 6823-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 6823.n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
@@ -41648,13 +41412,6 @@
 6840h.r.ah.d.sendibm4.com
 6841750.xyz
 684205.xyz
-6842261046-biura.storage.googleapis.com
-6842441133-biura.storage.googleapis.com
-6842441133-doradztwo.storage.googleapis.com
-6842441133-firmy.storage.googleapis.com
-6842441133-prawnicy.storage.googleapis.com
-6842441133-rejestr.storage.googleapis.com
-6842441133-telefony.storage.googleapis.com
 6842903.xyz
 6842b6c6e880b.site123.me
 6843092.xyz
@@ -41678,8 +41435,6 @@
 6850a.com
 6851customr.com
 6852134-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
-6852324854-prawnicy.storage.googleapis.com
-6852341108-prawnicy.storage.googleapis.com
 68535177025231896363961.jamb2022.co
 68536.org
 68555.essentialcuriosity.com
@@ -41702,10 +41457,6 @@
 686.efuserassets.com
 686133.gu.cc
 68613cd47db0da5bfa50f0b6d9a0d385-dot-spow3039.df.r.appspot.com
-6861693947-doradztwo.storage.googleapis.com
-6861693947-firmy.storage.googleapis.com
-6861693947-prawnicy.storage.googleapis.com
-6861693947-rejestr.storage.googleapis.com
 6861cd9b.vhef.cn
 68639229.com
 68645454545754.hyperphp.com
@@ -41772,11 +41523,6 @@
 68806e7a33a37709078e6273--harmonious-marzipan-1f4bf9.netlify.app
 688079940d95e4299dd9f4c8--fascinating-clafoutis-f7e803.netlify.app
 68808.cfd
-6881221536-doradztwo.storage.googleapis.com
-6881221536-firmy.storage.googleapis.com
-6881221536-oferty.storage.googleapis.com
-6881221536-prawnicy.storage.googleapis.com
-6881221536-rejestr.storage.googleapis.com
 6881365.com
 688159amyl.com
 688159hd.com
@@ -41968,11 +41714,6 @@
 690bet55.com
 691223-cb.com
 691223-coinbase.com
-6912325284-doradztwo.storage.googleapis.com
-6912325284-prawnicy.storage.googleapis.com
-6912395706-prawnicy.storage.googleapis.com
-6912535722-prawnicy.storage.googleapis.com
-6912544046-prawnicy.storage.googleapis.com
 691275.academy
 691395118.top
 69173j.com
@@ -43667,7 +43408,6 @@
 711ys.top
 71211.xyz
 71212.xyz
-7121211343-prawnicy.storage.googleapis.com
 71215.xyz
 71217.xyz
 71222pj.com
@@ -43714,7 +43454,6 @@
 713vvhs.sbs
 714.is
 71407.cc
-7141904836-prawnicy.storage.googleapis.com
 714242.com
 7142a6dd.zimbraserviceupdate.pages.dev
 71438206.xyz
@@ -44038,7 +43777,6 @@
 72821644.com
 72825google.com
 72826google.com
-7282709700-prawnicy.storage.googleapis.com
 728302kraken.com
 72830google.com
 728342823.com
@@ -44203,7 +43941,6 @@
 733gmail.com
 733yd.com
 73419ce2-46bc-4af4-a644-6313819e544a.usrfiles.com
-7343227267-prawnicy.storage.googleapis.com
 73449872---61652.com
 73464.xyz
 734734.discoveringreligion.net
@@ -44216,10 +43953,6 @@
 734win.cc
 73508.cfd
 73515v.com
-7352232859-prawnicy.storage.googleapis.com
-7352593439-prawnicy.storage.googleapis.com
-7352624565-prawnicy.storage.googleapis.com
-7352886779-prawnicy.storage.googleapis.com
 735381-coinbase.com
 735516coinbase.com
 735611efe07f20ad.com
@@ -44241,7 +43974,6 @@
 736015keepaccount553gss-davdbjdinci-dgbd78.netlify.app
 7360941234960790399191467.hanefra7bikiemta.com
 73611udhe123.weebly.com
-7361726785-prawnicy.storage.googleapis.com
 7361f5f707f6bb2b.com
 7362028103.digiduffers.com
 736218687342536540.weebly.com
@@ -44307,8 +44039,6 @@
 7371406b4c9cf64a.top
 73718fcc95.nxcli.io
 73719.xyz
-7372144555-prawnicy.storage.googleapis.com
-7372235246-prawnicy.storage.googleapis.com
 73725722.domohost.com
 73726.xyz
 73727coinbase.com
@@ -44338,13 +44068,7 @@
 73805.bar
 7381480-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 73816v.com
-7381831002-prawnicy.storage.googleapis.com
 738199.click
-7382031522-prawnicy.storage.googleapis.com
-7382084518-prawnicy.storage.googleapis.com
-7382093138-prawnicy.storage.googleapis.com
-7382106622-prawnicy.storage.googleapis.com
-7382115928-prawnicy.storage.googleapis.com
 73826.cfd
 738294.xyz
 73856.xyz
@@ -44363,7 +44087,6 @@
 738lapwkbdnjd.ga
 738ne9dt.click
 738vjijegloopmglobald833bkcmue3778ewebprokl3e.weebly.com
-7390005226-doradztwo.storage.googleapis.com
 739055f0c345.buzz
 73906d.com
 7391673abe686add.com
@@ -44375,18 +44098,7 @@
 739282877584171843.weebly.com
 7392873login.weebly.com
 7392d28f.n61gft.shop
-7393438428-prawnicy.storage.googleapis.com
-7393710830-doradztwo.storage.googleapis.com
-7393710830-firmy.storage.googleapis.com
-7393710830-miejsca.storage.googleapis.com
-7393710830-prawnicy.storage.googleapis.com
-7393710830-rejestr.storage.googleapis.com
 7393879.ogem.sa.com
-7393974552-doradztwo.storage.googleapis.com
-7393974552-firmy.storage.googleapis.com
-7393974552-prawnicy.storage.googleapis.com
-7393974552-rejestr.storage.googleapis.com
-7393986638-prawnicy.storage.googleapis.com
 739399.com
 73941242932823.com
 7395a25c049b2a28.com
@@ -44483,7 +44195,6 @@
 740f37f7.liftmyresume.com
 741130.xyz
 7411311.com
-7412045659-prawnicy.storage.googleapis.com
 741230.cc
 741236.com
 741285.xyz
@@ -44510,7 +44221,6 @@
 74206.me
 742085.xyz
 7421lorianne.wixstudio.io
-7422045141-prawnicy.storage.googleapis.com
 74228.xyz
 74235.vip
 742356.cc
@@ -44636,7 +44346,6 @@
 748ioswin11i-sbaindex23-yahoouserid02.netlify.app
 748win.cc
 74902295.xyz
-7492039973-doradztwo.storage.googleapis.com
 749295-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 749322.click
 7493703.remaxcapitals.com
@@ -44711,7 +44420,6 @@
 751055.com
 751119.com
 75115431-2-20180529004054.webstarterz.com
-7511692907-prawnicy.storage.googleapis.com
 7512.cz
 751231.cc
 75156cf8.htengsc.com
@@ -44769,7 +44477,6 @@
 7541597.remaxcapitals.com
 75418t85.serv00.net
 75422.cc
-7542679233-prawnicy.storage.googleapis.com
 754306.selcdn.ru
 754332login.weebly.com
 754345657693.weebly.com
@@ -45249,10 +44956,6 @@
 767klopi0.z1.web.core.windows.net
 767login.weebly.com
 76810.xyz
-7681774863-doradztwo.storage.googleapis.com
-7681774863-firmy.storage.googleapis.com
-7681774863-prawnicy.storage.googleapis.com
-7681774863-rejestr.storage.googleapis.com
 76821v.com
 7682392834help7364279.org
 768249397.weebly.com
@@ -45391,7 +45094,6 @@
 77103de.info-commerz.com
 771199j.com
 77125j.com
-7712781144-doradztwo.storage.googleapis.com
 77128.com
 771283coinbase.com
 771305.xyz
@@ -45411,7 +45113,6 @@
 77209.cc
 772191289479d78f.com
 7721a0.cn
-7722292464-prawnicy.storage.googleapis.com
 772266.cc
 772266c.com
 772288c.com
@@ -45434,7 +45135,6 @@
 77315.xyz
 7731cc.com
 77321365.com
-7732469473-prawnicy.storage.googleapis.com
 7732vns.com
 773324.com
 773388j.com
@@ -46039,7 +45739,6 @@
 78912302.xyz
 789156.xyz
 7891697b-d282-46ce-abeb-daad455eb83a-00-2j5m0qio25qfn.kirk.replit.dev
-7891736745-prawnicy.storage.googleapis.com
 789230.live
 789230.space
 789230.vip
@@ -46324,8 +46023,6 @@
 791834e6-44ca-45b0-9230-b25122e46d9c.id.repl.co
 791zo98.garden
 7921605.xyz
-7922037564-prawnicy.storage.googleapis.com
-7922199315-prawnicy.storage.googleapis.com
 792242debd5b6.yolasite.com
 792307.southpawpuppies.com
 792354.tidewaterchapel.com
@@ -46343,8 +46040,6 @@
 7930998.com
 7931187365.com
 7931234.com
-7931591024-doradztwo.storage.googleapis.com
-7931591024-prawnicy.storage.googleapis.com
 7931640.xyz
 7932krishraninga.github.io
 7933083-9366350-dot-bles05.wn.r.appspot.com
@@ -46382,7 +46077,6 @@
 795681e3-ccec-4828-9b84-62205f2a31d3.id.repl.co
 79592.cc
 79616v.com
-7962515780-prawnicy.storage.googleapis.com
 79625j.com
 796495292.xyz
 79661.app
@@ -46396,8 +46090,6 @@
 796ij.top
 797016912939021-dot-b2n4y7h.uc.r.appspot.com
 797110.cfd
-7971614317-prawnicy.storage.googleapis.com
-7972023707-prawnicy.storage.googleapis.com
 7972709c0f7836.xyz
 7973-my.sharepoint.cn
 79732554.rest
@@ -48279,22 +47971,11 @@
 812win.cc
 813.bingo
 8130.team
-8131137229-biura.storage.googleapis.com
-8131137229-doradztwo.storage.googleapis.com
-8131137229-firmy.storage.googleapis.com
-8131137229-miejsca.storage.googleapis.com
-8131137229-prawnicy.storage.googleapis.com
-8131137229-rejestr.storage.googleapis.com
-8131137229-telefony.storage.googleapis.com
 81313.uk
 81316.cc
-8131613138-prawnicy.storage.googleapis.com
 81319.cc
 81323j.com
 813335.com
-8133600795-prawnicy.storage.googleapis.com
-8133787747-prawnicy.storage.googleapis.com
-8133838479-prawnicy.storage.googleapis.com
 81345606.voag.cn
 8134683.com
 813482823.com
@@ -48408,7 +48089,6 @@
 818.13l35.top
 818.wx2023.top
 8181.online
-8181485079-prawnicy.storage.googleapis.com
 81818120323232.cloud
 81818ll.com
 81831v.com
@@ -48615,7 +48295,6 @@
 82713536365.com
 82716742.virtualagro.ro
 8272.bar
-8272171760-prawnicy.storage.googleapis.com
 82728.shop
 827281-fc4b.palmidhis.workers.dev
 82729.my
@@ -48639,7 +48318,6 @@
 827cipykvcxxdi1gfkk6ebb.qwo231sdx.club
 827win.cc
 8280vip.com
-8281400409-prawnicy.storage.googleapis.com
 82819v.com
 828263.vip
 82826873.000webhostapp.com
@@ -49021,7 +48699,6 @@
 84505249-39a1-4e74-8f85-a3eb8463fb37.usrfiles.com
 8450596707.l9j1lsbhaw8nuelc5ywe.indiomuerto.cl
 8451692.xyz
-8451899018-prawnicy.storage.googleapis.com
 8452107.xyz
 8452345.com
 84528.xyz
@@ -49103,7 +48780,6 @@
 8490ca6878229f.xyz
 84913240098-reviewpage.pages.dev
 84913428-reviewpage.pages.dev
-8491517833-prawnicy.storage.googleapis.com
 8491625.xyz
 84918498-reviewpage.pages.dev
 84918e0912f8-reviewpage.pages.dev
@@ -49202,12 +48878,6 @@
 85219.cfd
 85221j.com
 852229979043039984840232474925377867.hanefra7bikiemta.com
-8522399666-doradztwo.storage.googleapis.com
-8522399666-firmy.storage.googleapis.com
-8522399666-prawnicy.storage.googleapis.com
-8522399666-rejestr.storage.googleapis.com
-8522399666-telefony.storage.googleapis.com
-8522573785-prawnicy.storage.googleapis.com
 85227.duckdns.org
 852319-ndax.com
 85241eee94edf3.xyz
@@ -49476,11 +49146,6 @@
 862099.com
 8620qq.com
 8620tt.com
-8621581227-prawnicy.storage.googleapis.com
-8621597056-doradztwo.storage.googleapis.com
-8621597056-firmy.storage.googleapis.com
-8621597056-prawnicy.storage.googleapis.com
-8621597056-rejestr.storage.googleapis.com
 862166aktualizacja.mail-all.cfd
 86219c.com
 86219v.com
@@ -49561,7 +49226,6 @@
 8651142739rupesh-bot.github.io
 8651234.com
 865198365812651858.netlify.app
-8652539924-prawnicy.storage.googleapis.com
 86535j.com
 865363737535.click
 8653t.com
@@ -49618,8 +49282,6 @@
 867bet.com.br
 867gd2d3iffcx-h0rmyy29-ocean741.4everland.app
 868076165tyj.com
-8681730748-prawnicy.storage.googleapis.com
-8681983308-prawnicy.storage.googleapis.com
 8681db905eb0.info
 868429kraken.com
 868473849687484959696947.z19.web.core.windows.net
@@ -49644,8 +49306,6 @@
 8691.giantplus.xyz
 869124124.xyz
 86913.me
-8691808802-prawnicy.storage.googleapis.com
-8691917201-prawnicy.storage.googleapis.com
 86928v.com
 8693.us-south.cf.appdomain.cloud
 86939313.realiti.cfd
@@ -49725,7 +49385,6 @@
 871122.vip
 871160.shop
 871166.vip
-8711700575-prawnicy.storage.googleapis.com
 871174-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 87117v.com
 8712t.com
@@ -49939,9 +49598,6 @@
 8731960.xyz
 8731t.com
 873212-0-kraken.com
-8732875564-prawnicy.storage.googleapis.com
-8732950194-prawnicy.storage.googleapis.com
-8732970877-prawnicy.storage.googleapis.com
 87334.xyz
 8733922.icu
 8734510.xyz
@@ -50157,7 +49813,6 @@
 8760engineering.com
 87622v.com
 876231-coinbase.com
-8762412461-prawnicy.storage.googleapis.com
 87625727386473265473.blogspot.com
 87625v.com
 87627v.com
@@ -50258,10 +49913,8 @@
 878fa.com
 879042.cfd
 8790v.com
-8791011894-prawnicy.storage.googleapis.com
 879132473212143.casa
 8791a4d4f1cfe176.com
-8792504937-prawnicy.storage.googleapis.com
 8792ce67-fa21-49db-9498-88655d74276b.id.repl.co
 87936459a746.xyz
 8794188a-0327-428a-926c-c6b089b6d9a6.id.repl.co
@@ -50378,7 +50031,6 @@
 880bet.cc
 880bet.com.br
 88103.shop
-8811442641-prawnicy.storage.googleapis.com
 8811701.com
 8811713.com
 8811hhh.com
@@ -50399,16 +50051,11 @@
 881bet24.com
 881c14a76c11198e.com
 881d52dd1d00954d.com
-8820010728-prawnicy.storage.googleapis.com
 88210002.com
-8821255308-prawnicy.storage.googleapis.com
 882126882126.com
 88214352.com
-8821979963-prawnicy.storage.googleapis.com
 8821vv.cc
 882201.com
-8822082181-prawnicy.storage.googleapis.com
-8822103575-prawnicy.storage.googleapis.com
 8822kkkk.com
 882344432432.com
 88234673.cfd
@@ -50490,7 +50137,6 @@
 88407.xyz
 88413.xyz
 88418.xyz
-8842201358-prawnicy.storage.googleapis.com
 88433.xyz
 88438.xyz
 88440.xyz
@@ -50557,20 +50203,9 @@
 885l.avtaohua-l3136.cc
 886.tynted.co
 88600100.com
-8860025765-prawnicy.storage.googleapis.com
 8860f24e7119.top
 8860f24e7119.xyz
-8862512280-prawnicy.storage.googleapis.com
 88625v.com
-8862768766-doradztwo.storage.googleapis.com
-8862768766-firmy.storage.googleapis.com
-8862768766-miejsca.storage.googleapis.com
-8862768766-prawnicy.storage.googleapis.com
-8862768766-telefony.storage.googleapis.com
-8862784759-prawnicy.storage.googleapis.com
-8862827919-prawnicy.storage.googleapis.com
-8862956835-prawnicy.storage.googleapis.com
-8862998727-prawnicy.storage.googleapis.com
 8863.hair
 8863287365.com
 88638v.com
@@ -50618,7 +50253,6 @@
 88708n.com
 88708t.com
 88708uu.com
-8871683495-prawnicy.storage.googleapis.com
 887221.com
 88724g.com
 887256.com
@@ -50677,7 +50311,6 @@
 888.nos011.com
 888.v2rayhujiawei.workers.dev
 888123aa.com
-8881672671-prawnicy.storage.googleapis.com
 888168365.com
 8881999i.com
 8881999y.com
@@ -50687,11 +50320,6 @@
 888235.cc
 888235j.com
 8882361652.com
-8882855971-prawnicy.storage.googleapis.com
-8883105605-prawnicy.storage.googleapis.com
-8883141920-doradztwo.storage.googleapis.com
-8883141920-firmy.storage.googleapis.com
-8883141920-prawnicy.storage.googleapis.com
 888317.xyz
 888321365.com
 88832qp.com
@@ -51202,10 +50830,6 @@
 890frinkin.duckdns.org
 891031-coinbase.com
 89111c.com
-8911600128-doradztwo.storage.googleapis.com
-8911600128-firmy.storage.googleapis.com
-8911600128-prawnicy.storage.googleapis.com
-8911600128-rejestr.storage.googleapis.com
 89119v.com
 891200-outlook.com
 89121v.com
@@ -51268,15 +50892,7 @@
 893b8aaefb7a1866.com
 89402333.weebly.com
 8941e2dcedda71ce.com
-8942441168-prawnicy.storage.googleapis.com
-8942736627-prawnicy.storage.googleapis.com
-8942737822-biura.storage.googleapis.com
-8942737822-doradztwo.storage.googleapis.com
-8942737822-prawnicy.storage.googleapis.com
-8942737822-rejestr.storage.googleapis.com
 8942763.xyz
-8942861203-prawnicy.storage.googleapis.com
-8942976283-prawnicy.storage.googleapis.com
 8943678.nl
 894378937794388945983.s3.amazonaws.com
 89438734898939-secondary.z13.web.core.windows.net
@@ -51346,7 +50962,6 @@
 89600.eu.cc
 896116.com
 89614.xyz
-8961417159-prawnicy.storage.googleapis.com
 896193---bet035.com
 8961f3e277384064.com
 896240.xyz
@@ -51375,11 +50990,7 @@
 89712197bc394f5c.com
 897128-coinbase.com
 897128.com
-8971692080-prawnicy.storage.googleapis.com
-8971696511-prawnicy.storage.googleapis.com
 897186-coinbase.com
-8971860005-prawnicy.storage.googleapis.com
-8971884997-prawnicy.storage.googleapis.com
 89718v.com
 89721.click
 897210987300-295709328074983.com
@@ -51435,18 +51046,7 @@
 898s17.obihiro-mensesthe.com
 89902606515525985837879.jamb2022.co
 899100.xyz
-8991213898-doradztwo.storage.googleapis.com
-8991213898-prawnicy.storage.googleapis.com
 899196412.xyz
-8992214210-doradztwo.storage.googleapis.com
-8992237636-prawnicy.storage.googleapis.com
-8992436063-rejestr.storage.googleapis.com
-8992548939-prawnicy.storage.googleapis.com
-8992624095-prawnicy.storage.googleapis.com
-8992717980-prawnicy.storage.googleapis.com
-8992909857-prawnicy.storage.googleapis.com
-8992936038-prawnicy.storage.googleapis.com
-8992974300-prawnicy.storage.googleapis.com
 89939383.weebly.com
 899531.icu
 8996103-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
@@ -53636,7 +53236,6 @@
 91115j.com
 91118040.com
 9111838.cn
-9111966466-doradztwo.storage.googleapis.com
 9111jd.com
 91121.ml
 9112346655463488-911.000webhostapp.com
@@ -54047,7 +53646,6 @@
 922282.com
 92228t.com
 92229j.com
-9223064929-prawnicy.storage.googleapis.com
 922365.xyz
 92244.sbs
 922475.blog
@@ -54183,7 +53781,6 @@
 927qk.cn
 928-att-310.weeblysite.com
 92811v.com
-9282005414-prawnicy.storage.googleapis.com
 928202020.onthewifi.com
 92824.net
 92825v.com
@@ -54207,12 +53804,6 @@
 928lqifh4o33oue8iix.qwo231sdx.club
 928xpj.com
 92906c95-1e29-4db4-897f-668a6792e2cc.e1-eu-west-cdp.choreoapps.dev
-9291014499-doradztwo.storage.googleapis.com
-9291014499-firmy.storage.googleapis.com
-9291014499-miejsca.storage.googleapis.com
-9291014499-prawnicy.storage.googleapis.com
-9291014499-rejestr.storage.googleapis.com
-9291014499-telefony.storage.googleapis.com
 9291588.com
 92920casobuzon2828.vercel.app
 9292540.com
@@ -54429,11 +54020,7 @@
 9370589-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 9371119f5da13b.xyz
 9371119f5da13b1.top
-9372293598-doradztwo.storage.googleapis.com
-9372293598-firmy.storage.googleapis.com
-9372293598-prawnicy.storage.googleapis.com
 937236-ticket.com
-9372554811-oferty.storage.googleapis.com
 93735144.weebly.com
 9374.ee
 93741a23ba1e914c.com
@@ -54633,16 +54220,7 @@
 945123-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 945159.com
 945177698f0e38b29bce2c9afc3b3795-dot-dbenitonline.ey.r.appspot.com
-9451975926-prawnicy.storage.googleapis.com
-9452026913-prawnicy.storage.googleapis.com
-9452029780-prawnicy.storage.googleapis.com
 9452076915679796944736556.quintaouteiro.pt
-9452179284-doradztwo.storage.googleapis.com
-9452179284-prawnicy.storage.googleapis.com
-9452179284-rejestr.storage.googleapis.com
-9452221371-prawnicy.storage.googleapis.com
-9452275065-prawnicy.storage.googleapis.com
-9452281870-prawnicy.storage.googleapis.com
 945336.cfd
 945380703365.com
 9453b52z9j.top
@@ -54711,7 +54289,6 @@
 9490w89439238945823983298.azurefd.net
 949111-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 949185.xyz
-9492080468-prawnicy.storage.googleapis.com
 94922.ml
 949329a220e4.ngrok.io
 94940664.com
@@ -54908,13 +54485,7 @@
 956155.cc
 95616v.com
 95617v.com
-9562074563-prawnicy.storage.googleapis.com
 95620814.xyz
-9562130209-miejsca.storage.googleapis.com
-9562130209-oferty.storage.googleapis.com
-9562248514-prawnicy.storage.googleapis.com
-9562306128-prawnicy.storage.googleapis.com
-9562318249-prawnicy.storage.googleapis.com
 9562843.xyz
 956423.eu.cc
 95647c42-2e19-4e33-bdc4-33c915402aa7.usrfiles.com
@@ -54981,14 +54552,7 @@
 95897.my
 958cbdda.sieujnx.cloud
 958tv.com
-9591127842-prawnicy.storage.googleapis.com
-9591221541-prawnicy.storage.googleapis.com
-9591288663-prawnicy.storage.googleapis.com
-9591421725-prawnicy.storage.googleapis.com
 95914649.xxx-link.biz.id
-9591721516-prawnicy.storage.googleapis.com
-9591731874-prawnicy.storage.googleapis.com
-9591910648-prawnicy.storage.googleapis.com
 95936.eu.cc
 9595329932654.click
 9595540.com
@@ -56015,7 +55579,6 @@
 990verifymaillahsydb55577543verifymaillahsydb55577543.weebly.com
 991-touring.info
 99102.xyz
-9910255032-prawnicy.storage.googleapis.com
 99111c.com
 9911hhh.com
 9912207a5a.icu
@@ -56059,9 +55622,6 @@
 992kp9k.xyz
 993.ksefilmblick.de
 993005-coinbase.com
-9930499441-prawnicy.storage.googleapis.com
-9930514301-prawnicy.storage.googleapis.com
-9930541982-prawnicy.storage.googleapis.com
 993065e9.gskjdfegwhu.shop
 9931004.000webhostapp.com
 99321365.com
@@ -137036,7 +136596,6 @@ aptekaperu.com
 aptekazywiecka.prostoznatury.pl
 aptekindo.com
 apteline.bemarket.shop
-apteline.deal-pl.shop
 apteline.ecipo.life
 apteline.hervisale.shop
 aptemporadaubatuba.com.br
@@ -406323,7 +405882,6 @@ francescamarchesi.nl
 francescamiranda.com
 francescamoroni.com
 francescanicolai.com
-francescaporfirio.shop
 francescaprivate.ru
 francescareal.ru
 francescasellshomes.com
@@ -407731,7 +407289,6 @@ freedomjackpots.com
 freedomlandscape.net
 freedomleash.com
 freedommattersmost.com
-freedommoney.vip
 freedommunitionsdirect.shop
 freedommunitionssupply.shop
 freedommushy.com
@@ -416634,7 +416191,6 @@ galabet.girismobil.one
 galabet.hemenhizligiris.vip
 galabet.icu
 galabet.me
-galabet.sorunsuz-giris.vip
 galabet.tekyeni-giris.com
 galabet1-giris.vip
 galabet1.com
@@ -416656,7 +416212,6 @@ galabetbet.com
 galabetbilgi.xyz
 galabetbonuslari.com
 galabetbonuss.com
-galabetcasiadresleri.vip
 galabetcasino.info
 galabetdeneme.com
 galabetfreebet.com
@@ -418743,7 +418298,6 @@ ganamax.monster
 ganapathibhandarkar.com
 ganapc.icu
 ganar-viendo.com
-ganar2026sp.vip
 ganas-33.com
 ganas43.cam
 ganas4d.cam
@@ -431484,9 +431038,7 @@ giris-ziraatmobile.online
 giris.galabet-1068-resmi.vip
 giris.galabet1056resmi.vip
 giris.galabet1063resmi.com
-giris.galabet1063resmilinkim.vip
 giris.girisinisendeyap.click
-giris.padisahhbetresmi.vip
 giris.qnb-fina.xyz
 giris1-tipobet365.com
 giris3-casinofast.icu
@@ -435663,7 +435215,6 @@ go-chicken-win.xyz
 go-citien.duckdns.org
 go-click.weeblysite.com
 go-currencycloud.com
-go-deliverys-temperoesabor.shop
 go-doc.ru
 go-easyweb.com
 go-entrezor-io-start.pages.dev
@@ -438128,7 +437679,6 @@ good-tomato-bg0unkoo-dptp2r0g3ef8.edgeone.dev
 good-tournaments-271046.framer.app
 good-vigorous-saffron.glitch.me
 good.bounceme.net
-good.coinbaseinv.vip
 good.thecheesecakeefactory.com
 good12345.tripod.com
 good321.top
@@ -442253,7 +441803,6 @@ gov.emocaptcha.us
 gov.fgbhjkyrv.bond
 gov.fgbsiokh-uk.icu
 gov.financial-assist.org
-gov.fine-parking.shop
 gov.fthrdyhah-uk.qpon
 gov.govsigovsli.cyou
 gov.grant.tjads.org
@@ -454294,7 +453843,6 @@ guiadecarrosonline.com
 guiadeportales.com
 guiadesurfing.com
 guiadigitalfreeflow.vercel.app
-guiadinheirocomshopee.shop
 guiaeducacional.com.br
 guiaemfoco.com.br
 guiaemocionalonline.com
@@ -465153,7 +464701,6 @@ heatnorem.firebaseapp.com
 heatoor.com
 heatpt.com
 heatstone.tastewp.com
-heatuniversalmusiconline.shop
 heaven-19.com
 heaven-spa.com
 heaven-technology.com
@@ -520501,7 +520048,6 @@ j101i.vip
 j101j.vip
 j101k.vip
 j101n.vip
-j101o.vip
 j101p.vip
 j101t.vip
 j101u.vip
@@ -520523,7 +520069,6 @@ j105h.vip
 j105i.vip
 j105j.vip
 j105k.vip
-j105l.vip
 j105m.vip
 j105n.vip
 j105p.vip
@@ -520585,7 +520130,6 @@ j110z.vip
 j111a.vip
 j111b.vip
 j111c.vip
-j111d.vip
 j111f.vip
 j111j.vip
 j111k.vip
@@ -520656,7 +520200,6 @@ j120p8708a11wdtu7jq.peou.de
 j120u.vip
 j120w.vip
 j120x.vip
-j121h.vip
 j122c.vip
 j122f.vip
 j122g.vip
@@ -521542,7 +521085,6 @@ j51j.com
 j51j.vip
 j51k.vip
 j51l.vip
-j51m.vip
 j51n.com
 j51n.vip
 j51o.vip
@@ -521582,7 +521124,6 @@ j55y.vip
 j55z.vip
 j565656.click
 j56a.vip
-j56c.vip
 j56e.vip
 j56g.vip
 j56h.vip
@@ -521623,9 +521164,7 @@ j58g.vip
 j58h.com
 j58i.vip
 j58k.com
-j58m.vip
 j58o.com
-j58p.vip
 j58q.vip
 j58v.com
 j58w.com
@@ -521747,7 +521286,6 @@ j68r.vip
 j68s.vip
 j68v.vip
 j69q.vip
-j69t.vip
 j69u.vip
 j69vdq.duckdns.org
 j69x.vip
@@ -521895,7 +521433,6 @@ j86161a81a0b1d25f4963a1d2212c8c067.ws
 j86b.vip
 j86z7lf.xxoht18.cn
 j87n.vip
-j87r.vip
 j88.ae
 j88.claims
 j88.cm
@@ -521973,7 +521510,6 @@ j91t.vip
 j91v.vip
 j925022z.bget.ru
 j92a.vip
-j92f.vip
 j92g.vip
 j92j.vip
 j92vki2md.top
@@ -521998,7 +521534,6 @@ j98n.vip
 j98p.vip
 j98r.vip
 j98u.vip
-j98x.vip
 j98y.vip
 j99.click
 j998605.com
@@ -522009,7 +521544,6 @@ j99k.vip
 j99l.vip
 j99n.vip
 j99p.vip
-j99v.vip
 j99w.vip
 j99x.vip
 j99z.vip
@@ -541518,7 +541052,6 @@ jyrtockltqdzsrse-dot-millinium.ey.r.appspot.com
 jyrwdnqabvaomojdwjvusmpesr-dot-gleowayel400503.uc.r.appspot.com
 jys.ac.in
 jys.lol
-jys.zcpay.vip
 jys1.cjyz123.com
 jysadiw.com
 jysangle.com
@@ -603422,7 +602955,6 @@ m.by22271.com
 m.byb164.com
 m.bybtis.com
 m.bycang.com
-m.bycoinr.vip
 m.byggbussen.com
 m.byl1616.com
 m.bzhgkf.com
@@ -604167,7 +603699,6 @@ m.galabet-girisresmi.icu
 m.galabet-guncelqiris.vip
 m.galabet-orjgirisin.vip
 m.galabet-resmi1.vip
-m.galabet-resmigirisadresim.vip
 m.galabet-tr158.co
 m.galabet-tr2026.top
 m.galabet.fans
@@ -604962,15 +604493,12 @@ m.outagedetector.com
 m.p99997.com
 m.packcp.cn
 m.padisah.info
-m.padisahbet-aktifsite.vip
-m.padisahbet-br-adresleri.vip
 m.padisahbet-girisadresi.com.co
 m.padisahbet-guncel-giris1.cam
 m.padisahbet-mayisguncelgiris.vip
 m.padisahbet-original-giris.cam
 m.padisahbet.com.co
 m.padisahbetadres.live
-m.padisahbetgiris-mobi.vip
 m.padisahbetguncel-girisadresi.vip
 m.padisahbets.co
 m.padisahbetyonlen.com
@@ -615428,7 +614956,6 @@ mall.fadostore.id
 mall.ho-store.ru.com
 mall.lazmall.vip
 mall.lazuomall.top
-mall.luxustroe.vip
 mall.mywire.org
 mall.online-store2.com
 mall.shopifyfun.com
@@ -620724,7 +620251,6 @@ massidasmartsolutions.com
 massieve-deuren.be
 massigas.com
 massimobarbanera.com
-massimodutti-tk.shop
 massimofilms.art
 massimomotorhq.shop
 massimopintus.com
@@ -656058,7 +655584,6 @@ moneymavericks.co.za
 moneymedicine.com
 moneymetales.shop
 moneymindedmoms.com
-moneymm1688.shop
 moneyneversleeper.com
 moneynewstips.com
 moneynexus.biz.id
@@ -656207,7 +655732,6 @@ monika-reisenundmehr.at
 monikaolejniknowykapitekt.blogspot.com
 monikareplin.pl
 monikastogowska.pl
-monikastrobel.shop
 monikatiwari.in
 monikhakandaswamy.github.io
 monikom.com
@@ -673603,7 +673127,6 @@ n65a54.duckdns.org
 n69i.com
 n6a.pics
 n6a2w6f5.top
-n6astra.vip
 n6c77c87660e6460dede2fb885b8f75046.ws
 n6d8vyut.top
 n6e2c9xznk.shop
@@ -718314,7 +717837,6 @@ online.servicesatt.workers.dev
 online.settings.world
 online.softupdate-online.top
 online.stetsonoil.com
-online.store-apps.vip
 online.tax-usaclaim-site.com
 online.tdbnkc.com
 online.team.supportvhost117507.lowhost.ru
@@ -745615,7 +745137,6 @@ pedagiodigitalonlinebr.com
 pedagiodlgital.vercel.app
 pedagioeletronicodegitalbrasil2606.wuaze.com
 pedagioeletronicofleeflow.lovestoblog.com
-pedagiofflowbrasil.shop
 pedagionline.icu
 pedagionlinedigital.com
 pedagioodigitall.vercel.app
@@ -759909,7 +759430,6 @@ plusebrand-dp6gx06jbl9c.edgeone.dev
 plusenior.com
 plusexport.com
 plusflc02.com
-plusgirls.shop
 plusgoldsmart.live
 plusgramtool.com
 plush-toys.co.il
@@ -842492,7 +842012,6 @@ saibo11.com
 saibo12.cc
 saibo15.com
 saibo2024.cc
-saibo2506.vip
 saibo58.cc
 saiboff.cc
 saibotiyucn.com
@@ -861055,7 +860574,6 @@ shareddocumentso365cloudauthstorage.com
 shareddocxs.info
 sharedexport.b-cdn.net
 sharedfiles.info
-sharedfiles.slatestructural.com
 sharedfileview.com
 sharedfille.weebly.com
 sharedfolders.app
@@ -862381,7 +861899,6 @@ shilist-sw.kro.kr
 shiliushipinf.hl.cn
 shilpa-sahu.github.io
 shilpa260.github.io
-shilplplp.vip
 shilpy68-code.github.io
 shiluohao.com
 shimaalsharqi.github.io
@@ -878641,7 +878158,6 @@ souvikgit123.github.io
 souvikpanda18.github.io
 souwzb.sbs
 souyeapo.biz.id
-souzacambos.s3.sa
 souzaeoliveira.com.br
 souzataniya.github.io
 souzokupro.net
@@ -890570,7 +890086,6 @@ store.communityactionart.com
 store.communityartsdevs.com
 store.communityartuser.com
 store.communitybuildgame.com
-store.communitychartart.shop
 store.communitychartgame.icu
 store.communitycreatordev.com
 store.communitydevart.com
@@ -923348,7 +922863,6 @@ tikus2.ydso.xyz
 tikusslot.me
 tikvip.asia
 tikwear.shop
-tikws001.vip
 tilageam.com
 tilakacharya13.github.io
 tilakdigital.com
@@ -923954,7 +923468,6 @@ tinyfan.club
 tinyfy.cc
 tinyguest.com
 tinyhdv.com
-tinyhub.vip
 tinyjump.vercel.app
 tinykitchenespresso.com
 tinylandplay.shop
@@ -924638,7 +924151,6 @@ tk-globeshopping9.top
 tk-globestore.top
 tk-globmalls.top
 tk-google.com.cn
-tk-h5.spys1010.vip
 tk-ioksml.pics
 tk-jp-1327204163.pichk.myqcloud.com
 tk-jp.vip
@@ -929928,7 +929440,6 @@ tr.denemetrbonusuzeus.vip
 tr.extrabet-girisimiz.com
 tr.extraturkdevi.vip
 tr.findby.ai
-tr.galabet-2026turkeygiris.vip
 tr.galabet-gercek.vip
 tr.galabet-girisone.vip
 tr.galabet-guncel-girisyap2026.com
@@ -929955,7 +929466,6 @@ tr.galabett.cam
 tr.galabettresmiadres.vip
 tr.galasongirisler.vip
 tr.galebet2026guncelgiris.vip
-tr.girisgalabet1067.vip
 tr.grandpashabetgirisleri.net
 tr.madridbet-giiris-resmi.com
 tr.maxwin10.live
@@ -929971,7 +929481,6 @@ tr.padisahbet-resmigirisadresi.vip
 tr.padisahbet-tekgirisadresi.cam
 tr.padisahbetgunceladresi.icu
 tr.padisahbethizligiris.com
-tr.padisahbetler.vip
 tr.padisahbetorjinal.cam
 tr.padisahbigboss.vip
 tr.padisahresmigiris.vip
@@ -952487,7 +951996,6 @@ uspokebase.digital
 uspost.gotdns.ch
 uspost.store
 uspostagesale.com
-uspostcheckes.shop
 usposter.online
 uspostofficecareer.com
 uspostsm.com
@@ -965539,7 +965047,6 @@ vinted.7988754.lat
 vinted.81236812386541.sbs
 vinted.8203953.xyz
 vinted.82104.click
-vinted.821382.shop
 vinted.8245x129n9.top
 vinted.826546.click
 vinted.8267n263b29.top
@@ -972228,7 +971735,6 @@ vopijohuneainvestments.digital
 voputha.pro
 vopuzoonholdings.pics
 vopvn.com
-voqarg.monkeygold.shop
 voqijifevaonanalyticsco.click
 voqqyeuristic.info
 voqthobisb.top
@@ -980400,7 +979906,6 @@ web.ereadable.com
 web.fakrico.ooguy.com
 web.fwefwui.cc
 web.gaiwancha.com
-web.ghbus.com
 web.giaitrigo88.club
 web.global1training.com
 web.hash-whats-whatapp.com.cn
@@ -996729,25 +996234,10 @@ www.alcanzura-private.live
 www.alcanzuraprivate-es.com
 www.alcanzuraprivateia.com
 www.aldaniti.net
-www.aldi-uk.quoinquiet.shop
-www.aldi.daminprime.shop
-www.aldi.diffuserblend.shop
-www.aldi.drawerhub.shop
-www.aldi.flashinglightning.shop
 www.aldi.furnisdvo.shop
 www.aldi.glensstore.shop
-www.aldi.kuksawood.shop
-www.aldi.marciamart.shop
-www.aldi.minivfora.shop
-www.aldi.shadowcomet.shop
-www.aldi.vividpeacock.shop
-www.aldi.zarek-ultra.shop
 www.aldibiki.com
 www.aldidiscount.shop
-www.aldieu.pronunaglow.shop
-www.aldieu.sulmaneflare.shop
-www.aldistore.slitiluglow.shop
-www.aldistore.trelanexus.shop
 www.aldiuk.toquet.shop
 www.aldorycenvesta.com
 www.aldrevok.it
@@ -996812,7 +996302,6 @@ www.allegro.allegrolokalnie-oferty.click
 www.allegro.districtshine.cfd
 www.allegro.etnie-okazje6271392.shop
 www.allegro.hispark5.cfd
-www.allegro.id53455.shop
 www.allegro.justfur.cfd
 www.allegro.micro-47.cfd
 www.allegro.napeager.sbs
@@ -997340,7 +996829,6 @@ www.appsraslapotsa.blogspot.com
 www.appstrop.com
 www.apptrader.com
 www.appviewtechs.info
-www.apricotharborstore.shop
 www.aprilil.com
 www.aprueba-ya-credi.webcindario.com
 www.apteka-antykoncepcja.pl
@@ -997417,7 +996905,6 @@ www.asediokm.shop
 www.aselsan.pro
 www.aselsanprogrami.com
 www.asfevent.com
-www.ashesmshangcheng.shop
 www.ashwoodtimber.co.uk
 www.asia-wa.blogspot.com
 www.asianagr.spahotel.guru
@@ -999239,7 +998726,6 @@ www.chugheungjin-kr.com
 www.chutneyjacks.co.uk
 www.chvelcrypt0.it
 www.cianiarredo.it
-www.ciankunpordeliks.shop
 www.ciaoslimburn.pl
 www.cibago.com
 www.cibsiuoprolgiusa.godaddysites.com
@@ -999345,7 +998831,6 @@ www.clear-meritoldship.fr
 www.clear-ripenholdry.org
 www.clear-ripenholdry.pro
 www.clear-tallidorance.org
-www.clearancesaleeu.shop
 www.clearexirum.biz
 www.clearexirum.com
 www.clearexirum.sbs
@@ -999612,7 +999097,6 @@ www.communitysupport-processcentre-exud.vercel.app
 www.comomensagemtodososamigosdofacebook.blogspot.com
 www.compaagebench.shop
 www.compactnesthomeurnish.shop
-www.compactwoofurnishworks.shop
 www.company-nine-delta.vercel.app
 www.company.site
 www.compass-reports.com
@@ -999751,7 +999235,6 @@ www.cozda.gemez.de.codashopmlbb.moonton-zone.com
 www.cozyaviro.com
 www.cozydni.com
 www.cozyhlife.shop
-www.cozynestfdsxurniture.shop
 www.cp245391.tw1.ru
 www.cpabuild.com
 www.cpagrip.com
@@ -1000045,7 +999528,6 @@ www.daxoriensignal-ai.com
 www.dayandnightair.com
 www.daybreakyieldora.net
 www.dbanks.now.sh
-www.dbbdw.shop
 www.dbet3653.com
 www.dbjfbashf.shop
 www.dbqorojilkjihgbadhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
@@ -1000466,11 +999948,6 @@ www.downloaduj.pl
 www.downshow.net
 www.dowuri.top
 www.dpbgn43210api.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
-www.dpdlocacm.shop
-www.dpdlocahp.shop
-www.dpdlocajh.shop
-www.dpdlocajw.shop
-www.dpdparcelk.shop
 www.dpdsuivicolisschweiz.vercel.app
 www.dpochta.avito.inpost-pl-pacid27e3jks.abun.shopmusic.icanmining.ru
 www.dpq89.vercel.app
@@ -1002103,7 +1001580,6 @@ www.gotoai.us
 www.gotowka-doreki.eu
 www.gotowkowe-pozyczki.pl
 www.goudloai-signalen.pro
-www.gov-parklngf.shop
 www.govasd.top
 www.govasf.top
 www.govast.top
@@ -1002831,7 +1002307,6 @@ www.irneazf.bond
 www.ironfundalis-trade.biz
 www.irsgov.eu.cc
 www.isabelmarants.pl
-www.isabelsmarant.pl
 www.ishaimmigration.com
 www.islandmob.com
 www.isoremote.facabook.com
@@ -1002864,7 +1002339,6 @@ www.itsecurityservicesportal.online
 www.itsvy.shop
 www.ittervalqueno.com
 www.iuyfdrtyhbytvyuih.weebly.com
-www.iv24.pl
 www.ivarendoxis.sbs
 www.ivlapo-xr-platform.com
 www.ivlapo-xrplatform.com
@@ -1002882,7 +1002356,6 @@ www.iwin-bell.vercel.app
 www.iwrhw587wwwdev.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.iwrhwwww.587wwwdev.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.iyfnzgb.com
-www.izalukaj.pl
 www.j0hfihcfedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.j115f.vip
 www.j132l.vip
@@ -1002898,7 +1002371,6 @@ www.j58s.vip
 www.j58v.vip
 www.j62e.vip
 www.j67j.vip
-www.j70f.vip
 www.j8k4d1m6q2a9s5p3.com
 www.j93f.vip
 www.j95s.vip
@@ -1002957,7 +1002429,6 @@ www.jepoluc.site
 www.jernihmatangasri.net
 www.jerseysus.online
 www.jessicaruben.com
-www.jetspx.pl
 www.jeunesseglobal.com
 www.jevkano-esluqir-be.com
 www.jevranton-at.com
@@ -1003218,7 +1002689,6 @@ www.kilo-alfa.com
 www.kimbopolska.pl
 www.kimetsport.com
 www.kincena.com
-www.kindlebarrowcorner.shop
 www.kinetoforge-ai.com
 www.kingkong.co
 www.kingkonta.pl
@@ -1003329,7 +1002799,6 @@ www.krabondance.com
 www.krailchiapt.top
 www.krainaekozabawek.pl
 www.krainajednorozca.pl
-www.krajowyfunduszgwarancyjny.pl
 www.krakencom-wallet-jniohdiohui8signin88verifykrakenaccount.vercel.app
 www.kramugzek.net
 www.kramuzgolu-ai-ie.com
@@ -1003623,7 +1003092,6 @@ www.lidatpar.shop
 www.liddolinecipu.com
 www.liderazgodisruptivo.com
 www.lidi.pl
-www.lidl.modjytmira.shop
 www.lidllimitata.com
 www.liege-rentevance-be.com
 www.liege-rentevance-be.net
@@ -1003665,7 +1003133,6 @@ www.lirettano-dati.com
 www.lirettano.it
 www.lirettano.pro
 www.lirettanodati.pro
-www.lisder.shop
 www.listenin-ai.com
 www.litheware.com
 www.lithvestor-ai.net
@@ -1005153,7 +1004620,6 @@ www.oak-kapithold.net
 www.oakcornerfukrnishworks.shop
 www.oakfundix.store
 www.oakfurnitureconerworks.shop
-www.oakhomedaccent.shop
 www.oaklofthq.com
 www.oakterranest.com
 www.oakwoodhomeurnish.shop
@@ -1005211,7 +1004677,6 @@ www.offiigdhfjfbxbdbd.com.es
 www.oficinacolumna.com
 www.ogawn.buzz
 www.oggo.by
-www.ogivecockade.shop
 www.ogladaj-online.pl
 www.ogladaj.link
 www.ogladajfilmy.pl
@@ -1005505,7 +1004970,6 @@ www.owalaspoland.com
 www.owejkdjg.shop
 www.own-bet365.com.cn
 www.owndraholdings.store
-www.owokoar.shop
 www.oxlyr-ai.net
 www.oxlyrai.tech
 www.oy9ori7z6bf2z3ro.update.mbkoden.dev.srv875314.hstgr.cloud
@@ -1005764,7 +1005228,6 @@ www.piechnik.com.pl
 www.piedraluzmonvex-xyz.pages.dev
 www.piekne-slowianki.pl
 www.pielegniarsko-poloznicze.pl
-www.pieprznij.pl
 www.pieprzyc.com
 www.piercingxxlstyle.shop
 www.pierrecardinpolska.pl
@@ -1006174,7 +1005637,6 @@ www.pristicane.shop
 www.prizefestival.mobi
 www.prizelava.com
 www.pro.nuradiance.com
-www.proaldi.mysticlab.shop
 www.probable-octo-sniffle.vercel.app
 www.probiosinplus.pl
 www.probolan50.pl
@@ -1006630,7 +1006092,6 @@ www.ragahorology.biz
 www.ragistronio.com
 www.rahinlesime.com
 www.rahinlesime.pro
-www.railgrovedepot.shop
 www.raimond.clan.rip
 www.rains.pl
 www.rajdysamochodowe.pl
@@ -1007734,7 +1007195,6 @@ www.slovakpress.com
 www.slovaraix.live
 www.slsxz.pl
 www.smacznakolejowa.pl
-www.smallhobmegoods.shop
 www.smallwoodhomeyworks.shop
 www.smalt-dentil.shop
 www.smalt-fascia.shop
@@ -1007970,7 +1007430,6 @@ www.spot-7c-totraxsolution-com.pages.dev
 www.spotify-clone-xi-indol.vercel.app
 www.spotify-clone-xi-one.vercel.app
 www.spotify-premium.multinfo.shop
-www.spotify.narayanispices.com
 www.spotifypremiumapk.pk
 www.spotlessweb.com
 www.spotlexapronxsoftware-com.pages.dev
@@ -1008215,7 +1007674,6 @@ www.stussypolska.com.pl
 www.stussysspolska.com
 www.stylemotion.pl
 www.stylespwace.shop
-www.stylovemeble.pl
 www.stylowabielizna.com
 www.stylowoimodnie.pl
 www.stylowydomonline.shop
@@ -1008249,7 +1007707,6 @@ www.supendsvalidmai1oul1.xo.je
 www.super-bet365.com
 www.super-drogeria.pl
 www.supercenapl.com
-www.superdiy.shop
 www.superdry-eu.shop
 www.superdrys.pl
 www.superexindustries.com
@@ -1008293,7 +1007750,6 @@ www.svqporqpknmhkjehcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie
 www.svqtsrqpknmhgfedcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.svutonqponilkjehcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.svutsrqlkjmhgjidcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
-www.swagshoponline.pl
 www.swanan.click
 www.swap-avoirance-shop.pages.dev
 www.swap55app.com
@@ -1008321,7 +1007777,6 @@ www.swaptairis.co
 www.swaptairis.com
 www.swaptairisfrance.net
 www.swapterine-platform.com
-www.swarovski-outlet.pl
 www.swarovski-polska.pl
 www.swazilandscapes.com
 www.swemgiadsnai.top
@@ -1009181,7 +1008636,6 @@ www.uqput1.edergroup.pl
 www.urbancityoutlet.shop
 www.urbanforgeq.shop
 www.urbanhvibe.shop
-www.urbanpuresq.shop
 www.urbanqwood.shop
 www.urbanvixenclothing.com
 www.uren-capitrace.ca
@@ -1009215,7 +1008669,6 @@ www.uspscanada.com
 www.uspssmartpackagelockers.com
 www.usunwirusa.pl
 www.ute-invest.com
-www.utkshopdownload.shop
 www.utonqpknmhkfedcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.utorqlkjihkfedcrbtrhxkzraiuekiwvupsrqlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 www.utparral.edu.mx
@@ -1021197,7 +1020650,6 @@ xq5n.com
 xq6-rm.fit
 xq6-rm.work
 xq6k9.j9ylbz.qpon
-xq7v.vip
 xq9858q1.r.ap-southeast-1.awstrack.me
 xq9le7q3.top
 xqazpm.work
@@ -1031568,7 +1031020,6 @@ ywrdjh91.top
 ywrfow.com
 ywrqeh.asia
 ywsiodhdsksmlk.weebly.com
-ywsp.monkeygold.shop
 ywsz.experiencewithreliability.de
 ywtlmbcddcjj.xyz
 ywtpgh.info
@@ -1034083,7 +1033534,6 @@ zedelivery-online.vercel.app
 zedelivery-pedidos.vercel.app
 zedeliverybr.vercel.app
 zedeliveryoficial.vercel.app
-zedeliverys48h-entrega.shop
 zedelliveryoficial.vercel.app
 zedfanom556.cloudaccess.host
 zedhdesign.com
