@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       zip_url:
-        description: "Direct download URL to ExtraBlock.zip (containing ExtraBlock_<Type>_<Format>.txt)"
+        description: "Direct HTTPS download URL to ExtraBlock.zip (containing ExtraBlock_<Type>_<Format>.txt)"
         required: true
         type: string
       commit_message:
@@ -13,18 +13,24 @@ on:
         default: "chore: update ExtraBlock lists"
         type: string
 
-permissions:
-  contents: write
+concurrency:
+  group: extrablock-publish
+  cancel-in-progress: false
+
+permissions: {}
 
 jobs:
   import-zip:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Download, extract, and sort ExtraBlock lists
+      - name: Download, validate, and extract ExtraBlock lists
         env:
           ZIP_URL: ${{ inputs.zip_url }}
         run: |
@@ -37,17 +43,53 @@ jobs:
           EXTRACT_DIR="$TMP_DIR/extracted"
           mkdir -p "$EXTRACT_DIR"
 
-          curl -fsSL -A "Mozilla/5.0" "$ZIP_URL" -o "$ZIP_FILE"
+          curl -fsSL \
+            --proto '=https' \
+            --proto-redir '=https' \
+            --connect-timeout 15 \
+            --max-time 120 \
+            --max-filesize 104857600 \
+            -A "ExtraBlock-Importer/1.0" \
+            "$ZIP_URL" -o "$ZIP_FILE"
+
           if [ ! -s "$ZIP_FILE" ]; then
             echo "Error: downloaded zip is empty."
             exit 1
           fi
 
-          unzip -o -j "$ZIP_FILE" -d "$EXTRACT_DIR"
+          # Reject symlinks, traversal paths, and archives over 200 MiB uncompressed.
+          python3 - "$ZIP_FILE" "$EXTRACT_DIR" << 'PY'
+          import os, stat, sys, zipfile
+          zip_path, extract_dir = sys.argv[1], sys.argv[2]
+          max_total = 200 * 1024 * 1024
+          total = 0
+          seen = set()
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              for info in zf.infolist():
+                  if info.is_dir():
+                      continue
+                  mode = (info.external_attr >> 16) & 0o170000
+                  if mode == stat.S_IFLNK:
+                      sys.exit(f"Error: archive contains symlink: {info.filename}")
+                  name = info.filename.replace("\\", "/")
+                  if name.startswith("/") or ".." in name.split("/"):
+                      sys.exit(f"Error: unsafe archive path: {info.filename}")
+                  base = os.path.basename(name)
+                  if not base or base in seen:
+                      sys.exit(f"Error: duplicate or empty basename in archive: {info.filename}")
+                  seen.add(base)
+                  total += info.file_size
+                  if total > max_total:
+                      sys.exit(f"Error: uncompressed archive exceeds {max_total} bytes")
+                  dest = os.path.join(extract_dir, base)
+                  with zf.open(info, "r") as src, open(dest, "wb") as dst:
+                      while chunk := src.read(65536):
+                          dst.write(chunk)
+          PY
 
           UPDATED=0
           for f in "$EXTRACT_DIR"/ExtraBlock_*_*.txt; do
-            [ -e "$f" ] || continue
+            [ -f "$f" ] && [ ! -L "$f" ] || continue
             filename="$(basename "$f")"
             base="${filename%.txt}"
 
@@ -56,27 +98,31 @@ jobs:
             list_type="${rest%%_*}"
             list_format="${rest#*_}"
 
-            if [ -z "$list_type" ] || [ -z "$list_format" ] || [ "$list_type" = "$rest" ]; then
-              echo "Skipping unexpected filename: $filename"
-              continue
-            fi
-
             case "$list_type" in
-              Lite|Plus)
-                mkdir -p "$list_type"
-                cp "$f" "$list_type/$filename"
-                git add "$list_type/$filename"
-                echo "Placed $list_type/$filename"
-                UPDATED=$((UPDATED + 1))
-                ;;
+              Lite|Plus|TIF) ;;
               *)
                 echo "Skipping unknown list type '$list_type': $filename"
+                continue
                 ;;
             esac
+
+            case "$list_format" in
+              Adblock|Domain|Hosts) ;;
+              *)
+                echo "Skipping unknown list format '$list_format': $filename"
+                continue
+                ;;
+            esac
+
+            mkdir -p "$list_type"
+            cp "$f" "$list_type/$filename"
+            git add "$list_type/$filename"
+            echo "Placed $list_type/$filename"
+            UPDATED=$((UPDATED + 1))
           done
 
           if [ "$UPDATED" -eq 0 ]; then
-            echo "Error: no ExtraBlock_Lite_*.txt or ExtraBlock_Plus_*.txt files found in zip."
+            echo "Error: no ExtraBlock_Lite_*.txt, ExtraBlock_Plus_*.txt, or ExtraBlock_TIF_*.txt files found in zip."
             exit 1
           fi
 
@@ -84,11 +130,22 @@ jobs:
         env:
           COMMIT_MSG: ${{ inputs.commit_message }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "$COMMIT_MSG"
-            git push
+            exit 0
           fi
+          git commit -q -m "$COMMIT_MSG"
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "Pushed updated lists."
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt), pulling with rebase and retrying."
+            git pull --rebase --depth=1 origin "$GITHUB_REF_NAME"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push updated lists."
+          exit 1
