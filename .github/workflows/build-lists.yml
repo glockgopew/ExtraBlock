@@ -16,15 +16,16 @@ on:
         default: false
 
 concurrency:
-  group: build-lists
+  group: extrablock-publish
   cancel-in-progress: false
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     timeout-minutes: 240
     defaults:
       run:
@@ -82,6 +83,7 @@ jobs:
 
       # Optional. Never committed: Cloudflare Radar data is CC BY-NC 4.0.
       - name: Download the Cloudflare Radar top 1M (once a day)
+        id: cf_radar
         if: steps.toplists.outputs.cache-hit != 'true'
         env:
           CF_RADAR_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
@@ -102,6 +104,7 @@ jobs:
           else
             rm -f "$tmp"
             echo "::warning::Could not download the Cloudflare Radar list; the cached copy is used if there is one."
+            echo "failed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Fill in private links from secrets
@@ -112,15 +115,7 @@ jobs:
           OPENPAGERANK_TOP10M_URL: ${{ secrets.OPENPAGERANK_TOP10M_URL }}
           PGL_YOYO_URL: ${{ secrets.PGL_YOYO_URL }}
           NETAPI_TIF_URL: ${{ secrets.NETAPI_TIF_URL }}
-        run: |
-          SECRETS_JSON="$(jq -n '{
-            UMBRELLA_TOP1M_URL: env.UMBRELLA_TOP1M_URL,
-            TRANCO_TOP1M_URL: env.TRANCO_TOP1M_URL,
-            BUILTWITH_TOP1M_URL: env.BUILTWITH_TOP1M_URL,
-            OPENPAGERANK_TOP10M_URL: env.OPENPAGERANK_TOP10M_URL,
-            PGL_YOYO_URL: env.PGL_YOYO_URL,
-            NETAPI_TIF_URL: env.NETAPI_TIF_URL
-          }')" python3 private_links.py fill config.json
+        run: python3 private_links.py fill config.json
 
       - name: Build the lists
         id: build
@@ -130,6 +125,10 @@ jobs:
         run: |
           set -o pipefail
           ./extrablock_rs/target/release/extrablock -c config.json 2>&1 | tee combine_blocklists.log
+
+      - name: Restore config.json (remove filled secrets)
+        if: always()
+        run: git checkout -- config.json || true
 
       - name: Publish the new lists
         working-directory: ${{ github.workspace }}
@@ -143,8 +142,10 @@ jobs:
                  Plus/ExtraBlock_Plus_Adblock.txt Plus/ExtraBlock_Plus_Domain.txt Plus/ExtraBlock_Plus_Hosts.txt
                  TIF/ExtraBlock_TIF_Adblock.txt TIF/ExtraBlock_TIF_Domain.txt TIF/ExtraBlock_TIF_Hosts.txt)
           for attempt in 1 2 3; do
-            git fetch --depth=1 origin "$GITHUB_REF_NAME"
-            git reset --hard FETCH_HEAD
+            if [ "$attempt" -gt 1 ]; then
+              git fetch --depth=1 origin "$GITHUB_REF_NAME"
+              git reset --hard FETCH_HEAD
+            fi
             for list in "${lists[@]}"; do
               new="builder/output/${list#*/}"
               if [ ! -s "$new" ]; then
@@ -193,7 +194,7 @@ jobs:
           fi
 
       - name: Save DNS cache and blocklist downloads
-        if: always()
+        if: steps.build.outcome == 'success'
         uses: actions/cache/save@v6
         with:
           path: |
@@ -202,7 +203,7 @@ jobs:
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save top-domain lists
-        if: always() && steps.build.outcome == 'success'
+        if: steps.toplists.outputs.cache-hit != 'true' && steps.build.outcome == 'success' && steps.cf_radar.outputs.failed != 'true'
         uses: actions/cache/save@v6
         with:
           path: builder/offlinecheck
@@ -218,18 +219,12 @@ jobs:
           OPENPAGERANK_TOP10M_URL: ${{ secrets.OPENPAGERANK_TOP10M_URL }}
           PGL_YOYO_URL: ${{ secrets.PGL_YOYO_URL }}
           NETAPI_TIF_URL: ${{ secrets.NETAPI_TIF_URL }}
+          CLOUDFLARE_RADAR_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
         run: |
           if [ ! -f combine_blocklists.log ]; then
             exit 0
           fi
-          SECRETS_JSON="$(jq -n '{
-            UMBRELLA_TOP1M_URL: env.UMBRELLA_TOP1M_URL,
-            TRANCO_TOP1M_URL: env.TRANCO_TOP1M_URL,
-            BUILTWITH_TOP1M_URL: env.BUILTWITH_TOP1M_URL,
-            OPENPAGERANK_TOP10M_URL: env.OPENPAGERANK_TOP10M_URL,
-            PGL_YOYO_URL: env.PGL_YOYO_URL,
-            NETAPI_TIF_URL: env.NETAPI_TIF_URL
-          }')" python3 private_links.py redact combine_blocklists.log
+          python3 private_links.py redact combine_blocklists.log
 
       - name: Show the end of the log
         if: failure() && steps.redact.outcome == 'success'
