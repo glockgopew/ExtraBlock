@@ -26,7 +26,7 @@ Full version with broad filtering for blocking advertising, metrics, tracking, m
 
 ## Extra TIF
 
-Security-only threat intelligence feed (TIF): malware, phishing, scams, fake shops, cryptojacking, stalkerware and other threats. It contains **no** ad or tracking lists, so it is safe to run alongside another ad blocker or on networks where you only want protection, not ad blocking. New sources are checked to be actively updated and GPL-3.0 compatible; see [SOURCES.md](https://github.com/glockgopew/ExtraBlock/blob/main/SOURCES.md#sources-for-extrablock-tif). Some large sources skip the dead-domain check, so expect a larger list than Lite.
+Security-only threat intelligence feed (TIF): malware, phishing, scams, fake shops, cryptojacking, stalkerware and other threats. It contains **no** ad or tracking lists, so it is safe to run alongside another ad blocker or on networks where you only want protection, not ad blocking. I personally would use a updated list like DNSBunker CTI and only use this for IOC.
 
 | Format | File | Compatible Clients | 
 | ----- | ----- | ----- | 
