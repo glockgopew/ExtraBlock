@@ -49,7 +49,7 @@ fn fresh_cache_entries(
             continue;
         };
         let age = now - ts as f64;
-        if age >= -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS && age <= ttl_seconds * cache_ttl_factor(&domain)
+        if age >= -DNS_CACHE_MAX_CLOCK_SKEW_SECONDS && age <= ttl_seconds && age <= ttl_seconds * cache_ttl_factor(&domain)
         {
             fresh.insert(domain, ts);
         }
@@ -129,8 +129,16 @@ impl DnsCache {
         save_interval_secs: f64,
         dead_ttl_days: f64,
     ) -> Self {
-        let ttl_seconds = ttl_days.max(0.0) * 86_400.0;
-        let dead_ttl_seconds = dead_ttl_days.max(0.0) * 86_400.0;
+        let ttl_seconds = if ttl_days.is_finite() {
+            ttl_days.max(0.0) * 86_400.0
+        } else {
+            0.0
+        };
+        let dead_ttl_seconds = if dead_ttl_days.is_finite() {
+            dead_ttl_days.max(0.0) * 86_400.0
+        } else {
+            0.0
+        };
         let enabled = path.is_some() && ttl_seconds > 0.0;
         let dead_enabled = enabled && dead_ttl_seconds > 0.0;
         let wal_path = path.as_ref().map(|p| {
@@ -484,20 +492,25 @@ impl DnsCache {
             alive: alive_snap,
             dead: dead_snap,
         };
-        let payload = serde_json::to_string(&doc)?;
         let _io = io_lock.lock().unwrap_or_else(|e| e.into_inner());
-        let tid = format!("{:?}", thread::current().id());
-        let tmp_name = path
-            .file_name()
-            .map(|n| format!("{}.{}.tmp", n.to_string_lossy(), tid))
-            .unwrap_or_else(|| format!("dns_cache.{tid}.tmp"));
-        let tmp_path = path.with_file_name(tmp_name);
+        let tmp_path = crate::fetch::unique_tmp_path(path, "dns_cache");
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }
-        if let Err(err) = fs::write(&tmp_path, payload.as_bytes())
-            .and_then(|()| atomic_replace(&tmp_path, path, attempts, Duration::from_millis(300)))
-        {
+        let write_res = (|| -> std::io::Result<()> {
+            let file = OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&tmp_path)?;
+            let mut writer = std::io::BufWriter::with_capacity(128 * 1024, file);
+            serde_json::to_writer(&mut writer, &doc)
+                .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
+            writer.flush()?;
+            writer.get_ref().sync_all()?;
+            drop(writer);
+            atomic_replace(&tmp_path, path, attempts, Duration::from_millis(300))
+        })();
+        if let Err(err) = write_res {
             let _ = fs::remove_file(&tmp_path);
             if let Ok(mut guard) = inner.lock() {
                 guard.dirty = true;
@@ -507,7 +520,9 @@ impl DnsCache {
         if let Some(wal) = wal_path {
             if let Err(err) = fs::remove_file(wal) {
                 if err.kind() != std::io::ErrorKind::NotFound {
-                    let _ = OpenOptions::new().write(true).truncate(true).open(wal);
+                    if let Err(terr) = OpenOptions::new().write(true).truncate(true).open(wal) {
+                        eprintln!("  [WARN] Could not remove or truncate DNS cache WAL {}: {}", wal.display(), terr);
+                    }
                 }
             }
         }
@@ -533,23 +548,38 @@ impl DnsCache {
         }
         let _io = io_lock.lock().unwrap_or_else(|e| e.into_inner());
         let res = (|| -> std::io::Result<()> {
-            if let Some(parent) = wal_path.parent() {
-                fs::create_dir_all(parent)?;
-            }
-            let mut fh = OpenOptions::new()
-                .create(true)
-                .append(true)
-                .open(wal_path)?;
+            let mut fh = match OpenOptions::new().create(true).append(true).open(wal_path) {
+                Ok(f) => f,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                    if let Some(parent) = wal_path.parent() {
+                        fs::create_dir_all(parent)?;
+                    }
+                    OpenOptions::new().create(true).append(true).open(wal_path)?
+                }
+                Err(e) => return Err(e),
+            };
             fh.write_all(payload.as_bytes())?;
+            fh.sync_data()?;
             Ok(())
         })();
-        if res.is_err() {
+        if let Err(err) = res {
+            eprintln!("  [WARN] DNS cache WAL append failed ({}): {}", wal_path.display(), err);
             if let Ok(mut guard) = inner.lock() {
                 for (d, ts) in wal_alive {
-                    guard.wal_alive.insert(d.clone(), *ts);
+                    let cur_a = guard.wal_alive.get(d).copied().unwrap_or(i64::MIN);
+                    let cur_d = guard.wal_dead.get(d).copied().unwrap_or(i64::MIN);
+                    if *ts > cur_a && *ts >= cur_d {
+                        guard.wal_dead.remove(d);
+                        guard.wal_alive.insert(d.clone(), *ts);
+                    }
                 }
                 for (d, ts) in wal_dead {
-                    guard.wal_dead.insert(d.clone(), *ts);
+                    let cur_a = guard.wal_alive.get(d).copied().unwrap_or(i64::MIN);
+                    let cur_d = guard.wal_dead.get(d).copied().unwrap_or(i64::MIN);
+                    if *ts > cur_d && *ts >= cur_a {
+                        guard.wal_alive.remove(d);
+                        guard.wal_dead.insert(d.clone(), *ts);
+                    }
                 }
                 guard.dirty = true;
             }
@@ -565,11 +595,17 @@ impl DnsCache {
             return Ok(());
         };
         if force {
-            {
+            let handle = {
                 let mut bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
-                if let Some(handle) = bg.take() {
-                    let _ = handle.join();
-                }
+                bg.take()
+            };
+            if let Some(h) = handle {
+                let _ = h.join();
+            }
+        } else {
+            let bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
+            if bg.as_ref().is_some_and(|h| !h.is_finished()) {
+                return Ok(());
             }
         }
 
@@ -584,12 +620,6 @@ impl DnsCache {
             if !force {
                 if let Some(last) = guard.last_save {
                     if last.elapsed() < self.save_interval {
-                        return Ok(());
-                    }
-                }
-                {
-                    let bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
-                    if bg.as_ref().is_some_and(|h| !h.is_finished()) {
                         return Ok(());
                     }
                 }
@@ -642,11 +672,12 @@ impl DnsCache {
 
 impl Drop for DnsCache {
     fn drop(&mut self) {
-        {
+        let handle = {
             let mut bg = self.bg_thread.lock().unwrap_or_else(|e| e.into_inner());
-            if let Some(handle) = bg.take() {
-                let _ = handle.join();
-            }
+            bg.take()
+        };
+        if let Some(h) = handle {
+            let _ = h.join();
         }
         if self.enabled {
             if let Some(wal_path) = &self.wal_path {

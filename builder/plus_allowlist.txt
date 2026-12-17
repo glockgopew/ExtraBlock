@@ -6,10 +6,7 @@
 ! License: GPL-3.0 (ExtraBlock); entries come from the sources named in each section below.
 ! Syntax: AdBlock
 
-! ---- From ShadowWhisperer Whitelist (https://github.com/ShadowWhisperer/BlockLists), The Unlicense: 506 entries
-@@||3vx2e73s43.execute-api.us-east-1.amazonaws.com^
-@@||a2uowfjvhio0fa-ats.iot.us-east-1.amazonaws.com^
-@@||a2uowfjvhio0fa.iot.us-east-1.amazonaws.com^
+! ---- From ShadowWhisperer Whitelist (https://github.com/ShadowWhisperer/BlockLists), The Unlicense: 492 entries
 @@||aadcdn.msauth.net^
 @@||account.activedirectory.windowsazure.com^
 @@||account.production-public.tubi.io^
@@ -119,7 +116,6 @@
 @@||cloud.google.com^
 @@||cloudconnect2.norton.com^
 @@||cloudconsole-pa.clients6.google.com^
-@@||clouddrive.com^
 @@||cloudfront.xp-assets.aiv-cdn.net^
 @@||cloudusersettings-pa.clients6.google.com^
 @@||cnc.addlive.io^
@@ -132,10 +128,6 @@
 @@||country-code.pubg-ns-gate.com^
 @@||cryptauthenrollment.googleapis.com^
 @@||ctilesgcs-am.waze.com^
-@@||d17vo8z6jop21h.cloudfront.net^
-@@||d1n478pkuw1c5t.cloudfront.net^
-@@||d1nruqhae353qc.cloudfront.net^
-@@||d3cb7mtd03xzt9.cloudfront.net^
 @@||dellupdater.dell.com^
 @@||deposit.us.shopifycs.com^
 @@||device.auth.xboxlive.com^
@@ -202,7 +194,6 @@
 @@||gdmf.apple.com^
 @@||gdmf.apple.com.akadns.net^
 @@||gds.google.com^
-@@||geller-pa.googleapis.com^
 @@||geo0.ggpht.com^
 @@||geoip.cdn.arkadiumhosted.com^
 @@||geoip.cudasvc.com^
@@ -314,7 +305,6 @@
 @@||ncu.client.hip.live.com^
 @@||net.geo.opera.com^
 @@||next-services.apps.microsoft.com^
-@@||notifications-pa.googleapis.com^
 @@||nrdp52-appboot.netflix.com^
 @@||nsf-2.dropbox.com^
 @@||oempprd.samsungcloudsolution.com^
@@ -366,7 +356,6 @@
 @@||ragfair.escapefromtarkov.com^
 @@||rapid-cdn.yottaa.com^
 @@||rdc.adobe.io^
-@@||reddit-meta-production.s3.amazonaws.com^
 @@||redirector.gvt1.com^
 @@||res-h3.public.cdn.office.net^
 @@||res.public.onecdn.static.microsoft^
@@ -425,7 +414,6 @@
 @@||statics-marketingsites-wcus-ms-com.akamaized.net^
 @@||statics-uhf-wus.akamaized.net^
 @@||statics.teams.cdn.office.net^
-@@||storage.googleapis.com^
 @@||storage.live.com^
 @@||store-images.s-microsoft.com^
 @@||storecatalogrevocation.storequality.microsoft.com^
@@ -505,12 +493,10 @@
 @@||www4.l.google.com^
 @@||xblmessaging.xboxlive.com^
 @@||xsts.auth.xboxlive.com^
-@@||ygf52iv26zfnxdocs4kfzcalfa.appsync-api.us-east-1.amazonaws.com^
 @@||youtu.be^
 @@||youtube-nocookie.com^
 @@||youtubei.googleapis.com^
 @@||yt3.googleusercontent.com^
-@@||zna7usvzk4.execute-api.us-east-1.amazonaws.com^
 @@||zone.msn.com^
 @@||ztd.dds.microsoft.com^
 

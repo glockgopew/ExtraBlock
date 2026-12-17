@@ -249,7 +249,7 @@ pub fn as_usize(
             } else if let Some(i) = n.as_i64() {
                 usize::try_from(i).ok()
             } else if let Some(f) = n.as_f64() {
-                if f.is_finite() && f >= 0.0 && f.fract() == 0.0 && f <= (usize::MAX as f64) {
+                if f.is_finite() && f >= 0.0 && f.fract() == 0.0 && f < (usize::MAX as f64) {
                     Some(f as usize)
                 } else {
                     None

@@ -87,7 +87,7 @@ pub fn is_forbidden_redirect_host(host: &str) -> bool {
         .trim_end_matches('.');
     if normalized.is_empty()
         || normalized.eq_ignore_ascii_case("localhost")
-        || normalized.to_ascii_lowercase().ends_with(".localhost")
+        || (normalized.len() >= 10 && normalized.as_bytes()[normalized.len() - 10..].eq_ignore_ascii_case(b".localhost"))
     {
         return true;
     }
@@ -114,6 +114,11 @@ pub fn validate_outbound_url(raw_url: &str) -> Result<Url> {
     let url = Url::parse(raw_url)
         .map_err(|e| CombinerError::Runtime(format!("Invalid URL '{raw_url}': {e}")))?;
     let scheme = url.scheme();
+    if !url.username().is_empty() || url.password().is_some() {
+        return Err(CombinerError::Runtime(format!(
+            "Blocked URL with embedded credentials: {raw_url}"
+        )));
+    }
     if scheme != "http" && scheme != "https" {
         return Err(CombinerError::Runtime(format!(
             "Blocked disallowed URL scheme '{scheme}' in {raw_url}"
@@ -152,6 +157,7 @@ pub fn build_safe_http_client(timeout: Duration) -> Result<Client> {
     Ok(Client::builder()
         .timeout(timeout)
         .redirect(policy)
+        .no_proxy()
         .no_gzip()
         .no_deflate()
         .build()?)
@@ -205,6 +211,12 @@ pub fn decode_http_body(
     }
 
     let mut owned: Option<Vec<u8>> = None;
+    if layers.len() > 3 {
+        return Err(CombinerError::Runtime(format!(
+            "Too many Content-Encoding layers ({})",
+            layers.len()
+        )));
+    }
     for layer in layers.into_iter().rev() {
         let input: &[u8] = owned.as_deref().unwrap_or(raw_bytes);
         let next = match layer.as_str() {
@@ -318,20 +330,19 @@ fn file_age_seconds(path: &Path) -> Option<f64> {
     }
 }
 
-fn decode_text_bytes_owned(bytes: Vec<u8>) -> String {
+fn decode_text_bytes_owned(mut bytes: Vec<u8>) -> String {
     if bytes.starts_with(&[0xFF, 0xFE]) || bytes.starts_with(&[0xFE, 0xFF]) {
         return decode_text_bytes(&bytes);
     }
     if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
-        return decode_text_bytes(&bytes);
+        bytes.drain(..3);
     }
     match String::from_utf8(bytes) {
-        Ok(s) => {
-            if let Some(rest) = s.strip_prefix('\u{feff}') {
-                rest.to_string()
-            } else {
-                s
+        Ok(mut s) => {
+            if s.starts_with('\u{feff}') {
+                s.drain(..3);
             }
+            s
         }
         Err(err) => {
             let raw = err.into_bytes();

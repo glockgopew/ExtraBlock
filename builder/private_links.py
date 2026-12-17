@@ -11,7 +11,7 @@ private links. The Build lists workflow passes the repository's secrets to this 
         Replaces every secret value in the given files with ***, so the log can be kept
         as a download without showing the links.
 
-The secrets arrive as JSON in the SECRETS_JSON environment variable.
+Secrets can arrive as JSON in SECRETS_JSON or directly as environment variables.
 """
 
 from __future__ import annotations
@@ -20,26 +20,44 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
+from urllib.parse import quote, quote_plus, urlsplit
 
 PLACEHOLDER = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+ENTRY_LIST_KEYS = {"blocklists", "lite_blocklists", "tif_blocklists"}
+KNOWN_SECRET_VARS = (
+    "UMBRELLA_TOP1M_URL",
+    "TRANCO_TOP1M_URL",
+    "BUILTWITH_TOP1M_URL",
+    "OPENPAGERANK_TOP10M_URL",
+    "PGL_YOYO_URL",
+    "NETAPI_TIF_URL",
+    "CLOUDFLARE_RADAR_TOKEN",
+)
 
 
 def load_secrets() -> dict[str, str]:
-    raw = os.environ.get("SECRETS_JSON") or "{}"
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError:
-        sys.exit("SECRETS_JSON is not valid JSON")
+    raw = os.environ.get("SECRETS_JSON")
+    if raw:
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            sys.exit("SECRETS_JSON is not valid JSON")
+        return {
+            str(name).upper(): value.strip()
+            for name, value in data.items()
+            if isinstance(value, str) and value.strip()
+        }
     return {
-        str(name).upper(): value.strip()
-        for name, value in data.items()
-        if isinstance(value, str) and value.strip()
+        name: os.environ[name].strip()
+        for name in KNOWN_SECRET_VARS
+        if os.environ.get(name, "").strip()
     }
 
 
 def fill_config(path: Path, secrets: dict[str, str]) -> list[str]:
-    """Fill placeholders in path in place and return the names of missing secrets."""
+    """Fill placeholders in path atomically and return the names of missing secrets."""
     config = json.loads(path.read_text(encoding="utf-8"))
     missing: list[str] = []
 
@@ -51,19 +69,20 @@ def fill_config(path: Path, secrets: dict[str, str]) -> list[str]:
             return None
         return PLACEHOLDER.sub(lambda m: secrets[m.group(1).upper()], text)
 
-    def walk(node: object) -> None:
+    def walk(node: object, in_entry_list: bool = False) -> None:
         if isinstance(node, dict):
+            is_entry = in_entry_list or "url" in node
             for key, value in list(node.items()):
                 if isinstance(value, str):
                     filled = fill(value)
                     if filled is None:
-                        # A list entry whose secret is missing is switched off, never half-filled.
                         node[key] = ""
-                        node["enabled"] = False
+                        if is_entry:
+                            node["enabled"] = False
                     else:
                         node[key] = filled
                 else:
-                    walk(value)
+                    walk(value, in_entry_list=(key in ENTRY_LIST_KEYS))
         elif isinstance(node, list):
             kept: list[object] = []
             for item in node:
@@ -72,29 +91,72 @@ def fill_config(path: Path, secrets: dict[str, str]) -> list[str]:
                     if filled is not None:
                         kept.append(filled)
                 else:
-                    walk(item)
+                    walk(item, in_entry_list=in_entry_list)
                     kept.append(item)
             node[:] = kept
 
     walk(config)
-    path.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _atomic_write_text(path, json.dumps(config, indent=2, ensure_ascii=False) + "\n")
     return missing
 
 
+def _secret_variants(secrets: dict[str, str]) -> list[str]:
+    variants: set[str] = set()
+    for raw in secrets.values():
+        v = raw.strip()
+        if len(v) < 6:
+            continue
+        variants.add(v)
+        stripped = v.rstrip("/")
+        if len(stripped) >= 6:
+            variants.add(stripped)
+        variants.add(quote(v, safe=""))
+        variants.add(quote_plus(v))
+        if "://" in v:
+            try:
+                parts = urlsplit(v)
+                pq = parts.path + (f"?{parts.query}" if parts.query else "")
+                if len(pq) >= 10:
+                    variants.add(pq)
+                    pq_stripped = pq.rstrip("/")
+                    if len(pq_stripped) >= 10:
+                        variants.add(pq_stripped)
+            except ValueError:
+                pass
+    # Longest first so overlapping variants are masked completely.
+    return sorted(variants, key=len, reverse=True)
+
+
+def _atomic_write_text(path: Path, content: str) -> None:
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
+            tmp_file.write(content)
+            tmp_file.flush()
+            os.fsync(tmp_file.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 def redact_files(paths: list[Path], secrets: dict[str, str]) -> int:
-    """Replace every secret value in the files with *** and return how many were changed."""
-    # Longest first, so a link that contains another secret is still removed whole.
-    values = sorted({v for v in secrets.values() if len(v) >= 6}, key=len, reverse=True)
+    """Replace every secret value/variant in the files with *** atomically."""
+    values = _secret_variants(secrets)
+    if not values:
+        return 0
+    pattern = re.compile("|".join(re.escape(v) for v in values))
     changed = 0
     for path in paths:
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        scrubbed = text
-        for value in values:
-            scrubbed = scrubbed.replace(value, "***")
-        if scrubbed != text:
-            path.write_text(scrubbed, encoding="utf-8")
+        scrubbed, count = pattern.subn("***", text)
+        if count > 0:
+            _atomic_write_text(path, scrubbed)
             changed += 1
     return changed
 

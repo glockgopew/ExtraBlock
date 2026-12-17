@@ -74,6 +74,9 @@ pub fn parse_dns_response(data: &[u8]) -> Result<(u16, u8, u16)> {
     if (flags & 0x8000) == 0 {
         return Err(CombinerError::DnsPacket("Packet is not a DNS response".into()));
     }
+    if (flags & 0x7800) != 0 {
+        return Err(CombinerError::DnsPacket("Unexpected DNS opcode".into()));
+    }
     if (flags & 0x0200) != 0 {
         return Err(CombinerError::DnsPacket("Truncated DNS response (TC=1)".into()));
     }
@@ -88,7 +91,7 @@ pub fn question_matches(data: &[u8], expected_question: &[u8]) -> bool {
         return false;
     }
     let qdcount = u16::from_be_bytes([data[4], data[5]]);
-    qdcount == 1 && &data[12..12 + expected_question.len()] == expected_question
+    qdcount == 1 && data[12..12 + expected_question.len()].eq_ignore_ascii_case(expected_question)
 }
 
 pub fn judge_a(rcode: u8, ancount: u16) -> Verdict {
@@ -313,27 +316,29 @@ impl AsyncRateLimiter {
     }
 }
 
-/// Fast per-worker xorshift64 PRNG to avoid thread_rng CSPRNG overhead per DNS query.
-struct FastRng(u64);
+/// Per-worker CSPRNG-seeded TX-ID generator (avoids predictable xorshift64 and per-query thread_rng locks).
+struct FastRng(rand::rngs::StdRng);
 
 impl FastRng {
     fn new(seed: u64) -> Self {
-        Self(if seed == 0 { 0x9e37_79b9_7f4a_7c15 } else { seed })
+        use rand::SeedableRng;
+        let mut s = [0u8; 32];
+        let mut rng = rand::thread_rng();
+        rng.fill(&mut s);
+        for (i, b) in seed.to_le_bytes().iter().enumerate() {
+            s[i] ^= b;
+        }
+        Self(rand::rngs::StdRng::from_seed(s))
     }
 
     #[inline]
     fn next_u64(&mut self) -> u64 {
-        let mut x = self.0;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        self.0 = x;
-        x
+        self.0.gen()
     }
 
     #[inline]
     fn next_u16(&mut self) -> u16 {
-        (self.next_u64() >> 16) as u16
+        self.0.gen()
     }
 }
 
@@ -357,6 +362,7 @@ async fn udp_query_on_socket(
     sock.send_to(pkt, addr).await.map_err(|_| ())?;
     let mut buf = [0u8; 512];
     let recv_res = tokio::time::timeout(timeout, async {
+        let mut discarded = 0u32;
         loop {
             let (n, from) = sock.recv_from(&mut buf).await.map_err(|_| ())?;
             if from == addr {
@@ -365,6 +371,10 @@ async fn udp_query_on_socket(
                         return Ok((rcode, ancount));
                     }
                 }
+            }
+            discarded += 1;
+            if discarded >= 128 {
+                return Err(());
             }
         }
     })
@@ -445,8 +455,9 @@ async fn check_domain_udp(
     pkt[qlen - 4] = qtype_bytes[0];
     pkt[qlen - 3] = qtype_bytes[1];
 
+    let aaaa_start = winning_idx.unwrap_or(start_idx);
     for offset in 0..max_tries {
-        let idx = (start_idx + offset) % addrs.len();
+        let idx = (aaaa_start + offset) % addrs.len();
         if let Ok((rcode, ancount)) =
             query_with_retry_sock(sock_v4, sock_v6, addrs[idx], &mut pkt, rng, timeout, retries)
                 .await
@@ -697,8 +708,8 @@ pub fn filter_dead_domains(
         for h in handles {
             let _ = h.await;
         }
-        let guard = out_slots.lock().await;
-        guard.clone()
+        let mut guard = out_slots.lock().await;
+        std::mem::take(&mut *guard)
     });
 
     if interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed)) {
@@ -767,13 +778,12 @@ struct DohResponse {
     answer: Option<Vec<IgnoredAny>>,
 }
 
-fn doh_endpoint_for_server(server: &str) -> &'static str {
+fn doh_endpoint_for_server(server: &str) -> Option<(&'static str, &'static str)> {
     match server {
-        "1.1.1.1" | "1.0.0.1" => "https://cloudflare-dns.com/dns-query",
-        "8.8.8.8" | "8.8.4.4" => "https://dns.google/resolve",
-        "9.9.9.9" | "149.112.112.112" => "https://cloudflare-dns.com/dns-query",
-        "94.140.14.14" | "94.140.15.15" => "https://dns.adguard-dns.com/resolve",
-        _ => "https://cloudflare-dns.com/dns-query",
+        "1.1.1.1" | "1.0.0.1" => Some(("https://cloudflare-dns.com/dns-query", "cloudflare")),
+        "8.8.8.8" | "8.8.4.4" => Some(("https://dns.google/resolve", "google")),
+        "94.140.14.14" | "94.140.15.15" => Some(("https://dns.adguard-dns.com/resolve", "adguard")),
+        _ => None,
     }
 }
 
@@ -788,9 +798,10 @@ fn filter_dead_domains_doh(
     let mut endpoints: Vec<(&'static str, String)> = Vec::new();
     let mut seen_ep: HashSet<&'static str> = HashSet::new();
     for srv in servers {
-        let ep = doh_endpoint_for_server(srv.as_str());
-        if seen_ep.insert(ep) {
-            endpoints.push((ep, resolver_group(srv.as_str())));
+        if let Some((ep, grp)) = doh_endpoint_for_server(srv.as_str()) {
+            if seen_ep.insert(ep) {
+                endpoints.push((ep, grp.to_string()));
+            }
         }
     }
     if endpoints.is_empty() {
@@ -808,6 +819,9 @@ fn filter_dead_domains_doh(
 
     for (idx, dom) in domains.iter().enumerate() {
         if interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed)) {
+            if let Some(c) = cache {
+                c.mark_alive(newly_alive);
+            }
             return Err(CombinerError::Interrupted);
         }
         let (endpoint, doh_group) = &endpoints[idx % endpoints.len()];
@@ -818,10 +832,18 @@ fn filter_dead_domains_doh(
                 .header(ACCEPT, "application/dns-json")
                 .send()
                 .ok()?;
-            let bytes = read_bounded(r, 1024 * 1024).ok()?;
+            if !r.status().is_success() {
+                return None;
+            }
+            if let Some(ct) = r.headers().get(reqwest::header::CONTENT_TYPE).and_then(|v| v.to_str().ok()) {
+                if !ct.to_ascii_lowercase().contains("json") {
+                    return None;
+                }
+            }
+            let bytes = read_bounded(r, 64 * 1024).ok()?;
             let data: DohResponse = serde_json::from_slice(&bytes).ok()?;
             let rcode = data.status.unwrap_or(2);
-            let ancount = data.answer.map(|a| a.len() as u16).unwrap_or(0);
+            let ancount = data.answer.map(|a| a.len().min(u16::MAX as usize) as u16).unwrap_or(0);
             Some((rcode, ancount))
         };
         let a_verdict = match query_doh("A") {
@@ -1091,8 +1113,8 @@ pub fn confirm_dead_domains(
         for h in handles {
             let _ = h.await;
         }
-        let guard = out_slots.lock().await;
-        guard.clone()
+        let mut guard = out_slots.lock().await;
+        std::mem::take(&mut *guard)
     });
 
     for (i, v) in verdicts.into_iter().enumerate() {

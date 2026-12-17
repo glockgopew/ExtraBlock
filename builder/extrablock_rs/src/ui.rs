@@ -70,7 +70,7 @@ pub fn format_commas(mut n: usize) -> String {
 
 /// Format elapsed seconds into human-readable `Xs`, `Xm YYs`, or `Xh YYm ZZs`.
 pub fn sanitize_terminal_text(s: &str) -> String {
-    s.chars().filter(|c| !c.is_control()).collect()
+    s.chars().filter(|c| !(c.is_control() || matches!(c, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}'))).collect()
 }
 
 pub fn format_duration(seconds: f64) -> String {
@@ -372,7 +372,7 @@ pub fn print_summary(style: &CliStyle, stats: &SummaryStats<'_>) {
         row("Failed downloads:", &format_commas(stats.failed_sources.len()))
     );
     if !stats.failed_sources.is_empty() {
-        println!("  Failed list(s): {}", stats.failed_sources.join(", "));
+        println!("  Failed list(s): {}", stats.failed_sources.iter().map(|s| sanitize_terminal_text(s)).collect::<Vec<_>>().join(", "));
     }
     if !stats.lite_output_paths.is_empty() {
         if let Some(lc) = stats.lite_count {

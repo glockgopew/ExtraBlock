@@ -25,7 +25,7 @@ never committed.
 
 ## Legacy Build
 
-The older ``combine_blocklists.py`` is no longer being maintained by myself. It works and will function, giving you the correct output according to the config but many options in the current config are never called by the older script.
+The older `combine_blocklists.py` is no longer being maintained by myself. It works and will function, giving you the correct output according to the config but many options in the current config are never called by the older script.
 
 ## Build & Tests
 
@@ -33,3 +33,4 @@ The older ``combine_blocklists.py`` is no longer being maintained by myself. It 
 cargo test --release --manifest-path extrablock_rs/Cargo.toml
 cargo build --release --manifest-path extrablock_rs/Cargo.toml
 ./extrablock_rs/target/release/extrablock -c config.json
+```

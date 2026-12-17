@@ -8,7 +8,7 @@ use flate2::read::GzDecoder;
 use flate2::write::GzEncoder;
 use flate2::Compression;
 use reqwest::header::USER_AGENT;
-use sha1::{Digest, Sha1};
+use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Read, Write};
@@ -151,7 +151,7 @@ pub fn download_top_domains_cached(
 
 pub fn top_extracted_path(offline_dir: &Path, source_path: &Path) -> PathBuf {
     let resolved = fs::canonicalize(source_path).unwrap_or_else(|_| source_path.to_path_buf());
-    let mut hasher = Sha1::new();
+    let mut hasher = Sha256::new();
     hasher.update(resolved.to_string_lossy().as_bytes());
     let hex = format!("{:x}", hasher.finalize());
     offline_dir
@@ -265,7 +265,7 @@ pub fn combined_top_extracted_spec(
         .iter()
         .map(|(p, sz, ns)| format!("{p}:{sz}:{ns}"))
         .collect();
-    let mut hasher = Sha1::new();
+    let mut hasher = Sha256::new();
     hasher.update(manifest.join("\n").as_bytes());
     let hex = format!("{:x}", hasher.finalize());
     let manifest_key = &hex[..20];

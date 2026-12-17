@@ -147,13 +147,7 @@ fn parse_domains_from_stripped_line(
         Cow::Borrowed(line)
     };
 
-    if lower.contains(" #") || lower.contains("\t#") {
-        if let Some(m) = INLINE_COMMENT_RE.find(&lower) {
-            lower = Cow::Owned(lower[..m.start()].trim().to_string());
-        }
-    }
-
-    let hosts_match = if lower.starts_with(['0', '1', ':']) {
+    let hosts_match = if lower.starts_with(['0', '1', ':', '[']) {
         HOSTS_RE.captures(&lower)
     } else {
         None
@@ -164,6 +158,12 @@ fn parse_domains_from_stripped_line(
         && COSMETIC_MARKERS.iter().any(|m| lower.contains(m))
     {
         return Vec::new();
+    }
+
+    if lower.contains(" #") || lower.contains("\t#") {
+        if let Some(m) = INLINE_COMMENT_RE.find(&lower) {
+            lower = Cow::Owned(lower[..m.start()].trim().to_string());
+        }
     }
 
     if lower.contains('$') && (lower.contains("$badfilter") || lower.contains(",badfilter")) {
@@ -262,13 +262,13 @@ pub fn parse_exception_domains(
         return Vec::new();
     };
     let mut rule = rest.trim().to_ascii_lowercase();
+    if COSMETIC_MARKERS.iter().any(|m| rule.contains(m)) {
+        return Vec::new();
+    }
     if rule.contains(" #") || rule.contains("\t#") {
         if let Some(m) = INLINE_COMMENT_RE.find(&rule) {
             rule = rule[..m.start()].trim().to_string();
         }
-    }
-    if COSMETIC_MARKERS.iter().any(|m| rule.contains(m)) {
-        return Vec::new();
     }
     let (mut address, options_part) = match rule.split_once('$') {
         Some((a, o)) => (a.to_string(), format!("${o}")),
@@ -309,7 +309,7 @@ pub fn parse_regex_from_line(
     if COSMETIC_MARKERS.iter().any(|m| line.contains(m)) {
         return None;
     }
-    if line.contains(" #") || line.contains("\t#") {
+    if !line.starts_with('/') && (line.contains(" #") || line.contains("\t#")) {
         if let Some(m) = INLINE_COMMENT_RE.find(&line) {
             line = line[..m.start()].trim().to_string();
         }
@@ -445,7 +445,6 @@ pub fn parse_lines_single_pass_with_flags<'a>(
     collect_exc: bool,
     collect_path_rules: bool,
 ) -> ParsedSource {
-    let _ = strict_domain_only;
     let mut out = ParsedSource::default();
     for raw_line in lines {
         out.line_count += 1;
@@ -462,14 +461,14 @@ pub fn parse_lines_single_pass_with_flags<'a>(
             continue;
         }
         let mut matched_domain = false;
-        for mut domain in parse_domains_from_stripped_line(line, true, accepted_options) {
+        for mut domain in parse_domains_from_stripped_line(line, strict_domain_only, accepted_options) {
             matched_domain = true;
             if strip_www {
                 if let Some(stripped) = domain.strip_prefix("www.") {
                     let is_two_label_sld = stripped.matches('.').count() == 1
                         && matches!(
                             stripped.split('.').next(),
-                            Some("co" | "com" | "org" | "net" | "edu" | "gov" | "ac" | "mil")
+                            Some("co" | "com" | "org" | "net" | "edu" | "gov" | "ac" | "mil" | "ne" | "or" | "go" | "id" | "me" | "ltd" | "plc")
                         );
                     if !is_two_label_sld && stripped.contains('.') && !is_localhost_name(stripped) {
                         domain = stripped.to_string();

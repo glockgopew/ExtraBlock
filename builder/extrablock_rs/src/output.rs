@@ -84,6 +84,7 @@ pub fn write_blocklist_file(
             }
         }
         writer.flush()?;
+        writer.get_ref().sync_all()?;
         Ok(writer.get_ref().metadata()?.len())
     })();
 
