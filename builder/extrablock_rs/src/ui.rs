@@ -48,16 +48,24 @@ impl CliStyle {
 }
 
 /// Format an integer with ASCII comma thousands separators (equivalent to Python `{n:,}`).
-pub fn format_commas(n: usize) -> String {
-    let s = n.to_string();
-    let mut out = String::with_capacity(s.len() + s.len() / 3);
-    for (idx, ch) in s.chars().rev().enumerate() {
-        if idx > 0 && idx % 3 == 0 {
-            out.push(',');
-        }
-        out.push(ch);
+pub fn format_commas(mut n: usize) -> String {
+    if n == 0 {
+        return "0".to_string();
     }
-    out.chars().rev().collect()
+    let mut buf = [0u8; 32];
+    let mut pos = buf.len();
+    let mut digits = 0usize;
+    while n > 0 {
+        if digits > 0 && digits % 3 == 0 {
+            pos -= 1;
+            buf[pos] = b',';
+        }
+        pos -= 1;
+        buf[pos] = b'0' + (n % 10) as u8;
+        n /= 10;
+        digits += 1;
+    }
+    String::from_utf8(buf[pos..].to_vec()).unwrap_or_default()
 }
 
 /// Format elapsed seconds into human-readable `Xs`, `Xm YYs`, or `Xh YYm ZZs`.
@@ -104,12 +112,13 @@ fn write_progress_line(style: &CliStyle, line: &str, is_final: bool) {
         }
     };
     let end = if is_final { "\n" } else { "" };
+    let mut out = io::stdout().lock();
     if style.enabled {
-        print!("\r{line}\x1b[K{end}");
+        let _ = write!(out, "\r{line}\x1b[K{end}");
     } else {
-        print!("\r{line:<100}\x1b[K{end}");
+        let _ = write!(out, "\r{line:<100}\x1b[K{end}");
     }
-    let _ = io::stdout().flush();
+    let _ = out.flush();
 }
 
 /// Update a single download progress line in place on TTYs.
@@ -122,6 +131,11 @@ pub fn render_download_progress(
     elapsed: f64,
     current_name: &str,
 ) {
+    let is_tty = io::stdout().is_terminal();
+    let is_final = done == total;
+    if !is_tty && done % 25 != 0 && !is_final {
+        return;
+    }
     let pct = if total > 0 {
         (done as f64 / total as f64) * 100.0
     } else {
@@ -139,9 +153,9 @@ pub fn render_download_progress(
         "  [{bar}] {pct:5.1}% ({done}/{total}) | OK: {ok_count} | Fail: {fail_count} | {} | {label}",
         format_duration(elapsed)
     );
-    if io::stdout().is_terminal() {
-        write_progress_line(style, &line, done == total);
-    } else if done % 25 == 0 || done == total {
+    if is_tty {
+        write_progress_line(style, &line, is_final);
+    } else {
         println!("{line}");
     }
 }
@@ -155,6 +169,11 @@ pub fn render_progress_bar(
     dead: usize,
     elapsed: f64,
 ) {
+    let is_tty = io::stdout().is_terminal();
+    let is_final = checked == total;
+    if !is_tty && checked % 1000 != 0 && !is_final {
+        return;
+    }
     let pct = if total > 0 {
         (checked as f64 / total as f64) * 100.0
     } else {
@@ -180,9 +199,9 @@ pub fn render_progress_bar(
         format_commas(if rate.is_finite() { rate.min(1e12).round() as usize } else { 0 }),
         format_duration(elapsed)
     );
-    if io::stdout().is_terminal() {
-        write_progress_line(style, &line, checked == total);
-    } else if checked % 1000 == 0 || checked == total {
+    if is_tty {
+        write_progress_line(style, &line, is_final);
+    } else {
         println!("{line}");
     }
 }

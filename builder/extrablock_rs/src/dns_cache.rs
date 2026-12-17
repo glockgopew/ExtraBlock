@@ -4,6 +4,7 @@ use crc32fast::Hasher as Crc32;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, OpenOptions};
+use std::fmt::Write as FmtWrite;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -182,12 +183,19 @@ impl DnsCache {
                         } else {
                             HashMap::new()
                         };
-                        if self.dead_enabled {
-                            let overlap: Vec<String> = alive
-                                .keys()
-                                .filter(|k| dead.contains_key(*k))
-                                .cloned()
-                                .collect();
+                        if self.dead_enabled && !alive.is_empty() && !dead.is_empty() {
+                            let overlap: Vec<String> = if dead.len() <= alive.len() {
+                                dead.keys()
+                                    .filter(|k| alive.contains_key(*k))
+                                    .cloned()
+                                    .collect()
+                            } else {
+                                alive
+                                    .keys()
+                                    .filter(|k| dead.contains_key(*k))
+                                    .cloned()
+                                    .collect()
+                            };
                             for d in overlap {
                                 if alive.get(&d).copied().unwrap_or(0)
                                     >= dead.get(&d).copied().unwrap_or(0)
@@ -308,6 +316,34 @@ impl DnsCache {
         self.inner.lock().map(|g| g.dead.len()).unwrap_or(0)
     }
 
+    /// Partition `domains` into `(fresh_alive, confirmed_dead, needs_check)` in one lock pass.
+    pub fn split_cached(&self, domains: &[String]) -> (Vec<String>, Vec<String>, Vec<String>) {
+        if !self.enabled {
+            return (Vec::new(), Vec::new(), domains.to_vec());
+        }
+        let guard = match self.inner.lock() {
+            Ok(g) => g,
+            Err(_) => return (Vec::new(), Vec::new(), domains.to_vec()),
+        };
+        let check_dead = self.dead_enabled && !guard.dead.is_empty();
+        if guard.alive.is_empty() && !check_dead {
+            return (Vec::new(), Vec::new(), domains.to_vec());
+        }
+        let mut fresh = Vec::with_capacity(domains.len() / 2);
+        let mut dead_hit = Vec::new();
+        let mut unknown = Vec::with_capacity(domains.len() / 2);
+        for d in domains {
+            if guard.alive.contains_key(d) {
+                fresh.push(d.clone());
+            } else if check_dead && guard.dead.contains_key(d) {
+                dead_hit.push(d.clone());
+            } else {
+                unknown.push(d.clone());
+            }
+        }
+        (fresh, dead_hit, unknown)
+    }
+
     /// Partition `domains` into `(fresh_alive, needs_check)`, preserving input order.
     pub fn split(&self, domains: &[String]) -> (Vec<String>, Vec<String>) {
         if !self.enabled {
@@ -320,8 +356,8 @@ impl DnsCache {
         if guard.alive.is_empty() {
             return (Vec::new(), domains.to_vec());
         }
-        let mut fresh = Vec::new();
-        let mut stale = Vec::new();
+        let mut fresh = Vec::with_capacity(domains.len() / 2);
+        let mut stale = Vec::with_capacity(domains.len() / 2);
         for d in domains {
             if guard.alive.contains_key(d) {
                 fresh.push(d.clone());
@@ -344,8 +380,8 @@ impl DnsCache {
         if guard.dead.is_empty() {
             return (Vec::new(), domains.to_vec());
         }
-        let mut dead_hit = Vec::new();
-        let mut rest = Vec::new();
+        let mut dead_hit = Vec::with_capacity(domains.len() / 2);
+        let mut rest = Vec::with_capacity(domains.len() / 2);
         for d in domains {
             if guard.dead.contains_key(d) {
                 dead_hit.push(d.clone());
@@ -369,13 +405,17 @@ impl DnsCache {
         {
             let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             for d in domains {
-                if d.is_empty() || d.chars().any(|c| c == '\t' || c == '\r' || c == '\n' || c == '\0') {
+                if d.is_empty() || d.bytes().any(|b| matches!(b, b'\t' | b'\r' | b'\n' | 0)) {
                     continue;
                 }
                 guard.alive.insert(d.clone(), now);
-                guard.wal_alive.insert(d.clone(), now);
-                guard.wal_dead.remove(&d);
-                guard.dead.remove(&d);
+                if !guard.wal_dead.is_empty() {
+                    guard.wal_dead.remove(&d);
+                }
+                if !guard.dead.is_empty() {
+                    guard.dead.remove(&d);
+                }
+                guard.wal_alive.insert(d, now);
                 changed = true;
             }
             if changed {
@@ -400,13 +440,17 @@ impl DnsCache {
         {
             let mut guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             for d in domains {
-                if d.is_empty() || d.chars().any(|c| c == '\t' || c == '\r' || c == '\n' || c == '\0') {
+                if d.is_empty() || d.bytes().any(|b| matches!(b, b'\t' | b'\r' | b'\n' | 0)) {
                     continue;
                 }
                 guard.dead.insert(d.clone(), now);
-                guard.wal_dead.insert(d.clone(), now);
-                guard.wal_alive.remove(&d);
-                guard.alive.remove(&d);
+                if !guard.wal_alive.is_empty() {
+                    guard.wal_alive.remove(&d);
+                }
+                if !guard.alive.is_empty() {
+                    guard.alive.remove(&d);
+                }
+                guard.wal_dead.insert(d, now);
                 changed = true;
             }
             if changed {
@@ -480,12 +524,12 @@ impl DnsCache {
         if wal_alive.is_empty() && wal_dead.is_empty() {
             return;
         }
-        let mut payload = String::new();
+        let mut payload = String::with_capacity((wal_alive.len() + wal_dead.len()) * 32);
         for (d, ts) in wal_alive {
-            payload.push_str(&format!("A\t{ts}\t{d}\n"));
+            let _ = writeln!(payload, "A\t{ts}\t{d}");
         }
         for (d, ts) in wal_dead {
-            payload.push_str(&format!("D\t{ts}\t{d}\n"));
+            let _ = writeln!(payload, "D\t{ts}\t{d}");
         }
         let _io = io_lock.lock().unwrap_or_else(|e| e.into_inner());
         let res = (|| -> std::io::Result<()> {

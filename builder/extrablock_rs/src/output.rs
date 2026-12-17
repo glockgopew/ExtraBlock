@@ -5,7 +5,7 @@ use crate::error::Result;
 use crate::ui::format_commas;
 use std::collections::HashSet;
 use std::fs::{self, File, OpenOptions};
-use std::io::{BufWriter, Write};
+use std::io::{BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 use zip::write::SimpleFileOptions;
@@ -36,7 +36,7 @@ pub fn write_blocklist_file(
     }
     let tmp_path = unique_tmp_path(output_path, "blocklist.txt");
 
-    let write_res = (|| -> std::io::Result<()> {
+    let write_res = (|| -> std::io::Result<u64> {
         let file = OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -84,19 +84,21 @@ pub fn write_blocklist_file(
             }
         }
         writer.flush()?;
-        writer.get_ref().sync_all()?;
-        Ok(())
+        Ok(writer.get_ref().metadata()?.len())
     })();
 
-    if let Err(err) = write_res {
-        let _ = fs::remove_file(&tmp_path);
-        return Err(err.into());
-    }
+    let size_bytes = match write_res {
+        Ok(sz) => sz,
+        Err(err) => {
+            let _ = fs::remove_file(&tmp_path);
+            return Err(err.into());
+        }
+    };
     if let Err(err) = atomic_replace(&tmp_path, output_path, 3, Duration::from_millis(150)) {
         let _ = fs::remove_file(&tmp_path);
         return Err(err.into());
     }
-    Ok(fs::metadata(output_path)?.len())
+    Ok(size_bytes)
 }
 
 /// Metadata used to populate ExtraBlock output headers.
@@ -181,18 +183,20 @@ pub fn write_bundle_zip(zip_path: &Path, files: &[PathBuf]) -> Result<u64> {
     }
     let tmp_path = unique_tmp_path(zip_path, "bundle.zip");
 
-    let res = (|| -> Result<()> {
+    let res = (|| -> Result<u64> {
         let file = OpenOptions::new()
             .write(true)
             .create_new(true)
             .open(&tmp_path)?;
-        let mut zip = ZipWriter::new(file);
+        let buf_file = BufWriter::with_capacity(256 * 1024, file);
+        let mut zip = ZipWriter::new(buf_file);
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Deflated)
+            .compression_level(Some(1))
             .large_file(true);
-        let mut seen_names: HashSet<String> = HashSet::new();
+        let mut seen_names: HashSet<String> = HashSet::with_capacity(files.len());
         for f in files {
-            let mut src = match File::open(f) {
+            let src = match File::open(f) {
                 Ok(fh) => fh,
                 Err(_) => return Err(crate::error::CombinerError::FileNotFound(f.clone())),
             };
@@ -207,22 +211,26 @@ pub fn write_bundle_zip(zip_path: &Path, files: &[PathBuf]) -> Result<u64> {
                 continue;
             }
             zip.start_file(name, options)?;
-            std::io::copy(&mut src, &mut zip)?;
+            let mut reader = BufReader::with_capacity(256 * 1024, src);
+            std::io::copy(&mut reader, &mut zip)?;
         }
-        let file = zip.finish()?;
-        file.sync_all()?;
-        Ok(())
+        let mut buf_file = zip.finish()?;
+        buf_file.flush()?;
+        Ok(buf_file.get_ref().metadata()?.len())
     })();
 
-    if let Err(err) = res {
-        let _ = fs::remove_file(&tmp_path);
-        return Err(err);
-    }
+    let size_bytes = match res {
+        Ok(sz) => sz,
+        Err(err) => {
+            let _ = fs::remove_file(&tmp_path);
+            return Err(err);
+        }
+    };
     if let Err(err) = atomic_replace(&tmp_path, zip_path, 3, Duration::from_millis(150)) {
         let _ = fs::remove_file(&tmp_path);
         return Err(err.into());
     }
-    Ok(fs::metadata(zip_path)?.len())
+    Ok(size_bytes)
 }
 
 #[cfg(test)]

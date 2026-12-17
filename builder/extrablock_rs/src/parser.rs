@@ -9,12 +9,6 @@ const COSMETIC_MARKERS: &[&str] = &["##", "#@#", "#?#", "#@$#", "#$#", "#%#"];
 const DNSMASQ_SINKS: &[&str] = &["", "0.0.0.0", "127.0.0.1", "::", "::1", "#"];
 const MAX_REGEX_LENGTH: usize = 512;
 
-static DOMAIN_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r"^(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{0,58}[a-z0-9])$",
-    )
-    .expect("valid DOMAIN_RE")
-});
 static HOSTS_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
         r"^(?:0\.0\.0\.0|127\.(?:25[0-5]|2[0-4]\d|[01]?\d?\d)\.(?:25[0-5]|2[0-4]\d|[01]?\d?\d)\.(?:25[0-5]|2[0-4]\d|[01]?\d?\d)|::1|::|\[::\]|0:0:0:0:0:0:0:1)\s+(.+)$",
@@ -56,10 +50,54 @@ fn is_localhost_name(candidate: &str) -> bool {
 
 /// Return `true` if `candidate` is a valid lowercase domain name (<= 253 bytes).
 pub fn is_valid_domain(candidate: &str) -> bool {
-    if candidate.is_empty() || candidate.len() > 253 || is_localhost_name(candidate) {
+    let bytes = candidate.as_bytes();
+    if bytes.is_empty() || bytes.len() > 253 || is_localhost_name(candidate) {
         return false;
     }
-    DOMAIN_RE.is_match(candidate)
+    let mut label_count = 0usize;
+    let mut start = 0usize;
+    let mut last_label: &[u8] = &[];
+    for i in 0..=bytes.len() {
+        if i == bytes.len() || bytes[i] == b'.' {
+            let label = &bytes[start..i];
+            if label.is_empty() || label.len() > 63 {
+                return false;
+            }
+            if i == bytes.len() {
+                last_label = label;
+            } else {
+                let first = label[0];
+                let last = label[label.len() - 1];
+                if !(first.is_ascii_lowercase() || first.is_ascii_digit() || first == b'_') {
+                    return false;
+                }
+                if !(last.is_ascii_lowercase() || last.is_ascii_digit() || last == b'_') {
+                    return false;
+                }
+                if !label
+                    .iter()
+                    .all(|&b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-')
+                {
+                    return false;
+                }
+            }
+            label_count += 1;
+            start = i + 1;
+        }
+    }
+    if label_count < 2 {
+        return false;
+    }
+    if last_label.len() >= 2 && last_label.len() <= 63 && last_label.iter().all(|b| b.is_ascii_lowercase()) {
+        return true;
+    }
+    if let Some(rest) = last_label.strip_prefix(b"xn--") {
+        return !rest.is_empty()
+            && rest.len() <= 59
+            && (rest[rest.len() - 1].is_ascii_lowercase() || rest[rest.len() - 1].is_ascii_digit())
+            && rest.iter().all(|&b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+    }
+    false
 }
 
 fn options_acceptable(options: Option<&str>, accepted: &HashSet<String>) -> bool {
@@ -386,6 +424,28 @@ pub fn parse_lines_single_pass<'a>(
     collect_regex: bool,
     collect_exc: bool,
 ) -> ParsedSource {
+    parse_lines_single_pass_with_flags(
+        lines,
+        strict_domain_only,
+        strip_www,
+        accepted_options,
+        collect_regex,
+        collect_exc,
+        !strict_domain_only,
+    )
+}
+
+/// Parse lines with explicit control over regex, exception, and path-rule collection.
+pub fn parse_lines_single_pass_with_flags<'a>(
+    lines: impl IntoIterator<Item = &'a str>,
+    strict_domain_only: bool,
+    strip_www: bool,
+    accepted_options: &HashSet<String>,
+    collect_regex: bool,
+    collect_exc: bool,
+    collect_path_rules: bool,
+) -> ParsedSource {
+    let _ = strict_domain_only;
     let mut out = ParsedSource::default();
     for raw_line in lines {
         out.line_count += 1;
@@ -411,7 +471,7 @@ pub fn parse_lines_single_pass<'a>(
                             stripped.split('.').next(),
                             Some("co" | "com" | "org" | "net" | "edu" | "gov" | "ac" | "mil")
                         );
-                    if !is_two_label_sld && stripped.contains('.') && is_valid_domain(stripped) {
+                    if !is_two_label_sld && stripped.contains('.') && !is_localhost_name(stripped) {
                         domain = stripped.to_string();
                     }
                 }
@@ -419,7 +479,7 @@ pub fn parse_lines_single_pass<'a>(
             out.raw_hits += 1;
             out.domains.insert(domain);
         }
-        if !matched_domain && !strict_domain_only && line.starts_with("||") {
+        if !matched_domain && collect_path_rules && line.starts_with("||") {
             if let Some(path_rule) = parse_path_rule_from_stripped_line(line, accepted_options) {
                 out.path_rules.insert(path_rule);
                 continue;
@@ -529,13 +589,19 @@ pub fn apply_path_exceptions(
 
 /// Drop subdomains already covered by a less-specific parent domain.
 fn has_ancestor_in_str(domain: &str, set: &HashSet<&str>) -> bool {
-    let mut rest = domain;
-    while let Some(dot) = rest.find('.') {
-        let parent = &rest[dot + 1..];
-        if set.contains(parent) {
+    let Some(last_dot) = domain.rfind('.') else {
+        return false;
+    };
+    let mut start = 0usize;
+    while let Some(rel) = domain[start..].find('.') {
+        let dot = start + rel;
+        if dot >= last_dot {
+            break;
+        }
+        if set.contains(&domain[dot + 1..]) {
             return true;
         }
-        rest = parent;
+        start = dot + 1;
     }
     false
 }
@@ -545,7 +611,10 @@ pub fn collapse_redundant_subdomains(mut domains: Vec<String>) -> (Vec<String>, 
         return (domains, 0);
     }
     let keep_mask: Vec<bool> = {
-        let domain_set: HashSet<&str> = domains.iter().map(String::as_str).collect();
+        let mut domain_set: HashSet<&str> = HashSet::with_capacity(domains.len());
+        for d in &domains {
+            domain_set.insert(d.as_str());
+        }
         domains
             .iter()
             .map(|d| !has_ancestor_in_str(d, &domain_set))

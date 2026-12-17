@@ -5,14 +5,15 @@ use crate::fetch::{build_safe_http_client, read_bounded};
 use crate::ui::{render_progress_bar, CliStyle};
 use rand::Rng;
 use reqwest::header::ACCEPT;
+use serde::de::IgnoredAny;
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, ToSocketAddrs, UdpSocket};
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tokio::net::UdpSocket as TokioUdpSocket;
-use tokio::sync::{Mutex as TokioMutex, Semaphore};
+use tokio::sync::Mutex as TokioMutex;
 
 pub const DNS_QTYPE_A: u16 = 1;
 pub const DNS_QTYPE_AAAA: u16 = 28;
@@ -144,12 +145,16 @@ pub fn has_dead_apex(domain: &str, dead_apexes: &HashSet<String>) -> bool {
 
 /// Probe a single UDP DNS resolver using `example.com`.
 pub fn probe_udp_dns_detail(dns_server: &str, timeout: Duration, port: u16) -> (bool, String) {
-    let target: SocketAddr = match (dns_server, port).to_socket_addrs() {
-        Ok(mut addrs) => match addrs.next() {
-            Some(a) => a,
-            None => return (false, "no address".to_string()),
-        },
-        Err(err) => return (false, err.to_string()),
+    let target: SocketAddr = if let Ok(ip) = dns_server.parse::<IpAddr>() {
+        SocketAddr::new(ip, port)
+    } else {
+        match (dns_server, port).to_socket_addrs() {
+            Ok(mut addrs) => match addrs.next() {
+                Some(a) => a,
+                None => return (false, "no address".to_string()),
+            },
+            Err(err) => return (false, err.to_string()),
+        }
     };
     let bind_addr: SocketAddr = if target.is_ipv6() {
         SocketAddr::new(IpAddr::V6(Ipv6Addr::UNSPECIFIED), 0)
@@ -266,10 +271,11 @@ pub fn resolver_group(server: &str) -> String {
     }
 }
 
-/// Simple token-bucket rate limiter for async UDP queries.
+/// Lock-free atomic pacing rate limiter for async UDP queries.
 struct AsyncRateLimiter {
-    interval: Duration,
-    next_allowed: TokioMutex<Instant>,
+    start: Instant,
+    interval_ns: u64,
+    next_allowed_ns: AtomicU64,
 }
 
 impl AsyncRateLimiter {
@@ -277,64 +283,107 @@ impl AsyncRateLimiter {
         if !rate_per_sec.is_finite() || rate_per_sec <= 0.0 {
             return None;
         }
-        let interval_secs = (1.0 / rate_per_sec).clamp(1e-6, 60.0);
+        let interval_ns = (1_000_000_000.0 / rate_per_sec).clamp(1_000.0, 60_000_000_000.0) as u64;
         Some(Self {
-            interval: Duration::from_secs_f64(interval_secs),
-            next_allowed: TokioMutex::new(Instant::now()),
+            start: Instant::now(),
+            interval_ns,
+            next_allowed_ns: AtomicU64::new(0),
         })
     }
 
     async fn acquire(&self) {
-        let sleep_until = {
-            let mut guard = self.next_allowed.lock().await;
-            let now = Instant::now();
-            let target = if *guard > now { *guard } else { now };
-            *guard = target + self.interval;
-            target
+        let now_ns = self.start.elapsed().as_nanos() as u64;
+        let mut cur = self.next_allowed_ns.load(Ordering::Relaxed);
+        let slot_ns = loop {
+            let target = if cur > now_ns { cur } else { now_ns };
+            let next = target.saturating_add(self.interval_ns);
+            match self.next_allowed_ns.compare_exchange_weak(
+                cur,
+                next,
+                Ordering::Relaxed,
+                Ordering::Relaxed,
+            ) {
+                Ok(_) => break target,
+                Err(actual) => cur = actual,
+            }
         };
-        let now = Instant::now();
-        if sleep_until > now {
-            tokio::time::sleep(sleep_until - now).await;
+        if slot_ns > now_ns {
+            tokio::time::sleep(Duration::from_nanos(slot_ns - now_ns)).await;
         }
     }
 }
 
-async fn udp_query_once(
-    addr: SocketAddr,
-    domain: &str,
-    qtype: u16,
-    timeout: Duration,
-) -> std::result::Result<(u8, u16), ()> {
-    let bind_addr: SocketAddr = if addr.is_ipv6() {
-        SocketAddr::new(IpAddr::V6(Ipv6Addr::UNSPECIFIED), 0)
-    } else {
-        SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), 0)
-    };
-    let sock = TokioUdpSocket::bind(bind_addr).await.map_err(|_| ())?;
-    sock.connect(addr).await.map_err(|_| ())?;
-    let tx_id: u16 = rand::thread_rng().gen();
-    let pkt = build_dns_query(domain, tx_id, qtype).map_err(|_| ())?;
-    sock.send(&pkt).await.map_err(|_| ())?;
-    let mut buf = [0u8; 512];
-    let recv_res = tokio::time::timeout(timeout, sock.recv(&mut buf)).await;
-    let n = recv_res.map_err(|_| ())?.map_err(|_| ())?;
-    let (resp_id, rcode, ancount) = parse_dns_response(&buf[..n]).map_err(|_| ())?;
-    if resp_id != tx_id || !question_matches(&buf[..n], &pkt[12..]) {
-        return Err(());
+/// Fast per-worker xorshift64 PRNG to avoid thread_rng CSPRNG overhead per DNS query.
+struct FastRng(u64);
+
+impl FastRng {
+    fn new(seed: u64) -> Self {
+        Self(if seed == 0 { 0x9e37_79b9_7f4a_7c15 } else { seed })
     }
-    Ok((rcode, ancount))
+
+    #[inline]
+    fn next_u64(&mut self) -> u64 {
+        let mut x = self.0;
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        self.0 = x;
+        x
+    }
+
+    #[inline]
+    fn next_u16(&mut self) -> u16 {
+        (self.next_u64() >> 16) as u16
+    }
 }
 
-async fn query_with_retry(
+async fn udp_query_on_socket(
+    sock_v4: Option<&TokioUdpSocket>,
+    sock_v6: Option<&TokioUdpSocket>,
     addr: SocketAddr,
-    domain: &str,
-    qtype: u16,
+    pkt: &mut [u8],
+    rng: &mut FastRng,
+    timeout: Duration,
+) -> std::result::Result<(u8, u16), ()> {
+    let sock = if addr.is_ipv6() {
+        sock_v6.ok_or(())?
+    } else {
+        sock_v4.ok_or(())?
+    };
+    let tx_id = rng.next_u16();
+    let id_bytes = tx_id.to_be_bytes();
+    pkt[0] = id_bytes[0];
+    pkt[1] = id_bytes[1];
+    sock.send_to(pkt, addr).await.map_err(|_| ())?;
+    let mut buf = [0u8; 512];
+    let recv_res = tokio::time::timeout(timeout, async {
+        loop {
+            let (n, from) = sock.recv_from(&mut buf).await.map_err(|_| ())?;
+            if from == addr {
+                if let Ok((resp_id, rcode, ancount)) = parse_dns_response(&buf[..n]) {
+                    if resp_id == tx_id && question_matches(&buf[..n], &pkt[12..]) {
+                        return Ok((rcode, ancount));
+                    }
+                }
+            }
+        }
+    })
+    .await;
+    recv_res.map_err(|_| ())?
+}
+
+async fn query_with_retry_sock(
+    sock_v4: Option<&TokioUdpSocket>,
+    sock_v6: Option<&TokioUdpSocket>,
+    addr: SocketAddr,
+    pkt: &mut [u8],
+    rng: &mut FastRng,
     timeout: Duration,
     retries: usize,
 ) -> std::result::Result<(u8, u16), ()> {
     let attempts = retries + 1;
     for attempt in 0..attempts {
-        if let Ok(res) = udp_query_once(addr, domain, qtype, timeout).await {
+        if let Ok(res) = udp_query_on_socket(sock_v4, sock_v6, addr, pkt, rng, timeout).await {
             return Ok(res);
         }
         if attempt + 1 < attempts {
@@ -344,24 +393,36 @@ async fn query_with_retry(
     Err(())
 }
 
+#[allow(clippy::too_many_arguments)]
 async fn check_domain_udp(
     domain: &str,
     addrs: &[SocketAddr],
+    sock_v4: Option<&TokioUdpSocket>,
+    sock_v6: Option<&TokioUdpSocket>,
+    rng: &mut FastRng,
     timeout: Duration,
     retries: usize,
+    failover_limit: usize,
     drop_nodata: bool,
     limiter: Option<&AsyncRateLimiter>,
 ) -> (Verdict, Option<usize>) {
-    let start_idx = rand::thread_rng().gen_range(0..addrs.len());
+    if let Some(lim) = limiter {
+        lim.acquire().await;
+    }
+    let Ok(mut pkt) = build_dns_query(domain, 0, DNS_QTYPE_A) else {
+        return (Verdict::Error, None);
+    };
+    let start_idx = (rng.next_u64() as usize) % addrs.len();
+    let max_tries = failover_limit.max(1).min(addrs.len());
     let mut a_verdict = Verdict::Error;
     let mut winning_idx: Option<usize> = None;
 
-    for offset in 0..addrs.len() {
+    for offset in 0..max_tries {
         let idx = (start_idx + offset) % addrs.len();
-        if let Some(lim) = limiter {
-            lim.acquire().await;
-        }
-        if let Ok((rcode, ancount)) = query_with_retry(addrs[idx], domain, DNS_QTYPE_A, timeout, retries).await {
+        if let Ok((rcode, ancount)) =
+            query_with_retry_sock(sock_v4, sock_v6, addrs[idx], &mut pkt, rng, timeout, retries)
+                .await
+        {
             let v = judge_a(rcode, ancount);
             if v != Verdict::Error {
                 a_verdict = v;
@@ -378,13 +439,17 @@ async fn check_domain_udp(
         return (Verdict::Error, None);
     }
 
-    for offset in 0..addrs.len() {
+    // Mutate QTYPE in-place from A (1) to AAAA (28) to avoid rebuilding the packet.
+    let qlen = pkt.len();
+    let qtype_bytes = DNS_QTYPE_AAAA.to_be_bytes();
+    pkt[qlen - 4] = qtype_bytes[0];
+    pkt[qlen - 3] = qtype_bytes[1];
+
+    for offset in 0..max_tries {
         let idx = (start_idx + offset) % addrs.len();
-        if let Some(lim) = limiter {
-            lim.acquire().await;
-        }
         if let Ok((rcode, ancount)) =
-            query_with_retry(addrs[idx], domain, DNS_QTYPE_AAAA, timeout, retries).await
+            query_with_retry_sock(sock_v4, sock_v6, addrs[idx], &mut pkt, rng, timeout, retries)
+                .await
         {
             let v = judge_aaaa(rcode, ancount, a_verdict, drop_nodata);
             if v != Verdict::Error {
@@ -403,6 +468,7 @@ pub struct DnsFilterOptions {
     pub timeout_secs: f64,
     pub dns_servers: Vec<String>,
     pub retries: usize,
+    pub failover_threshold: usize,
     pub max_domains_per_sec: f64,
     pub drop_nodata: bool,
     pub dns_mode: DnsMode,
@@ -418,7 +484,8 @@ impl Default for DnsFilterOptions {
             timeout_secs: 2.0,
             dns_servers: DEFAULT_DNS_SERVERS.iter().map(|s| s.to_string()).collect(),
             retries: 1,
-            max_domains_per_sec: 85.0,
+            failover_threshold: 2,
+            max_domains_per_sec: 2000.0,
             drop_nodata: false,
             dns_mode: DnsMode::Auto,
             label: "DNS".to_string(),
@@ -488,11 +555,17 @@ pub fn filter_dead_domains(
     let mut server_addrs = Vec::new();
     let mut server_groups = Vec::new();
     for srv in &active_servers {
-        if let Ok(mut addrs) = (srv.as_str(), 53u16).to_socket_addrs() {
-            if let Some(addr) = addrs.next() {
-                server_addrs.push(addr);
-                server_groups.push(resolver_group(srv));
-            }
+        let addr_opt = if let Ok(ip) = srv.parse::<IpAddr>() {
+            Some(SocketAddr::new(ip, 53))
+        } else {
+            (srv.as_str(), 53u16)
+                .to_socket_addrs()
+                .ok()
+                .and_then(|mut it| it.next())
+        };
+        if let Some(addr) = addr_opt {
+            server_addrs.push(addr);
+            server_groups.push(resolver_group(srv));
         }
     }
     if server_addrs.is_empty() {
@@ -512,78 +585,120 @@ pub fn filter_dead_domains(
     let alive_count = Arc::new(AtomicUsize::new(0));
     let dead_count = Arc::new(AtomicUsize::new(0));
 
-    let sem = Arc::new(Semaphore::new(opts.concurrency.max(1)));
+    let workers = opts.concurrency.max(1).min(total);
     let limiter = AsyncRateLimiter::new(opts.max_domains_per_sec).map(Arc::new);
     let addrs_arc = Arc::new(server_addrs);
+    let has_v4 = addrs_arc.iter().any(|a| a.is_ipv4());
+    let has_v6 = addrs_arc.iter().any(|a| a.is_ipv6());
+    let domains_arc: Arc<[String]> = Arc::from(domains.to_vec().into_boxed_slice());
+    let cursor = Arc::new(AtomicUsize::new(0));
+    let out_slots: Arc<TokioMutex<Vec<(Verdict, Option<usize>)>>> =
+        Arc::new(TokioMutex::new(vec![(Verdict::Error, None); total]));
+    let interrupt_arc = interrupt_flag.cloned();
+    let failover_limit = if opts.failover_threshold == 0 {
+        addrs_arc.len()
+    } else {
+        opts.failover_threshold
+    };
 
     let verdicts: Vec<(Verdict, Option<usize>)> = rt.block_on(async {
-        let mut handles = Vec::with_capacity(total);
-        for dom in domains {
-            if interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed)) {
-                break;
-            }
-            let permit = sem.clone().acquire_owned().await.unwrap();
-            let dom_owned = dom.clone();
+        let mut handles = Vec::with_capacity(workers);
+        for w_id in 0..workers {
             let addrs = Arc::clone(&addrs_arc);
+            let doms = Arc::clone(&domains_arc);
+            let cur = Arc::clone(&cursor);
+            let slots = Arc::clone(&out_slots);
             let lim = limiter.clone();
             let comp = Arc::clone(&completed);
             let alive_c = Arc::clone(&alive_count);
             let dead_c = Arc::clone(&dead_count);
+            let intr = interrupt_arc.clone();
             let quiet = opts.quiet;
-            let label = opts.label.clone();
             let retries = opts.retries;
             let drop_nodata = opts.drop_nodata;
-            let st = style.clone();
+            let st = style;
 
             handles.push(tokio::spawn(async move {
-                let _p = permit;
-                let (v, win_idx) = check_domain_udp(
-                    &dom_owned,
-                    &addrs,
-                    timeout,
-                    retries,
-                    drop_nodata,
-                    lim.as_deref(),
-                )
-                .await;
-                let done = comp.fetch_add(1, Ordering::Relaxed) + 1;
-                match v {
-                    Verdict::Alive | Verdict::Error => {
-                        alive_c.fetch_add(1, Ordering::Relaxed);
+                let sock_v4 = if has_v4 {
+                    TokioUdpSocket::bind(SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), 0))
+                        .await
+                        .ok()
+                } else {
+                    None
+                };
+                let sock_v6 = if has_v6 {
+                    TokioUdpSocket::bind(SocketAddr::new(IpAddr::V6(Ipv6Addr::UNSPECIFIED), 0))
+                        .await
+                        .ok()
+                } else {
+                    None
+                };
+                let seed = rand::thread_rng().gen::<u64>() ^ ((w_id as u64).wrapping_mul(0x9e37_79b9));
+                let mut rng = FastRng::new(seed);
+                let mut local_results: Vec<(usize, Verdict, Option<usize>)> = Vec::with_capacity(64);
+
+                loop {
+                    if intr.as_ref().is_some_and(|f| f.load(Ordering::Relaxed)) {
+                        break;
                     }
-                    Verdict::Nx | Verdict::Dead => {
-                        dead_c.fetch_add(1, Ordering::Relaxed);
+                    let idx = cur.fetch_add(1, Ordering::Relaxed);
+                    if idx >= total {
+                        break;
+                    }
+                    let (v, win_idx) = check_domain_udp(
+                        &doms[idx],
+                        &addrs,
+                        sock_v4.as_ref(),
+                        sock_v6.as_ref(),
+                        &mut rng,
+                        timeout,
+                        retries,
+                        failover_limit,
+                        drop_nodata,
+                        lim.as_deref(),
+                    )
+                    .await;
+                    local_results.push((idx, v, win_idx));
+                    let done = comp.fetch_add(1, Ordering::Relaxed) + 1;
+                    match v {
+                        Verdict::Alive | Verdict::Error => {
+                            alive_c.fetch_add(1, Ordering::Relaxed);
+                        }
+                        Verdict::Nx | Verdict::Dead => {
+                            dead_c.fetch_add(1, Ordering::Relaxed);
+                        }
+                    }
+                    if !quiet && (done % 500 == 0 || done == total) {
+                        render_progress_bar(
+                            &st,
+                            done,
+                            total,
+                            alive_c.load(Ordering::Relaxed),
+                            dead_c.load(Ordering::Relaxed),
+                            start.elapsed().as_secs_f64(),
+                        );
+                    }
+                    if local_results.len() >= 256 {
+                        let mut guard = slots.lock().await;
+                        for (i, rv, rw) in local_results.drain(..) {
+                            guard[i] = (rv, rw);
+                        }
                     }
                 }
-                if !quiet && (done % 500 == 0 || done == total) {
-                    let _ = &label;
-                    render_progress_bar(
-                        &st,
-                        done,
-                        total,
-                        alive_c.load(Ordering::Relaxed),
-                        dead_c.load(Ordering::Relaxed),
-                        start.elapsed().as_secs_f64(),
-                    );
+                if !local_results.is_empty() {
+                    let mut guard = slots.lock().await;
+                    for (i, rv, rw) in local_results.drain(..) {
+                        guard[i] = (rv, rw);
+                    }
                 }
-                (v, win_idx)
             }));
         }
 
-        let interrupted = interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed));
-        if interrupted {
-            for h in &handles {
-                h.abort();
-            }
-        }
-        let mut out = Vec::with_capacity(handles.len());
         for h in handles {
-            match h.await {
-                Ok(res) => out.push(res),
-                Err(_) => out.push((Verdict::Error, None)),
-            }
+            let _ = h.await;
         }
-        out
+        let guard = out_slots.lock().await;
+        guard.clone()
     });
 
     if interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed)) {
@@ -591,12 +706,19 @@ pub fn filter_dead_domains(
     }
 
     let mut result = DnsFilterResult::default();
-    let mut newly_alive = Vec::new();
+    let track_cache = cache.is_some_and(|c| c.enabled);
+    let mut newly_alive = if track_cache {
+        Vec::with_capacity(domains.len() / 2)
+    } else {
+        Vec::new()
+    };
     for (dom, (v, win_idx)) in domains.iter().zip(verdicts.into_iter()) {
         match v {
             Verdict::Alive => {
                 result.alive.push(dom.clone());
-                newly_alive.push(dom.clone());
+                if track_cache {
+                    newly_alive.push(dom.clone());
+                }
             }
             Verdict::Error => {
                 // Fail-open on transient DNS errors so live domains aren't lost.
@@ -623,7 +745,9 @@ pub fn filter_dead_domains(
                     result.dropped_nodata_domains.push(dom.clone());
                 } else {
                     result.alive.push(dom.clone());
-                    newly_alive.push(dom.clone());
+                    if track_cache {
+                        newly_alive.push(dom.clone());
+                    }
                 }
             }
         }
@@ -640,16 +764,16 @@ struct DohResponse {
     #[serde(rename = "Status")]
     status: Option<u8>,
     #[serde(rename = "Answer")]
-    answer: Option<Vec<serde_json::Value>>,
+    answer: Option<Vec<IgnoredAny>>,
 }
 
-fn doh_endpoint_for_server(server: &str) -> String {
+fn doh_endpoint_for_server(server: &str) -> &'static str {
     match server {
-        "1.1.1.1" | "1.0.0.1" => "https://cloudflare-dns.com/dns-query".to_string(),
-        "8.8.8.8" | "8.8.4.4" => "https://dns.google/resolve".to_string(),
-        "9.9.9.9" | "149.112.112.112" => "https://cloudflare-dns.com/dns-query".to_string(),
-        "94.140.14.14" | "94.140.15.15" => "https://dns.adguard-dns.com/resolve".to_string(),
-        _ => "https://cloudflare-dns.com/dns-query".to_string(),
+        "1.1.1.1" | "1.0.0.1" => "https://cloudflare-dns.com/dns-query",
+        "8.8.8.8" | "8.8.4.4" => "https://dns.google/resolve",
+        "9.9.9.9" | "149.112.112.112" => "https://cloudflare-dns.com/dns-query",
+        "94.140.14.14" | "94.140.15.15" => "https://dns.adguard-dns.com/resolve",
+        _ => "https://cloudflare-dns.com/dns-query",
     }
 }
 
@@ -661,11 +785,22 @@ fn filter_dead_domains_doh(
     interrupt_flag: Option<&Arc<AtomicBool>>,
 ) -> Result<DnsFilterResult> {
     let client = build_safe_http_client(Duration::from_secs_f64(if opts.timeout_secs.is_finite() { opts.timeout_secs.clamp(1.0, 60.0) } else { 2.0 }))?;
-    let endpoint = doh_endpoint_for_server(servers.first().map(|s| s.as_str()).unwrap_or("1.1.1.1"));
+    let mut endpoints: Vec<(&'static str, String)> = Vec::new();
+    let mut seen_ep: HashSet<&'static str> = HashSet::new();
+    for srv in servers {
+        let ep = doh_endpoint_for_server(srv.as_str());
+        if seen_ep.insert(ep) {
+            endpoints.push((ep, resolver_group(srv.as_str())));
+        }
+    }
+    if endpoints.is_empty() {
+        endpoints.push(("https://cloudflare-dns.com/dns-query", "cloudflare".to_string()));
+    }
     let mut result = DnsFilterResult {
         used_doh: true,
         ..Default::default()
     };
+    let track_cache = cache.is_some_and(|c| c.enabled);
     let mut newly_alive = Vec::new();
     let style = CliStyle::detect();
     let start = Instant::now();
@@ -675,9 +810,10 @@ fn filter_dead_domains_doh(
         if interrupt_flag.is_some_and(|f| f.load(Ordering::Relaxed)) {
             return Err(CombinerError::Interrupted);
         }
+        let (endpoint, doh_group) = &endpoints[idx % endpoints.len()];
         let query_doh = |qtype: &str| -> Option<(u8, u16)> {
             let r = client
-                .get(&endpoint)
+                .get(*endpoint)
                 .query(&[("name", dom.as_str()), ("type", qtype)])
                 .header(ACCEPT, "application/dns-json")
                 .send()
@@ -699,11 +835,12 @@ fn filter_dead_domains_doh(
                 None => Verdict::Error,
             },
         };
-        let doh_group = resolver_group(servers.first().map(|s| s.as_str()).unwrap_or("1.1.1.1"));
         match verdict {
             Verdict::Alive => {
                 result.alive.push(dom.clone());
-                newly_alive.push(dom.clone());
+                if track_cache {
+                    newly_alive.push(dom.clone());
+                }
             }
             Verdict::Error => {
                 result.alive.push(dom.clone());
@@ -716,7 +853,7 @@ fn filter_dead_domains_doh(
                         .prior_nx_groups
                         .entry(dom.clone())
                         .or_default()
-                        .insert(doh_group);
+                        .insert(doh_group.clone());
                 }
             }
             Verdict::Dead => {
@@ -725,7 +862,9 @@ fn filter_dead_domains_doh(
                     result.dropped_nodata_domains.push(dom.clone());
                 } else {
                     result.alive.push(dom.clone());
-                    newly_alive.push(dom.clone());
+                    if track_cache {
+                        newly_alive.push(dom.clone());
+                    }
                 }
             }
         }
@@ -775,19 +914,23 @@ pub fn confirm_dead_domains(
     } else {
         required_resolvers
     };
-    let mut unique_servers: Vec<String> = Vec::new();
+    let mut seen_srv: HashSet<&str> = HashSet::with_capacity(resolvers.len());
+    let mut srv_addrs: Vec<(String, SocketAddr, String)> = Vec::with_capacity(resolvers.len());
     for srv in resolvers {
-        if !srv.is_empty() && !unique_servers.contains(srv) {
-            unique_servers.push(srv.clone());
+        if srv.is_empty() || !seen_srv.insert(srv.as_str()) {
+            continue;
         }
-    }
-    let mut srv_addrs: Vec<(String, SocketAddr, String)> = Vec::new();
-    for srv in &unique_servers {
-        if let Ok(mut addrs) = (srv.as_str(), 53u16).to_socket_addrs() {
-            if let Some(addr) = addrs.next() {
-                let grp = resolver_group(&addr.ip().to_string());
-                srv_addrs.push((srv.clone(), addr, grp));
-            }
+        let addr_opt = if let Ok(ip) = srv.parse::<IpAddr>() {
+            Some(SocketAddr::new(ip, 53))
+        } else {
+            (srv.as_str(), 53u16)
+                .to_socket_addrs()
+                .ok()
+                .and_then(|mut it| it.next())
+        };
+        if let Some(addr) = addr_opt {
+            let grp = resolver_group(srv);
+            srv_addrs.push((srv.clone(), addr, grp));
         }
     }
     let distinct_groups: HashSet<&str> = srv_addrs.iter().map(|(_, _, g)| g.as_str()).collect();
@@ -803,78 +946,157 @@ pub fn confirm_dead_domains(
         });
     }
 
+    // Short-circuit domains already confirmed by prior_nx_groups without building a Tokio runtime.
+    let mut res = ConfirmDeadResult::default();
+    let mut remaining: Vec<String> = Vec::with_capacity(domains.len());
+    for dom in domains {
+        let prior_len = prior_nx_groups
+            .and_then(|m| m.get(dom))
+            .map(|s| s.len())
+            .unwrap_or(0);
+        if prior_len >= required {
+            res.confirmed_dead.push(dom.clone());
+        } else {
+            remaining.push(dom.clone());
+        }
+    }
+    if remaining.is_empty() {
+        return Ok(res);
+    }
+
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
     let timeout = Duration::from_secs_f64(if timeout_secs.is_finite() { timeout_secs.clamp(0.2, 60.0) } else { 2.0 });
-    let sem = Arc::new(Semaphore::new(concurrency.max(1)));
+    let rem_len = remaining.len();
+    let workers = concurrency.max(1).min(rem_len);
     let addrs_arc = Arc::new(srv_addrs);
+    let has_v4 = addrs_arc.iter().any(|(_, a, _)| a.is_ipv4());
+    let has_v6 = addrs_arc.iter().any(|(_, a, _)| a.is_ipv6());
     let prior_arc = Arc::new(prior_nx_groups.cloned().unwrap_or_default());
+    let rem_arc: Arc<[String]> = Arc::from(remaining.into_boxed_slice());
+    let cursor = Arc::new(AtomicUsize::new(0));
+    let out_slots: Arc<TokioMutex<Vec<Verdict>>> = Arc::new(TokioMutex::new(vec![Verdict::Error; rem_len]));
 
-    let verdicts: Vec<(String, Verdict)> = rt.block_on(async {
-        let mut handles = Vec::with_capacity(domains.len());
-        for dom in domains {
-            let permit = sem.clone().acquire_owned().await.unwrap();
-            let dom_owned = dom.clone();
+    let verdicts: Vec<Verdict> = rt.block_on(async {
+        let mut handles = Vec::with_capacity(workers);
+        for w_id in 0..workers {
             let addrs = Arc::clone(&addrs_arc);
             let prior = Arc::clone(&prior_arc);
+            let doms = Arc::clone(&rem_arc);
+            let cur = Arc::clone(&cursor);
+            let slots = Arc::clone(&out_slots);
+
             handles.push(tokio::spawn(async move {
-                let _p = permit;
-                let mut nx_groups: HashSet<String> =
-                    prior.get(&dom_owned).cloned().unwrap_or_default();
-                let mut saw_alive = false;
-                for (_srv, addr, grp) in addrs.iter() {
-                    if nx_groups.contains(grp) {
-                        continue;
-                    }
-                    if nx_groups.len() >= required {
+                let sock_v4 = if has_v4 {
+                    TokioUdpSocket::bind(SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), 0))
+                        .await
+                        .ok()
+                } else {
+                    None
+                };
+                let sock_v6 = if has_v6 {
+                    TokioUdpSocket::bind(SocketAddr::new(IpAddr::V6(Ipv6Addr::UNSPECIFIED), 0))
+                        .await
+                        .ok()
+                } else {
+                    None
+                };
+                let seed = rand::thread_rng().gen::<u64>() ^ ((w_id as u64).wrapping_mul(0x9e37_79b9));
+                let mut rng = FastRng::new(seed);
+                let mut local: Vec<(usize, Verdict)> = Vec::with_capacity(64);
+
+                loop {
+                    let idx = cur.fetch_add(1, Ordering::Relaxed);
+                    if idx >= rem_len {
                         break;
                     }
-                    if let Ok((rcode, ancount)) =
-                        query_with_retry(*addr, &dom_owned, DNS_QTYPE_A, timeout, 1).await
-                    {
-                        let va = judge_a(rcode, ancount);
-                        if va == Verdict::Alive {
-                            saw_alive = true;
-                            break;
-                        }
-                        if va == Verdict::Nx || va == Verdict::Dead {
-                            if let Ok((rcode6, ancount6)) =
-                                query_with_retry(*addr, &dom_owned, DNS_QTYPE_AAAA, timeout, 1).await
+                    let dom = &doms[idx];
+                    let mut nx_groups: HashSet<String> =
+                        prior.get(dom).cloned().unwrap_or_default();
+                    let mut saw_alive = false;
+                    if let Ok(mut pkt) = build_dns_query(dom, 0, DNS_QTYPE_A) {
+                        for (_srv, addr, grp) in addrs.iter() {
+                            if nx_groups.contains(grp) {
+                                continue;
+                            }
+                            if nx_groups.len() >= required {
+                                break;
+                            }
+                            let qlen = pkt.len();
+                            let a_bytes = DNS_QTYPE_A.to_be_bytes();
+                            pkt[qlen - 4] = a_bytes[0];
+                            pkt[qlen - 3] = a_bytes[1];
+                            if let Ok((rcode, ancount)) = query_with_retry_sock(
+                                sock_v4.as_ref(),
+                                sock_v6.as_ref(),
+                                *addr,
+                                &mut pkt,
+                                &mut rng,
+                                timeout,
+                                1,
+                            )
+                            .await
                             {
-                                let v6 = judge_aaaa(rcode6, ancount6, va, drop_nodata);
-                                if v6 == Verdict::Alive {
+                                let va = judge_a(rcode, ancount);
+                                if va == Verdict::Alive {
                                     saw_alive = true;
                                     break;
                                 }
-                                if v6 == Verdict::Nx || (drop_nodata && v6 == Verdict::Dead) {
-                                    nx_groups.insert(grp.clone());
+                                if va == Verdict::Nx || va == Verdict::Dead {
+                                    let aaaa_bytes = DNS_QTYPE_AAAA.to_be_bytes();
+                                    pkt[qlen - 4] = aaaa_bytes[0];
+                                    pkt[qlen - 3] = aaaa_bytes[1];
+                                    if let Ok((rcode6, ancount6)) = query_with_retry_sock(
+                                        sock_v4.as_ref(),
+                                        sock_v6.as_ref(),
+                                        *addr,
+                                        &mut pkt,
+                                        &mut rng,
+                                        timeout,
+                                        1,
+                                    )
+                                    .await
+                                    {
+                                        let v6 = judge_aaaa(rcode6, ancount6, va, drop_nodata);
+                                        if v6 == Verdict::Alive {
+                                            saw_alive = true;
+                                            break;
+                                        }
+                                        if v6 == Verdict::Nx || (drop_nodata && v6 == Verdict::Dead) {
+                                            nx_groups.insert(grp.clone());
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
+                    let final_v = if saw_alive {
+                        Verdict::Alive
+                    } else if nx_groups.len() >= required {
+                        Verdict::Nx
+                    } else {
+                        Verdict::Error
+                    };
+                    local.push((idx, final_v));
                 }
-                let final_v = if saw_alive {
-                    Verdict::Alive
-                } else if nx_groups.len() >= required {
-                    Verdict::Nx
-                } else {
-                    Verdict::Error
-                };
-                (dom_owned, final_v)
+                if !local.is_empty() {
+                    let mut guard = slots.lock().await;
+                    for (i, v) in local {
+                        guard[i] = v;
+                    }
+                }
             }));
         }
-        let mut out = Vec::with_capacity(handles.len());
         for h in handles {
-            if let Ok(item) = h.await {
-                out.push(item);
-            }
+            let _ = h.await;
         }
-        out
+        let guard = out_slots.lock().await;
+        guard.clone()
     });
 
-    let mut res = ConfirmDeadResult::default();
-    for (dom, v) in verdicts {
+    for (i, v) in verdicts.into_iter().enumerate() {
+        let dom = rem_arc[i].clone();
         match v {
             Verdict::Alive => res.alive.push(dom),
             Verdict::Nx | Verdict::Dead => res.confirmed_dead.push(dom),

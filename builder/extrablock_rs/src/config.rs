@@ -7,11 +7,11 @@ use std::path::{Component, Path, PathBuf};
 pub const DEFAULT_CONFIG_NAME: &str = "config.json";
 pub const CISCO_TOP_1M_URL: &str =
     "https://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip";
-pub const DEFAULT_DNS_MAX_DOMAINS_PER_SEC: f64 = 85.0;
+pub const DEFAULT_DNS_MAX_DOMAINS_PER_SEC: f64 = 2000.0;
 pub const BLOCKLISTS_CACHE_DIR_NAME: &str = "blocklists";
 pub const DEFAULT_BLOCKLIST_CACHE_MAX_AGE_HOURS: f64 = 3.0;
 pub const DEFAULT_BLOCKLIST_STALE_MAX_AGE_DAYS: f64 = 7.0;
-pub const DEFAULT_DNS_CONCURRENCY: usize = 64;
+pub const DEFAULT_DNS_CONCURRENCY: usize = 512;
 pub const DEFAULT_DNS_CACHE_FILE: &str = "dns_cache.json";
 pub const DEFAULT_DNS_CACHE_TTL_DAYS: f64 = 7.0;
 pub const DEFAULT_DNS_DEAD_CACHE_TTL_DAYS: f64 = 2.0;
@@ -116,17 +116,17 @@ pub fn load_config(config_path: &Path) -> Result<serde_json::Map<String, Value>>
         Err(err) => return Err(err.into()),
     };
     let value: Value = serde_json::from_str(&text)?;
-    let obj = value.as_object().ok_or_else(|| {
-        CombinerError::InvalidConfig(
+    let Value::Object(obj) = value else {
+        return Err(CombinerError::InvalidConfig(
             "Config must be a JSON object containing a 'blocklists' list.".to_string(),
-        )
-    })?;
+        ));
+    };
     if !obj.get("blocklists").is_some_and(Value::is_array) {
         return Err(CombinerError::InvalidConfig(
             "Config must be a JSON object containing a 'blocklists' list.".to_string(),
         ));
     }
-    Ok(obj.clone())
+    Ok(obj)
 }
 
 /// Normalize a path lexically without requiring the target to already exist on disk.
@@ -446,7 +446,7 @@ pub fn normalize_lite_entries(raw_entries: &[Value]) -> Result<Vec<LiteEntry>> {
 
 /// Select TIF domains that are not already present in the Plus output set.
 pub fn select_tif_domains(tif_all: &[String], plus_set: &HashSet<String>) -> (Vec<String>, usize) {
-    let mut selected = Vec::new();
+    let mut selected = Vec::with_capacity(tif_all.len());
     let mut seen: HashSet<&str> = HashSet::with_capacity(tif_all.len());
     let mut overlap = 0usize;
     for d in tif_all {
@@ -454,6 +454,28 @@ pub fn select_tif_domains(tif_all: &[String], plus_set: &HashSet<String>) -> (Ve
             continue;
         }
         if plus_set.contains(d) {
+            overlap += 1;
+        } else {
+            selected.push(d.clone());
+        }
+    }
+    (selected, overlap)
+}
+
+/// Zero-clone variant using sorted slices instead of materializing a `HashSet<String>`.
+pub fn select_tif_domains_sorted(
+    tif_all: &[String],
+    plus_sorted: &[String],
+    dead_sorted: &[String],
+) -> (Vec<String>, usize) {
+    let mut selected = Vec::with_capacity(tif_all.len());
+    let mut seen: HashSet<&str> = HashSet::with_capacity(tif_all.len());
+    let mut overlap = 0usize;
+    for d in tif_all {
+        if !seen.insert(d.as_str()) {
+            continue;
+        }
+        if plus_sorted.binary_search(d).is_ok() || dead_sorted.binary_search(d).is_ok() {
             overlap += 1;
         } else {
             selected.push(d.clone());

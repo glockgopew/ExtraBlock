@@ -1,7 +1,7 @@
 use crate::config::{resolve_confined_path, CISCO_TOP_1M_URL};
 use crate::dns_cache::atomic_replace;
 use crate::error::{CombinerError, Result};
-use crate::fetch::{build_safe_http_client, read_bounded, sanitize_cache_filename, unique_tmp_path, validate_outbound_url, MAX_DECOMPRESSED_BYTES};
+use crate::fetch::{build_safe_http_client, sanitize_cache_filename, unique_tmp_path, validate_outbound_url, MAX_DECOMPRESSED_BYTES};
 use crate::parser::is_valid_domain;
 use crc32fast::Hasher as Crc32;
 use flate2::read::GzDecoder;
@@ -25,7 +25,6 @@ pub const TOP_EXTRACTED_SUBDIR: &str = "_extracted";
 pub const TOP_EXTRACTED_FORMAT: &str = "v1";
 pub const TOP_EXTRACTED_UNUSED_DAYS: f64 = 14.0;
 pub const MAX_TOP_DOMAINS_BYTES: usize = 512 * 1024 * 1024;
-const TOP_EXTRACTED_FLUSH: usize = 200_000;
 
 /// Return every domain plus each non-TLD ancestor (what a top-list lookup can match).
 pub fn build_needed_names<'a, I>(domains: I) -> HashSet<String>
@@ -97,19 +96,26 @@ pub fn download_top_domains_cached(
                 .get(reqwest::header::CONTENT_LENGTH)
                 .and_then(|v| v.to_str().ok())
                 .and_then(|s| s.parse::<usize>().ok());
-            let bytes = read_bounded(resp, MAX_TOP_DOMAINS_BYTES)?;
-            if let Some(exp) = expected_len {
-                if bytes.len() < exp {
-                    return Err(CombinerError::Runtime(format!(
-                        "Incomplete read for {url}: got {} of {exp}",
-                        bytes.len()
-                    )));
-                }
-            }
             if let Some(parent) = cache_path.parent() {
                 fs::create_dir_all(parent)?;
             }
-            fs::write(&tmp_path, &bytes)?;
+            let out_file = File::create(&tmp_path)?;
+            let mut out_writer = BufWriter::with_capacity(256 * 1024, out_file);
+            let mut bounded_reader = resp.take((MAX_TOP_DOMAINS_BYTES as u64) + 1);
+            let written = std::io::copy(&mut bounded_reader, &mut out_writer)?;
+            if written > MAX_TOP_DOMAINS_BYTES as u64 {
+                return Err(CombinerError::SizeLimitExceeded {
+                    limit: MAX_TOP_DOMAINS_BYTES,
+                });
+            }
+            out_writer.flush()?;
+            if let Some(exp) = expected_len {
+                if (written as usize) < exp {
+                    return Err(CombinerError::Runtime(format!(
+                        "Incomplete read for {url}: got {written} of {exp}"
+                    )));
+                }
+            }
             atomic_replace(&tmp_path, cache_path, 3, Duration::from_millis(150))?;
             Ok(())
         })();
@@ -157,13 +163,13 @@ pub fn top_extracted_path(offline_dir: &Path, source_path: &Path) -> PathBuf {
 pub fn top_extracted_header(source_path: &Path) -> Result<Vec<u8>> {
     let meta = fs::metadata(source_path)?;
     let size = meta.len();
-    let mtime_ns = meta
+    let mtime_s = meta
         .modified()
         .ok()
         .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-        .map(|d| d.as_nanos())
+        .map(|d| d.as_secs())
         .unwrap_or(0);
-    Ok(format!("#extracted {TOP_EXTRACTED_FORMAT} {size} {mtime_ns}\n").into_bytes())
+    Ok(format!("#extracted {TOP_EXTRACTED_FORMAT} {size} {mtime_s}\n").into_bytes())
 }
 
 /// Read matching `needed` domains from a gzipped extracted-names cache file.
@@ -238,20 +244,20 @@ pub fn combined_top_extracted_spec(
     if source_paths.len() < 2 {
         return None;
     }
-    let mut resolved_items: Vec<(String, u64, u128)> = Vec::with_capacity(source_paths.len());
+    let mut resolved_items: Vec<(String, u64, u64)> = Vec::with_capacity(source_paths.len());
     for sp in source_paths {
         let resolved = fs::canonicalize(sp).ok()?;
         let meta = fs::metadata(&resolved).ok()?;
-        let mtime_ns = meta
+        let mtime_s = meta
             .modified()
             .ok()
             .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-            .map(|d| d.as_nanos())
+            .map(|d| d.as_secs())
             .unwrap_or(0);
         resolved_items.push((
             resolved.to_string_lossy().to_string(),
             meta.len(),
-            mtime_ns,
+            mtime_s,
         ));
     }
     resolved_items.sort_by(|a, b| a.0.cmp(&b.0));
@@ -345,16 +351,23 @@ pub fn build_combined_top_extracted(
 
         {
             let out_file = File::create(&tmp_out)?;
-            let mut gz_out = GzEncoder::new(BufWriter::new(out_file), Compression::fast());
+            let mut gz_out = GzEncoder::new(BufWriter::with_capacity(256 * 1024, out_file), Compression::fast());
             gz_out.write_all(combined_header)?;
+            let mut line = String::new();
             for bp in &bucket_paths {
                 let bf = File::open(bp)?;
-                let reader = BufReader::with_capacity(128 * 1024, bf);
+                let mut reader = BufReader::with_capacity(128 * 1024, bf);
                 let mut seen: HashSet<String> = HashSet::new();
-                for l in reader.lines().map_while(std::result::Result::ok) {
-                    if seen.insert(l.clone()) {
-                        gz_out.write_all(l.as_bytes())?;
+                loop {
+                    line.clear();
+                    if reader.read_line(&mut line)? == 0 {
+                        break;
+                    }
+                    let trimmed = line.trim_end_matches(['\r', '\n']);
+                    if !trimmed.is_empty() && !seen.contains(trimmed) {
+                        gz_out.write_all(trimmed.as_bytes())?;
                         gz_out.write_all(b"\n")?;
+                        seen.insert(trimmed.to_string());
                     }
                 }
                 let _ = fs::remove_file(bp);
@@ -377,7 +390,6 @@ struct TopExtractedWriter {
     path: PathBuf,
     tmp_path: PathBuf,
     gz: Option<GzEncoder<BufWriter<File>>>,
-    buf: Vec<String>,
     failed: bool,
 }
 
@@ -393,13 +405,12 @@ impl TopExtractedWriter {
             fs::create_dir_all(parent)?;
         }
         let file = File::create(&tmp_path)?;
-        let mut gz = GzEncoder::new(BufWriter::new(file), Compression::fast());
+        let mut gz = GzEncoder::new(BufWriter::with_capacity(256 * 1024, file), Compression::fast());
         gz.write_all(header)?;
         Ok(Self {
             path,
             tmp_path,
             gz: Some(gz),
-            buf: Vec::with_capacity(1024),
             failed: false,
         })
     }
@@ -408,32 +419,14 @@ impl TopExtractedWriter {
         if self.failed {
             return;
         }
-        self.buf.push(name.to_string());
-        if self.buf.len() >= TOP_EXTRACTED_FLUSH {
-            self.flush();
-        }
-    }
-
-    fn flush(&mut self) {
-        if self.buf.is_empty() || self.failed {
-            return;
-        }
         if let Some(gz) = self.gz.as_mut() {
-            for item in &self.buf {
-                if gz.write_all(item.as_bytes()).is_err() || gz.write_all(b"\n").is_err() {
-                    self.abort();
-                    return;
-                }
+            if gz.write_all(name.as_bytes()).is_err() || gz.write_all(b"\n").is_err() {
+                self.abort();
             }
         }
-        self.buf.clear();
     }
 
     fn commit(&mut self) {
-        if self.failed {
-            return;
-        }
-        self.flush();
         if self.failed {
             return;
         }
@@ -452,21 +445,32 @@ impl TopExtractedWriter {
 
     fn abort(&mut self) {
         self.failed = true;
-        self.buf.clear();
         self.gz.take();
         let _ = fs::remove_file(&self.tmp_path);
     }
 }
 
-fn extract_candidate(raw_val: &str) -> String {
-    let mut val = raw_val
-        .trim()
-        .trim_matches('"')
-        .to_ascii_lowercase();
-    if let Some(rest) = val.strip_prefix("https://").or_else(|| val.strip_prefix("http://")) {
-        val = rest.to_string();
-    }
-    let authority = val
+enum ExtractedCand<'a> {
+    Borrowed(&'a str),
+    Scratch,
+}
+
+fn extract_candidate_into<'a>(raw_val: &'a str, scratch: &mut String) -> ExtractedCand<'a> {
+    let trimmed = raw_val.trim().trim_matches('"');
+    let without_scheme = if trimmed.len() >= 8
+        && trimmed.is_char_boundary(8)
+        && trimmed[..8].eq_ignore_ascii_case("https://")
+    {
+        &trimmed[8..]
+    } else if trimmed.len() >= 7
+        && trimmed.is_char_boundary(7)
+        && trimmed[..7].eq_ignore_ascii_case("http://")
+    {
+        &trimmed[7..]
+    } else {
+        trimmed
+    };
+    let authority = without_scheme
         .split(['/', '?', '#'])
         .next()
         .unwrap_or("");
@@ -479,7 +483,15 @@ fn extract_candidate(raw_val: &str) -> String {
     } else {
         host_port.split(':').next().unwrap_or("")
     };
-    host.trim_end_matches('.').to_string()
+    let host = host.trim_end_matches('.');
+    if host.bytes().any(|b| b.is_ascii_uppercase()) {
+        scratch.clear();
+        scratch.push_str(host);
+        scratch.make_ascii_lowercase();
+        ExtractedCand::Scratch
+    } else {
+        ExtractedCand::Borrowed(host)
+    }
 }
 
 fn parse_csv_row(line: &str) -> Vec<String> {
@@ -511,7 +523,7 @@ fn parse_csv_row(line: &str) -> Vec<String> {
 }
 
 fn parse_top_stream<R: BufRead>(
-    reader: R,
+    mut reader: R,
     needed: Option<&HashSet<String>>,
     mut extract_writer: Option<&mut TopExtractedWriter>,
 ) -> (HashSet<String>, usize) {
@@ -519,65 +531,131 @@ fn parse_top_stream<R: BufRead>(
     let mut plausible_rows = 0usize;
     let mut domain_col_idx: Option<usize> = None;
     let mut first_data_line = true;
+    let mut raw_line = String::with_capacity(256);
+    let mut scratch = String::with_capacity(128);
 
-    for raw_line in reader.lines().map_while(std::result::Result::ok) {
+    loop {
+        raw_line.clear();
+        match reader.read_line(&mut raw_line) {
+            Ok(0) => break,
+            Ok(_) => {}
+            Err(_) => break,
+        }
         let line_no_bom = raw_line.trim().trim_start_matches('\u{feff}').trim();
         if line_no_bom.is_empty() || matches!(line_no_bom.as_bytes()[0], b'#' | b'!' | b';') {
             continue;
         }
-        let cand = if line_no_bom.contains(',') {
-            let parts = parse_csv_row(line_no_bom);
-            if first_data_line {
-                first_data_line = false;
-                let lowered: Vec<String> = parts
-                    .iter()
-                    .map(|p| {
-                        p.trim()
-                            .trim_start_matches('\u{feff}')
-                            .trim_matches('"')
-                            .trim()
-                            .to_ascii_lowercase()
-                    })
-                    .collect();
-                if let Some(pos) = lowered.iter().position(|p| p == "domain") {
-                    domain_col_idx = Some(pos);
-                    continue;
+        let owned_parts: Vec<String>;
+        let cand_kind: ExtractedCand<'_> = if line_no_bom.contains(',') {
+            if !line_no_bom.contains('"') {
+                if first_data_line {
+                    first_data_line = false;
+                    let mut header_idx = None;
+                    for (pos, p) in line_no_bom.split(',').enumerate() {
+                        let norm = p.trim().trim_start_matches('\u{feff}').trim();
+                        if norm.eq_ignore_ascii_case("domain") || norm.eq_ignore_ascii_case("origin") {
+                            header_idx = Some(pos);
+                            break;
+                        }
+                    }
+                    if let Some(pos) = header_idx {
+                        domain_col_idx = Some(pos);
+                        continue;
+                    }
                 }
-                if let Some(pos) = lowered.iter().position(|p| p == "origin") {
-                    domain_col_idx = Some(pos);
-                    continue;
+                if let Some(idx) = domain_col_idx {
+                    match line_no_bom.split(',').nth(idx) {
+                        Some(field) => extract_candidate_into(field, &mut scratch),
+                        None => ExtractedCand::Borrowed(""),
+                    }
+                } else {
+                    let mut it = line_no_bom.split(',');
+                    let p0 = it.next().unwrap_or("");
+                    let p1 = it.next();
+                    let p2 = it.next();
+                    if p2.is_none() {
+                        extract_candidate_into(p1.unwrap_or(p0), &mut scratch)
+                    } else {
+                        let mut matched = ExtractedCand::Borrowed("");
+                        for f in [p0, p1.unwrap_or(""), p2.unwrap_or("")].into_iter().chain(it) {
+                            let kind = extract_candidate_into(f, &mut scratch);
+                            let c = match kind {
+                                ExtractedCand::Borrowed(s) => s,
+                                ExtractedCand::Scratch => scratch.as_str(),
+                            };
+                            if is_valid_domain(c) {
+                                matched = kind;
+                                break;
+                            }
+                        }
+                        matched
+                    }
                 }
-            }
-            if let Some(idx) = domain_col_idx.filter(|&i| i < parts.len()) {
-                extract_candidate(&parts[idx])
-            } else if parts.len() == 2 {
-                extract_candidate(&parts[1])
             } else {
-                parts
-                    .iter()
-                    .map(|p| extract_candidate(p))
-                    .find(|c| is_valid_domain(c))
-                    .unwrap_or_default()
+                owned_parts = parse_csv_row(line_no_bom);
+                if first_data_line {
+                    first_data_line = false;
+                    let mut header_idx = None;
+                    for (pos, p) in owned_parts.iter().enumerate() {
+                        let norm = p.trim().trim_start_matches('\u{feff}').trim_matches('"').trim();
+                        if norm.eq_ignore_ascii_case("domain") || norm.eq_ignore_ascii_case("origin") {
+                            header_idx = Some(pos);
+                            break;
+                        }
+                    }
+                    if let Some(pos) = header_idx {
+                        domain_col_idx = Some(pos);
+                        continue;
+                    }
+                }
+                if let Some(idx) = domain_col_idx.filter(|&i| i < owned_parts.len()) {
+                    extract_candidate_into(&owned_parts[idx], &mut scratch)
+                } else if owned_parts.len() == 2 {
+                    extract_candidate_into(&owned_parts[1], &mut scratch)
+                } else {
+                    let mut matched = ExtractedCand::Borrowed("");
+                    for p in &owned_parts {
+                        let kind = extract_candidate_into(p, &mut scratch);
+                        let c = match kind {
+                            ExtractedCand::Borrowed(s) => s,
+                            ExtractedCand::Scratch => scratch.as_str(),
+                        };
+                        if is_valid_domain(c) {
+                            matched = kind;
+                            break;
+                        }
+                    }
+                    matched
+                }
             }
         } else {
             first_data_line = false;
-            extract_candidate(line_no_bom)
+            extract_candidate_into(line_no_bom, &mut scratch)
+        };
+        let cand: &str = match cand_kind {
+            ExtractedCand::Borrowed(s) => s,
+            ExtractedCand::Scratch => scratch.as_str(),
         };
 
+        if cand.is_empty() {
+            continue;
+        }
         if cand.contains('.') {
             plausible_rows += 1;
         }
+        let need_valid = extract_writer.is_some() || needed.is_none();
+        let valid = if need_valid { is_valid_domain(cand) } else { false };
         if let Some(w) = extract_writer.as_deref_mut() {
-            if is_valid_domain(&cand) {
-                w.add(&cand);
+            if valid {
+                w.add(cand);
             }
         }
         if let Some(need) = needed {
-            if need.contains(&cand) {
-                found.insert(cand);
+            if need.contains(cand) && !found.contains(cand) {
+                found.insert(cand.to_string());
             }
-        } else if is_valid_domain(&cand) {
-            found.insert(cand);
+        } else if valid && !found.contains(cand) {
+            found.insert(cand.to_string());
         }
     }
 
@@ -695,7 +773,7 @@ pub fn load_top_domains(
 
         if is_zip {
             let file = File::open(&local_path)?;
-            let mut archive = ZipArchive::new(file)?;
+            let mut archive = ZipArchive::new(BufReader::with_capacity(256 * 1024, file))?;
             let mut best_idx: Option<(usize, bool, u64)> = None;
             for i in 0..archive.len() {
                 let entry = archive.by_index(i)?;

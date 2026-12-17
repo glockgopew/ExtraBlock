@@ -26,11 +26,6 @@ use url::Url;
 pub const MAX_SOURCE_BYTES: usize = 250 * 1024 * 1024;
 pub const MAX_DECOMPRESSED_BYTES: usize = 500 * 1024 * 1024;
 
-fn sanitize_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r#"[\\/:*?"<>|\x00-\x1f]+"#).unwrap())
-}
-
 fn safe_ident_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"[^a-zA-Z0-9._-]+").unwrap())
@@ -118,7 +113,7 @@ pub fn is_forbidden_redirect_host(host: &str) -> bool {
 pub fn validate_outbound_url(raw_url: &str) -> Result<Url> {
     let url = Url::parse(raw_url)
         .map_err(|e| CombinerError::Runtime(format!("Invalid URL '{raw_url}': {e}")))?;
-    let scheme = url.scheme().to_ascii_lowercase();
+    let scheme = url.scheme();
     if scheme != "http" && scheme != "https" {
         return Err(CombinerError::Runtime(format!(
             "Blocked disallowed URL scheme '{scheme}' in {raw_url}"
@@ -163,8 +158,18 @@ pub fn build_safe_http_client(timeout: Duration) -> Result<Client> {
 }
 
 /// Read at most `limit` bytes from a reader; return `SizeLimitExceeded` if exceeded.
-pub fn read_bounded<R: Read>(mut reader: R, limit: usize) -> Result<Vec<u8>> {
-    let mut buf = Vec::new();
+pub fn read_bounded<R: Read>(reader: R, limit: usize) -> Result<Vec<u8>> {
+    read_bounded_with_hint(reader, limit, None)
+}
+
+/// Read at most `limit` bytes from a reader, pre-allocating up to `hint` when known.
+pub fn read_bounded_with_hint<R: Read>(
+    mut reader: R,
+    limit: usize,
+    hint: Option<usize>,
+) -> Result<Vec<u8>> {
+    let cap = hint.unwrap_or(0).min(limit).min(64 * 1024 * 1024);
+    let mut buf = Vec::with_capacity(cap);
     let mut chunk = [0u8; 65536];
     loop {
         let n = reader.read(&mut chunk)?;
@@ -233,15 +238,26 @@ pub fn decode_http_body(
 
 /// Sanitize a cache filename component.
 pub fn sanitize_cache_filename(name: &str) -> String {
-    let cleaned = sanitize_re()
-        .replace_all(name, "_")
-        .trim()
-        .trim_end_matches(['.', ' '])
-        .to_string();
-    if cleaned.is_empty() {
+    let mut out = String::with_capacity(name.len());
+    let mut prev_underscore = false;
+    for ch in name.chars() {
+        let bad = matches!(ch, '\\' | '/' | ':' | '*' | '?' | '"' | '<' | '>' | '|')
+            || (ch as u32) < 0x20;
+        if bad {
+            if !prev_underscore {
+                out.push('_');
+                prev_underscore = true;
+            }
+        } else {
+            out.push(ch);
+            prev_underscore = false;
+        }
+    }
+    let trimmed = out.trim().trim_end_matches(['.', ' ']);
+    if trimmed.is_empty() {
         "list".to_string()
     } else {
-        cleaned
+        trimmed.to_string()
     }
 }
 
@@ -302,6 +318,29 @@ fn file_age_seconds(path: &Path) -> Option<f64> {
     }
 }
 
+fn decode_text_bytes_owned(bytes: Vec<u8>) -> String {
+    if bytes.starts_with(&[0xFF, 0xFE]) || bytes.starts_with(&[0xFE, 0xFF]) {
+        return decode_text_bytes(&bytes);
+    }
+    if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
+        return decode_text_bytes(&bytes);
+    }
+    match String::from_utf8(bytes) {
+        Ok(s) => {
+            if let Some(rest) = s.strip_prefix('\u{feff}') {
+                rest.to_string()
+            } else {
+                s
+            }
+        }
+        Err(err) => {
+            let raw = err.into_bytes();
+            let lossy = String::from_utf8_lossy(&raw);
+            lossy.strip_prefix('\u{feff}').unwrap_or(&lossy).to_string()
+        }
+    }
+}
+
 fn decode_text_bytes(bytes: &[u8]) -> String {
     if bytes.starts_with(&[0xFF, 0xFE]) {
         let units = bytes[2..]
@@ -330,10 +369,6 @@ fn decode_text_bytes(bytes: &[u8]) -> String {
     let slice = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
     let text = String::from_utf8_lossy(slice);
     text.strip_prefix('\u{feff}').unwrap_or(&text).to_string()
-}
-
-fn split_utf8_lines(bytes: &[u8]) -> Vec<String> {
-    decode_text_bytes(bytes).lines().map(|l| l.to_string()).collect()
 }
 
 /// Options controlling `fetch_source`.
@@ -366,6 +401,17 @@ pub fn fetch_source(
     base_dir: &Path,
     opts: &FetchOptions<'_>,
 ) -> Result<(Vec<String>, usize)> {
+    let (text, len) = fetch_source_text(source, base_dir, opts)?;
+    let lines = text.lines().map(|l| l.to_string()).collect();
+    Ok((lines, len))
+}
+
+/// Download a remote blocklist (with local cache & stale fallback) or read a local file as a single `String`.
+pub fn fetch_source_text(
+    source: &str,
+    base_dir: &Path,
+    opts: &FetchOptions<'_>,
+) -> Result<(String, usize)> {
     if source.starts_with("http://") || source.starts_with("https://") {
         let _ = validate_outbound_url(source)?;
         let blocklists_dir = match opts.cache_dir {
@@ -382,14 +428,14 @@ pub fn fetch_source(
                         if meta.len() <= MAX_DECOMPRESSED_BYTES as u64 {
                             let raw = fs::read(&cache_path)?;
                             let len = raw.len();
-                            return Ok((split_utf8_lines(&raw), len));
+                            return Ok((decode_text_bytes_owned(raw), len));
                         }
                     }
                 }
             }
         }
 
-        let try_stale = |reason: &str| -> Option<(Vec<String>, usize)> {
+        let try_stale = |reason: &str| -> Option<(String, usize)> {
             if opts.stale_max_age_hours <= 0.0 || !cache_path.is_file() {
                 return None;
             }
@@ -409,7 +455,7 @@ pub fn fetch_source(
                 age / 3600.0
             );
             let len = raw.len();
-            Some((split_utf8_lines(&raw), len))
+            Some((decode_text_bytes_owned(raw), len))
         };
 
         let client = build_safe_http_client(Duration::from_secs(opts.timeout_secs))?;
@@ -475,7 +521,7 @@ pub fn fetch_source(
                             }
                         }
 
-                        match read_bounded(resp, MAX_SOURCE_BYTES) {
+                        match read_bounded_with_hint(resp, MAX_SOURCE_BYTES, expected_len) {
                             Ok(raw_bytes) => {
                                 if let Some(exp) = expected_len {
                                     if raw_bytes.len() < exp {
@@ -508,10 +554,16 @@ pub fn fetch_source(
                                     }
                                 };
                                 drop(raw_bytes);
-                                let clean = decode_text_bytes(&body);
-                                drop(body);
+                                let clean = decode_text_bytes_owned(body);
                                 if ctype.contains("text/html") {
-                                    let head = clean.trim_start().get(..64).unwrap_or(clean.trim_start()).to_ascii_lowercase();
+                                    let trimmed_start = clean.trim_start();
+                                    let head_end = trimmed_start
+                                        .char_indices()
+                                        .map(|(i, _)| i)
+                                        .take_while(|&i| i <= 64)
+                                        .last()
+                                        .unwrap_or(0);
+                                    let head = trimmed_start[..head_end].to_ascii_lowercase();
                                     if head.starts_with("<!doctype html") || head.starts_with("<html") {
                                         last_err = Some(CombinerError::Runtime(format!(
                                             "Received HTML page instead of blocklist from {source}"
@@ -535,8 +587,7 @@ pub fn fetch_source(
                                     let _ = fs::remove_file(&tmp_path);
                                     return Err(err.into());
                                 }
-                                let lines = clean.lines().map(|l| l.to_string()).collect();
-                                return Ok((lines, encoded_len));
+                                return Ok((clean, encoded_len));
                             }
                             Err(err) => {
                                 let is_size_err = matches!(err, CombinerError::SizeLimitExceeded { .. });
@@ -576,7 +627,7 @@ pub fn fetch_source(
     }
     let raw_bytes = fs::read(&local_path)?;
     let len = raw_bytes.len();
-    Ok((split_utf8_lines(&raw_bytes), len))
+    Ok((decode_text_bytes_owned(raw_bytes), len))
 }
 
 /// Probe a single blocklist URL or local path for reachability.

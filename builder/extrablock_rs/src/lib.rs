@@ -10,7 +10,7 @@ pub mod ui;
 
 use crate::config::{
     as_bool, as_f64, as_usize, load_accepted_options, load_config, normalize_lite_entries,
-    normalize_plus_entries, resolve_confined_path, select_tif_domains, DnsMode, LiteEntry,
+    normalize_plus_entries, resolve_confined_path, select_tif_domains_sorted, DnsMode, LiteEntry,
     OutputFormat, SourceEntry, BLOCKLISTS_CACHE_DIR_NAME, DEFAULT_BLOCKLIST_CACHE_MAX_AGE_HOURS,
     DEFAULT_BLOCKLIST_STALE_MAX_AGE_DAYS, DEFAULT_DNS_CACHE_FILE, DEFAULT_DNS_CACHE_TTL_DAYS,
     DEFAULT_DNS_CONCURRENCY, DEFAULT_DNS_DEAD_CACHE_TTL_DAYS, DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS,
@@ -21,13 +21,13 @@ use crate::dns::{
 };
 use crate::dns_cache::DnsCache;
 use crate::error::{CombinerError, Result};
-use crate::fetch::{fetch_source, FetchOptions};
+use crate::fetch::{fetch_source_text, FetchOptions};
 use crate::output::{
     write_blocklist_file, write_bundle_zip, write_extrablock_formats, ExtraBlockHeaderMeta,
 };
 use crate::parser::{
     apply_exceptions, apply_path_exceptions, collapse_redundant_subdomains,
-    parse_lines_single_pass, ParsedSource, DEFAULT_ACCEPTED_OPTIONS,
+    parse_lines_single_pass_with_flags, ParsedSource, DEFAULT_ACCEPTED_OPTIONS,
 };
 use crate::top_domains::{
     build_combined_top_extracted, build_needed_names, cleanup_top_extracted,
@@ -246,6 +246,9 @@ fn fetch_and_parse_batch(
     accepted_options: &HashSet<String>,
     strict_domain_only: bool,
     strip_www: bool,
+    collect_regex: bool,
+    collect_exc: bool,
+    collect_path_rules: bool,
     parsed_cache: &mut HashMap<String, ParsedSource>,
     style: &CliStyle,
     label: &str,
@@ -297,17 +300,16 @@ fn fetch_and_parse_batch(
                                 cache_name: Some(&name),
                                 stale_max_age_hours,
                             };
-                            match fetch_source(&url, &dir_c, &opts) {
-                                Ok((lines, bytes)) => {
-                                    let refs: Vec<&str> =
-                                        lines.iter().map(String::as_str).collect();
-                                    let parsed = parse_lines_single_pass(
-                                        refs,
+                            match fetch_source_text(&url, &dir_c, &opts) {
+                                Ok((text, bytes)) => {
+                                    let parsed = parse_lines_single_pass_with_flags(
+                                        text.lines(),
                                         strict_domain_only,
                                         strip_www,
                                         &acc_c,
-                                        true,
-                                        true,
+                                        collect_regex,
+                                        collect_exc,
+                                        collect_path_rules,
                                     );
                                     (name, url, Ok((parsed, bytes)))
                                 }
@@ -462,6 +464,10 @@ pub fn combine_blocklists(
         Some(v) => as_usize(v, "dns_retries", 0, Some(10))?,
         None => 1,
     };
+    let dns_failover_threshold = match config.get("dns_failover_threshold") {
+        Some(v) => as_usize(v, "dns_failover_threshold", 0, Some(16))?,
+        None => 2,
+    };
     let dns_max_dps = match config.get("dns_max_domains_per_sec") {
         Some(v) => as_f64(v, "dns_max_domains_per_sec", 0.0)?,
         None => DEFAULT_DNS_MAX_DOMAINS_PER_SEC,
@@ -533,7 +539,7 @@ pub fn combine_blocklists(
     }
 
     let offline_dir = resolve_confined_path(&app_dir, &[OFFLINE_CHECK_DIR_NAME], "offlinecheck")?;
-    if opts.top_domains_file.is_none() && offline_dir.is_dir() {
+    if check_dns && opts.top_domains_file.is_none() && offline_dir.is_dir() {
         if let Ok(entries) = fs::read_dir(&offline_dir) {
             let mut local_files: Vec<String> = entries
                 .flatten()
@@ -631,6 +637,9 @@ pub fn combine_blocklists(
         &accepted_options,
         strict_domain_only,
         strip_www,
+        true,
+        true,
+        !strict_domain_only,
         &mut parsed_cache_by_url,
         &style,
         "Downloading Plus",
@@ -689,6 +698,9 @@ pub fn combine_blocklists(
             &accepted_options,
             strict_domain_only,
             strip_www,
+            false,
+            true,
+            false,
             &mut parsed_cache_by_url,
             &style,
             "Downloading Plus Allowlists",
@@ -700,6 +712,21 @@ pub fn combine_blocklists(
                 plus_exceptions.extend(parsed.domains.iter().cloned());
             }
         }
+    }
+
+    // Drop Plus-only ParsedSources from RAM before DNS and output stages.
+    {
+        let mut keep_urls: HashSet<&str> = HashSet::new();
+        for e in &lite_entries {
+            keep_urls.insert(e.url.as_str());
+        }
+        for u in &lite_allowlist_urls {
+            keep_urls.insert(u.as_str());
+        }
+        for e in &tif_entries {
+            keep_urls.insert(e.url.as_str());
+        }
+        parsed_cache_by_url.retain(|k, _| keep_urls.contains(k.as_str()));
     }
 
     let plus_unique_len = plus_unique.len();
@@ -726,7 +753,11 @@ pub fn combine_blocklists(
     let mut top_hits_count = 0usize;
 
     let plus_final: Vec<String> = if check_dns && !plus_check_list.is_empty() {
-        let (cache_alive, after_cache) = dns_cache.split(&plus_check_list);
+        let (cache_alive, cache_dead, after_cache) = dns_cache.split_cached(&plus_check_list);
+        for d in &cache_dead {
+            confirmed_dead_all.insert(d.clone());
+        }
+        total_dns_dropped += cache_dead.len();
 
         let (top_alive, need_dns) = if !top_sources.is_empty() && !after_cache.is_empty() {
             let needed = build_needed_names(after_cache.iter().map(String::as_str));
@@ -751,6 +782,7 @@ pub fn combine_blocklists(
             timeout_secs: dns_timeout_secs,
             dns_servers: dns_servers.clone(),
             retries: dns_retries,
+            failover_threshold: dns_failover_threshold,
             max_domains_per_sec: dns_max_dps,
             drop_nodata,
             dns_mode,
@@ -765,8 +797,8 @@ pub fn combine_blocklists(
             interrupt_flag.as_ref(),
         )?;
 
-        let mut dead_candidates = res.dropped_domains.clone();
-        dead_candidates.extend(res.dropped_nodata_domains.clone());
+        let mut dead_candidates = res.dropped_domains;
+        dead_candidates.extend(res.dropped_nodata_domains);
         let (rescued, confirmed_dead) = recheck_dead_and_cache(
             &dead_candidates,
             &dns_cache,
@@ -784,6 +816,7 @@ pub fn combine_blocklists(
         total_dns_dropped += confirmed_dead.len();
 
         let mut combined_alive = plus_skip_list;
+        combined_alive.reserve(cache_alive.len() + top_alive.len() + res.alive.len() + rescued.len());
         combined_alive.extend(cache_alive);
         combined_alive.extend(top_alive);
         combined_alive.extend(res.alive);
@@ -847,6 +880,9 @@ pub fn combine_blocklists(
             &accepted_options,
             strict_domain_only,
             strip_www,
+            true,
+            true,
+            !strict_domain_only,
             &mut parsed_cache_by_url,
             &style,
             "Downloading Lite",
@@ -865,7 +901,6 @@ pub fn combine_blocklists(
 
         let mut lite_raw = 0usize;
         let mut lite_unique: IndexSet<String> = IndexSet::new();
-        let mut lite_skip_top: HashSet<String> = HashSet::new();
         let mut lite_exc: HashSet<String> = HashSet::new();
         let mut lite_path_rules: IndexSet<String> = IndexSet::new();
         let mut lite_regex: IndexSet<String> = IndexSet::new();
@@ -875,9 +910,6 @@ pub fn combine_blocklists(
                 lite_raw += parsed.raw_hits;
                 for d in &parsed.domains {
                     lite_unique.insert(d.clone());
-                    if entry.skip_top_check {
-                        lite_skip_top.insert(d.clone());
-                    }
                 }
                 lite_exc.extend(parsed.exceptions.iter().cloned());
                 for p in &parsed.path_rules {
@@ -902,6 +934,9 @@ pub fn combine_blocklists(
                 &accepted_options,
                 strict_domain_only,
                 strip_www,
+                false,
+                true,
+                false,
                 &mut parsed_cache_by_url,
                 &style,
                 "Downloading Lite Allowlists",
@@ -926,7 +961,6 @@ pub fn combine_blocklists(
             .filter(|d| !confirmed_dead_all.contains(d))
             .collect();
         lite_final.sort_unstable();
-        let _ = &lite_skip_top;
         lite_final_count = Some(lite_final.len());
 
         let lite_meta = ExtraBlockHeaderMeta {
@@ -967,6 +1001,9 @@ pub fn combine_blocklists(
             &accepted_options,
             strict_domain_only,
             strip_www,
+            false,
+            true,
+            false,
             &mut parsed_cache_by_url,
             &style,
             "Downloading TIF",
@@ -999,9 +1036,10 @@ pub fn combine_blocklists(
                 tif_exc.extend(parsed.exceptions.iter().cloned());
             }
         }
-        let mut plus_set: HashSet<String> = plus_final.iter().cloned().collect();
-        plus_set.extend(confirmed_dead_all.iter().cloned());
-        let (tif_selected, _tif_overlap) = select_tif_domains(&tif_all, &plus_set);
+        let mut dead_sorted: Vec<String> = confirmed_dead_all.into_iter().collect();
+        dead_sorted.sort_unstable();
+        let (tif_selected, _tif_overlap) =
+            select_tif_domains_sorted(&tif_all, &plus_final, &dead_sorted);
         let (tif_after_exc, _) = apply_exceptions(tif_selected, &tif_exc);
         let (tif_deduped, _) = if collapse_subdomains {
             collapse_redundant_subdomains(tif_after_exc)
@@ -1019,7 +1057,8 @@ pub fn combine_blocklists(
                     check_list.push(d);
                 }
             }
-            let (cache_alive, after_cache) = dns_cache.split(&check_list);
+            let (cache_alive, cache_dead, after_cache) = dns_cache.split_cached(&check_list);
+            total_dns_dropped += cache_dead.len();
             let (top_alive, need_dns) = if !top_sources.is_empty() && !after_cache.is_empty() {
                 let needed = build_needed_names(after_cache.iter().map(String::as_str));
                 let top_set = resolve_top_domains(
@@ -1042,6 +1081,7 @@ pub fn combine_blocklists(
                 timeout_secs: dns_timeout_secs,
                 dns_servers: dns_servers.clone(),
                 retries: dns_retries,
+                failover_threshold: dns_failover_threshold,
                 max_domains_per_sec: dns_max_dps,
                 drop_nodata,
                 dns_mode,
@@ -1055,8 +1095,8 @@ pub fn combine_blocklists(
                 Some(&dns_cache),
                 interrupt_flag.as_ref(),
             )?;
-            let mut cands = res.dropped_domains.clone();
-            cands.extend(res.dropped_nodata_domains.clone());
+            let mut cands = res.dropped_domains;
+            cands.extend(res.dropped_nodata_domains);
             let (rescued, conf_dead) = recheck_dead_and_cache(
                 &cands,
                 &dns_cache,
@@ -1070,6 +1110,7 @@ pub fn combine_blocklists(
             );
             total_dns_dropped += conf_dead.len();
             let mut out = skip_list;
+            out.reserve(cache_alive.len() + top_alive.len() + res.alive.len() + rescued.len());
             out.extend(cache_alive);
             out.extend(top_alive);
             out.extend(res.alive);
