@@ -8,7 +8,7 @@
   "dns_failover_threshold": 2,
   "dns_retries": 1,
   "dns_confirm_dead_count": 2,
-  "dns_max_domains_per_sec": 120,
+  "dns_max_domains_per_sec": 60,
   "dns_cache_ttl_days": 14,
   "blocklist_stale_max_age_days": 14,
   "dns_resolvers": [
