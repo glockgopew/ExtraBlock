@@ -1,9 +1,9 @@
 # ExtraBlock Plus List
-# Generated: 2026-12-18 05:33:16 UTC
+# Generated: 2026-12-18 07:23:20 UTC
 # Sources merged: 25/25
 # Total domains parsed: 2,471,412
-# Total discarded (dupes, dead domains): 1,754,623
-# Remaining domains (output): 716,789
+# Total discarded (dupes, dead domains): 1,754,642
+# Remaining domains (output): 716,770
 # Format: hosts
 # License: GPL-3.0
 
@@ -64467,7 +64467,6 @@
 0.0.0.0 analytics.edeveloperz.com
 0.0.0.0 analytics.edf-ds.de
 0.0.0.0 analytics.edge.gift
-0.0.0.0 analytics.edgecase.jp
 0.0.0.0 analytics.edgefactor.com
 0.0.0.0 analytics.edgekey.net
 0.0.0.0 analytics.edgepetrol.com
@@ -89509,7 +89508,6 @@
 0.0.0.0 assurecartevitale-info.fr
 0.0.0.0 assured-character.pro
 0.0.0.0 assured-tool.com
-0.0.0.0 assuredgod.pro
 0.0.0.0 assuredguide.pro
 0.0.0.0 assuredroute.com
 0.0.0.0 assuredwebtest.info
@@ -161063,7 +161061,6 @@
 0.0.0.0 copec.cdmlfz.com
 0.0.0.0 copec.gkhlkj.com
 0.0.0.0 copec.jsgmp.com
-0.0.0.0 copec.ququmg.com
 0.0.0.0 copec.shizb.com
 0.0.0.0 copec.tjbych.com
 0.0.0.0 copecbd.com
@@ -163431,7 +163428,6 @@
 0.0.0.0 coverproxy.com
 0.0.0.0 coversandal.com
 0.0.0.0 coversit.co.uk
-0.0.0.0 covertcourse.com
 0.0.0.0 coverthopped.cyou
 0.0.0.0 covertina.com
 0.0.0.0 covertproxy.com
@@ -191528,7 +191524,6 @@
 0.0.0.0 dhl-ids.com
 0.0.0.0 dhl-ilf.top
 0.0.0.0 dhl-ipw.top
-0.0.0.0 dhl-jy.com
 0.0.0.0 dhl-kig.top
 0.0.0.0 dhl-kwt.top
 0.0.0.0 dhl-levering.help
@@ -363642,7 +363637,6 @@
 0.0.0.0 lukvmrrxwnxwa.online
 0.0.0.0 lukyanovbeer.ru
 0.0.0.0 lukycat.com
-0.0.0.0 luladiffusion.com
 0.0.0.0 lulemesavi.lol
 0.0.0.0 luliporst.com
 0.0.0.0 lulix.co.uk
@@ -422417,7 +422411,6 @@
 0.0.0.0 new-orleans.pl
 0.0.0.0 new-panel-8ik.pages.dev
 0.0.0.0 new-passkey.com
-0.0.0.0 new-paypal-authorization.com.kennyandka.com
 0.0.0.0 new-platinum.tokyo
 0.0.0.0 new-porn.video
 0.0.0.0 new-pornmovies.com
@@ -436742,7 +436735,6 @@
 0.0.0.0 officederby.xyz
 0.0.0.0 officedesign.shop
 0.0.0.0 officedesk.live
-0.0.0.0 officedeskdocsharing.live
 0.0.0.0 officedesktop.cfd
 0.0.0.0 officedetox.xyz
 0.0.0.0 officedevil.xyz
@@ -465471,7 +465463,6 @@
 0.0.0.0 piwik.ovea.com
 0.0.0.0 piwik.ovm.de
 0.0.0.0 piwik.ovpn.se
-0.0.0.0 piwik.ow2s.com
 0.0.0.0 piwik.owl-ict.nl
 0.0.0.0 piwik.ownweb.fr
 0.0.0.0 piwik.owp.de
@@ -490479,7 +490470,6 @@
 0.0.0.0 qfycn-fyaaa-aaaab-qbv7q-cai.icp0.io
 0.0.0.0 qfzsogrsoxiue.site
 0.0.0.0 qfzuwd.alexandnova.com
-0.0.0.0 qg-track-au.com
 0.0.0.0 qg1trk.com
 0.0.0.0 qg3jqz.4.fourcrossesinn.com
 0.0.0.0 qg7105hiojx7bbsvbinde.onmicrosoft.com
@@ -502060,7 +502050,6 @@
 0.0.0.0 registro-cita-digital-apklmn-2026.cr-web.workers.dev
 0.0.0.0 registro-cita-digital-arbgf-2026.cr-web.workers.dev
 0.0.0.0 registro-municipalidad-argtb-2026.cr-web.workers.dev
-0.0.0.0 registro.financiamientoempresarialweb.click
 0.0.0.0 registro.omegacrmconsulting.com
 0.0.0.0 registroconsensi.it
 0.0.0.0 registrodedominio.org
@@ -535831,7 +535820,6 @@
 0.0.0.0 severalsail.com
 0.0.0.0 severcacum.store
 0.0.0.0 severe-capital.com
-0.0.0.0 severecontrol.pro
 0.0.0.0 severedbac.cyou
 0.0.0.0 severelybuild.com
 0.0.0.0 severelycommandhardworking.com
@@ -570931,7 +570919,6 @@
 0.0.0.0 ss.cozmebd.com
 0.0.0.0 ss.coznik.com
 0.0.0.0 ss.crearteoficial.com
-0.0.0.0 ss.credifence.com
 0.0.0.0 ss.creditengine.co.uk
 0.0.0.0 ss.crest.sklep.pl
 0.0.0.0 ss.crigenetics.com
@@ -580209,7 +580196,6 @@
 0.0.0.0 sst.nahrin.ch
 0.0.0.0 sst.nahzshop.com
 0.0.0.0 sst.naillak.dk
-0.0.0.0 sst.nailona.com
 0.0.0.0 sst.nakednutrition.com
 0.0.0.0 sst.nakpack.shop
 0.0.0.0 sst.nalla.co.il
@@ -662155,7 +662141,6 @@
 0.0.0.0 users.rentbabe.com
 0.0.0.0 users.thephonem.com
 0.0.0.0 users.tpg.com.au
-0.0.0.0 users.vesrox.com
 0.0.0.0 users.videasy.to
 0.0.0.0 users.vidy.st
 0.0.0.0 users16.jabry.com
@@ -680490,7 +680475,6 @@
 0.0.0.0 wapuad.com
 0.0.0.0 wapuvi.world
 0.0.0.0 wapwbclick.mobile.sina.cn
-0.0.0.0 wapweb-whatsapp-whatsapp.com
 0.0.0.0 wapx.cn
 0.0.0.0 wapx.com
 0.0.0.0 waqas92782.github.io
@@ -692041,7 +692025,6 @@
 0.0.0.0 workshop.workshop.adobesandbox.com
 0.0.0.0 workshopapps.com
 0.0.0.0 workshopartistlibrary.com
-0.0.0.0 workshopartstudio.com
 0.0.0.0 workshopbrowsemod.com
 0.0.0.0 workshopcomingmod.com
 0.0.0.0 workshopcomingskin.com
@@ -702508,7 +702491,6 @@
 0.0.0.0 xvv1deos.com
 0.0.0.0 xvvbbbb.com
 0.0.0.0 xvvewqrra.site
-0.0.0.0 xvvoceuaqrahmlte.com
 0.0.0.0 xvvoitelqemgl.space
 0.0.0.0 xvvtqvcaqrra.site
 0.0.0.0 xvvvhu.ullapopken.ch
@@ -705730,7 +705712,6 @@
 0.0.0.0 yhyonread.com
 0.0.0.0 yhyumuoyahocw.website
 0.0.0.0 yhyuxrfbsweho.site
-0.0.0.0 yhzavg.info
 0.0.0.0 yhzm.cc
 0.0.0.0 yhzn0f.ru
 0.0.0.0 yhznde.materiel-aventure.fr

@@ -1,9 +1,9 @@
 ! ExtraBlock Plus List
-! Generated: 2026-12-18 05:33:16 UTC
+! Generated: 2026-12-18 07:23:20 UTC
 ! Sources merged: 25/25
 ! Total domains parsed: 2,471,412
-! Total discarded (dupes, dead domains): 1,754,623
-! Remaining domains (output): 716,789
+! Total discarded (dupes, dead domains): 1,754,642
+! Remaining domains (output): 716,770
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -64467,7 +64467,6 @@
 ||analytics.edeveloperz.com^
 ||analytics.edf-ds.de^
 ||analytics.edge.gift^
-||analytics.edgecase.jp^
 ||analytics.edgefactor.com^
 ||analytics.edgekey.net^
 ||analytics.edgepetrol.com^
@@ -89509,7 +89508,6 @@
 ||assurecartevitale-info.fr^
 ||assured-character.pro^
 ||assured-tool.com^
-||assuredgod.pro^
 ||assuredguide.pro^
 ||assuredroute.com^
 ||assuredwebtest.info^
@@ -161063,7 +161061,6 @@
 ||copec.cdmlfz.com^
 ||copec.gkhlkj.com^
 ||copec.jsgmp.com^
-||copec.ququmg.com^
 ||copec.shizb.com^
 ||copec.tjbych.com^
 ||copecbd.com^
@@ -163431,7 +163428,6 @@
 ||coverproxy.com^
 ||coversandal.com^
 ||coversit.co.uk^
-||covertcourse.com^
 ||coverthopped.cyou^
 ||covertina.com^
 ||covertproxy.com^
@@ -191528,7 +191524,6 @@
 ||dhl-ids.com^
 ||dhl-ilf.top^
 ||dhl-ipw.top^
-||dhl-jy.com^
 ||dhl-kig.top^
 ||dhl-kwt.top^
 ||dhl-levering.help^
@@ -363642,7 +363637,6 @@
 ||lukvmrrxwnxwa.online^
 ||lukyanovbeer.ru^
 ||lukycat.com^
-||luladiffusion.com^
 ||lulemesavi.lol^
 ||luliporst.com^
 ||lulix.co.uk^
@@ -422417,7 +422411,6 @@
 ||new-orleans.pl^
 ||new-panel-8ik.pages.dev^
 ||new-passkey.com^
-||new-paypal-authorization.com.kennyandka.com^
 ||new-platinum.tokyo^
 ||new-porn.video^
 ||new-pornmovies.com^
@@ -436742,7 +436735,6 @@
 ||officederby.xyz^
 ||officedesign.shop^
 ||officedesk.live^
-||officedeskdocsharing.live^
 ||officedesktop.cfd^
 ||officedetox.xyz^
 ||officedevil.xyz^
@@ -465471,7 +465463,6 @@
 ||piwik.ovea.com^
 ||piwik.ovm.de^
 ||piwik.ovpn.se^
-||piwik.ow2s.com^
 ||piwik.owl-ict.nl^
 ||piwik.ownweb.fr^
 ||piwik.owp.de^
@@ -490479,7 +490470,6 @@
 ||qfycn-fyaaa-aaaab-qbv7q-cai.icp0.io^
 ||qfzsogrsoxiue.site^
 ||qfzuwd.alexandnova.com^
-||qg-track-au.com^
 ||qg1trk.com^
 ||qg3jqz.4.fourcrossesinn.com^
 ||qg7105hiojx7bbsvbinde.onmicrosoft.com^
@@ -502060,7 +502050,6 @@
 ||registro-cita-digital-apklmn-2026.cr-web.workers.dev^
 ||registro-cita-digital-arbgf-2026.cr-web.workers.dev^
 ||registro-municipalidad-argtb-2026.cr-web.workers.dev^
-||registro.financiamientoempresarialweb.click^
 ||registro.omegacrmconsulting.com^
 ||registroconsensi.it^
 ||registrodedominio.org^
@@ -535831,7 +535820,6 @@
 ||severalsail.com^
 ||severcacum.store^
 ||severe-capital.com^
-||severecontrol.pro^
 ||severedbac.cyou^
 ||severelybuild.com^
 ||severelycommandhardworking.com^
@@ -570931,7 +570919,6 @@
 ||ss.cozmebd.com^
 ||ss.coznik.com^
 ||ss.crearteoficial.com^
-||ss.credifence.com^
 ||ss.creditengine.co.uk^
 ||ss.crest.sklep.pl^
 ||ss.crigenetics.com^
@@ -580209,7 +580196,6 @@
 ||sst.nahrin.ch^
 ||sst.nahzshop.com^
 ||sst.naillak.dk^
-||sst.nailona.com^
 ||sst.nakednutrition.com^
 ||sst.nakpack.shop^
 ||sst.nalla.co.il^
@@ -662155,7 +662141,6 @@
 ||users.rentbabe.com^
 ||users.thephonem.com^
 ||users.tpg.com.au^
-||users.vesrox.com^
 ||users.videasy.to^
 ||users.vidy.st^
 ||users16.jabry.com^
@@ -680490,7 +680475,6 @@
 ||wapuad.com^
 ||wapuvi.world^
 ||wapwbclick.mobile.sina.cn^
-||wapweb-whatsapp-whatsapp.com^
 ||wapx.cn^
 ||wapx.com^
 ||waqas92782.github.io^
@@ -692041,7 +692025,6 @@
 ||workshop.workshop.adobesandbox.com^
 ||workshopapps.com^
 ||workshopartistlibrary.com^
-||workshopartstudio.com^
 ||workshopbrowsemod.com^
 ||workshopcomingmod.com^
 ||workshopcomingskin.com^
@@ -702508,7 +702491,6 @@
 ||xvv1deos.com^
 ||xvvbbbb.com^
 ||xvvewqrra.site^
-||xvvoceuaqrahmlte.com^
 ||xvvoitelqemgl.space^
 ||xvvtqvcaqrra.site^
 ||xvvvhu.ullapopken.ch^
@@ -705730,7 +705712,6 @@
 ||yhyonread.com^
 ||yhyumuoyahocw.website^
 ||yhyuxrfbsweho.site^
-||yhzavg.info^
 ||yhzm.cc^
 ||yhzn0f.ru^
 ||yhznde.materiel-aventure.fr^
