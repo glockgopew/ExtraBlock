@@ -163,6 +163,11 @@
       "skip_top_check": true
     },
     {
+      "name": "hagezi/dns-blocklists ake(adblock/light.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/light.txt",
+      "skip_top_check": true
+    },
+    {
       "name": "hagezi/dns-blocklists (adblock/fake.txt)",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt",
       "skip_top_check": true
