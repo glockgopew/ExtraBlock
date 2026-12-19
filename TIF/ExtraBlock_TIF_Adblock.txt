@@ -1,9 +1,9 @@
 ! ExtraBlock TIF List
-! Generated: 2026-12-19 17:13:59 UTC
+! Generated: 2026-12-19 20:12:49 UTC
 ! Sources merged: 14/14
 ! Total domains parsed: 2,163,513
-! Total discarded (dupes, dead domains): 940,156
-! Remaining domains (output): 1,223,357
+! Total discarded (dupes, dead domains): 940,165
+! Remaining domains (output): 1,223,348
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -589503,7 +589503,6 @@
 ||industrybuyonline.in^
 ||industrycert.com.au^
 ||industryiot.pk^
-||industryspotlightreport.com^
 ||industrystandardny.com^
 ||indusvalleychemical.in^
 ||indusvtech.com^
@@ -590236,7 +590235,6 @@
 ||info-klnt-nr-765.cfd^
 ||info-krakenpro-cdn--auth.webflow.io^
 ||info-kucoin-cd.framer.ai^
-||info-kundndkb-insura-userid093823.landscapeweb.it^
 ||info-kyorakuenchhfb48bv6chhfb48bv6.narymar.com^
 ||info-layananshopee89.blogspot.com^
 ||info-lcloud.com.de^
@@ -1141658,7 +1141656,6 @@
 ||wap.getolmesartan.com^
 ||wap.gm138000.com^
 ||wap.go-6686.cn^
-||wap.gogosun3.org^
 ||wap.gonnasayit.com^
 ||wap.guaqi.net^
 ||wap.h8257.com^
@@ -1166311,7 +1166308,6 @@
 ||www.allegro.oferty.click^
 ||www.allegro.offer973782.shop^
 ||www.allegro.pl-6435523432.shop^
-||www.allegro.pl-offer5768.shop^
 ||www.allegro.pl6300.shop^
 ||www.allegro.pl739317.shop^
 ||www.allegro.pl74356323.shop^
@@ -1166352,7 +1166348,6 @@
 ||www.allegrolokalnie.pl-639173.click^
 ||www.allegrolokalnie.pl-8065124497.sbs^
 ||www.allegrolokalnie.pl-oferta9812003.shop^
-||www.allegrolokalnie.pl-offer5768.shop^
 ||www.allegrolokalnie.pl10155.top^
 ||www.allegrolokalnie.pl22252.top^
 ||www.allegrolokalnie.pl6300.shop^
@@ -1167607,7 +1167602,6 @@
 ||www.birikimcep.com^
 ||www.birke-vermostein.org^
 ||www.birkevermostein-de.com^
-||www.birkevermostein.org^
 ||www.birvix-fondtrix-tr.net^
 ||www.bisbkfqwasdwvydlqngsrmlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io^
 ||www.bisoncasino2.io^
@@ -1175676,7 +1175670,6 @@
 ||www.olx.paypay-pl9.my.id^
 ||www.olx.pl-core-pay1.shop^
 ||www.olx.pl-kup-teraz.cyou^
-||www.olx.pl-offer5768.shop^
 ||www.olx.pl-paczka-payu.my.id^
 ||www.olx.pl-pay-pau.my.id^
 ||www.olx.pl6300.shop^
@@ -1177378,7 +1177371,6 @@
 ||www.revolusysinc.com^
 ||www.revspay-ai.com^
 ||www.revstoiteio.pro^
-||www.rewardcp.com^
 ||www.rexdaddy.com^
 ||www.rexdaddybusiness.com^
 ||www.rexdaddyshop.com^
@@ -1177388,7 +1177380,6 @@
 ||www.rezervainvest-digital.pages.dev^
 ||www.rezervainvesttrade.online^
 ||www.rezervasolution-com.pages.dev^
-||www.rezervevon-cz.net^
 ||www.rezerwacja175798.click^
 ||www.rezerwacja375498.click^
 ||www.rezerwacja468173.click^

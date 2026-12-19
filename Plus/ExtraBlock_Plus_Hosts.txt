@@ -1,9 +1,9 @@
 # ExtraBlock Plus List
-# Generated: 2026-12-19 17:13:59 UTC
+# Generated: 2026-12-19 20:12:49 UTC
 # Sources merged: 25/25
 # Total domains parsed: 2,466,868
-# Total discarded (dupes, dead domains): 1,749,032
-# Remaining domains (output): 717,836
+# Total discarded (dupes, dead domains): 1,749,060
+# Remaining domains (output): 717,808
 # Format: hosts
 # License: GPL-3.0
 
@@ -24441,7 +24441,6 @@
 0.0.0.0 accesstart.com
 0.0.0.0 accesstherealworld.com
 0.0.0.0 accesstocapital.com
-0.0.0.0 accesstoevent.ru
 0.0.0.0 accesstra.de
 0.0.0.0 accesstrade.co.id
 0.0.0.0 accesstrade.com.vn
@@ -66951,7 +66950,6 @@
 0.0.0.0 analytics.ikyu.com
 0.0.0.0 analytics.ila-berlin.com
 0.0.0.0 analytics.ile-oleron-marennes.com
-0.0.0.0 analytics.ilfaro.at
 0.0.0.0 analytics.iliev.co.uk
 0.0.0.0 analytics.iliveit365.co.za
 0.0.0.0 analytics.ill.eu
@@ -123628,7 +123626,6 @@
 0.0.0.0 brsbuilt.co.uk
 0.0.0.0 brshareandrent.eccocar.com
 0.0.0.0 brshea.com
-0.0.0.0 brshops26.shop
 0.0.0.0 brsmovecity.eccocar.com
 0.0.0.0 brsolenelocation.eccocar.com
 0.0.0.0 brsrvr.com
@@ -139314,7 +139311,6 @@
 0.0.0.0 cdfes.icu
 0.0.0.0 cdfgkdjkjkjsdkfsfsd.github.io
 0.0.0.0 cdfhpj.automobile.it
-0.0.0.0 cdfjguf.ink
 0.0.0.0 cdfkygvddsbre.online
 0.0.0.0 cdfling.com
 0.0.0.0 cdfreisdoosdklsdfslf.site
@@ -214392,7 +214388,6 @@
 0.0.0.0 ejcasino43.com
 0.0.0.0 ejcasino9.com
 0.0.0.0 ejcprint.co.uk
-0.0.0.0 ejcx.top
 0.0.0.0 ejd1s4io.com
 0.0.0.0 ejdbpregfygg.com
 0.0.0.0 ejdfr.jensenoutdoor.com
@@ -263672,7 +263667,6 @@
 0.0.0.0 globaladsales.com
 0.0.0.0 globaladsmedia.us
 0.0.0.0 globaladspace.com
-0.0.0.0 globaladsrv.com
 0.0.0.0 globaladv.net
 0.0.0.0 globaladvertising.io
 0.0.0.0 globalagri.org
@@ -299753,7 +299747,6 @@
 0.0.0.0 ieypu9nunw.jnefecgfqx7hq14h8figrgjtw6y.cyou
 0.0.0.0 iezbrowsing.com
 0.0.0.0 iezqpnzggramn.site
-0.0.0.0 iezw.top
 0.0.0.0 iezway.com
 0.0.0.0 iezxmddndn.com
 0.0.0.0 if-like.com
@@ -302563,10 +302556,8 @@
 0.0.0.0 imm.com
 0.0.0.0 imm.ewscloud.com
 0.0.0.0 imm88.vip
-0.0.0.0 immaculate-beginning.pro
 0.0.0.0 immaculate-play.com
 0.0.0.0 immaculatehighlight.com
-0.0.0.0 immaculatepassion.pro
 0.0.0.0 immaculateside.com
 0.0.0.0 immaculatewish.com
 0.0.0.0 immadiate-matrix.com
@@ -359803,7 +359794,6 @@
 0.0.0.0 login-verification.dol.ct.gov
 0.0.0.0 login-wa-whatsapp.com
 0.0.0.0 login-webador.newrecordsmanagement.com
-0.0.0.0 login-whatsapp.org
 0.0.0.0 login-wps.com
 0.0.0.0 login-zoom.us
 0.0.0.0 login.1xbet-vcth.top
@@ -362057,7 +362047,6 @@
 0.0.0.0 louyet.be
 0.0.0.0 lovabe.dev
 0.0.0.0 lovable-absolute-907966.framer.app
-0.0.0.0 lovable-foot.pro
 0.0.0.0 lovable.app
 0.0.0.0 lovablyablymilted.cfd
 0.0.0.0 lovandi.eu
@@ -365338,7 +365327,6 @@
 0.0.0.0 luxads.net
 0.0.0.0 luxadv.com
 0.0.0.0 luxanpros.org
-0.0.0.0 luxapi.icu
 0.0.0.0 luxardo.live
 0.0.0.0 luxarfin.net
 0.0.0.0 luxatenowness.com
@@ -406623,7 +406611,6 @@
 0.0.0.0 monespace-cesi.fr
 0.0.0.0 monespace-chronopost.fr
 0.0.0.0 monespace.bnpparibas
-0.0.0.0 monespace01.com
 0.0.0.0 monespace02.com
 0.0.0.0 monespace04.com
 0.0.0.0 monespaceameii.fr
@@ -472150,7 +472137,6 @@
 0.0.0.0 plausible.millionideas.de
 0.0.0.0 plausible.mindvoll.com
 0.0.0.0 plausible.minerstat.com
-0.0.0.0 plausible.miprimermvp.com
 0.0.0.0 plausible.mirekbenes.cz
 0.0.0.0 plausible.mishka.life
 0.0.0.0 plausible.mlesk.com
@@ -486764,7 +486750,6 @@
 0.0.0.0 psqsjg.coach.com
 0.0.0.0 psr.staticbg.com
 0.0.0.0 psrfbr.icu
-0.0.0.0 psrsteels.com
 0.0.0.0 psrxidtefbfzz.site
 0.0.0.0 pss.alicdn.com
 0.0.0.0 pss.bdstatic.com
@@ -493125,7 +493110,6 @@
 0.0.0.0 qtbaye.mona.ch
 0.0.0.0 qtbci.ikonick.com
 0.0.0.0 qtber2017.2liang.cn
-0.0.0.0 qtbnk.com
 0.0.0.0 qtbsd.crocs.com
 0.0.0.0 qtcdjwwotogic.com
 0.0.0.0 qtcnbdwc.shop
@@ -494542,7 +494526,6 @@
 0.0.0.0 quick-exchange.com
 0.0.0.0 quick-hp.com
 0.0.0.0 quick-ledger.fr
-0.0.0.0 quick-neo.com
 0.0.0.0 quick-poll-hub.com
 0.0.0.0 quick-power-core.pro
 0.0.0.0 quick-scanning.top
@@ -503547,7 +503530,6 @@
 0.0.0.0 relay-google.com
 0.0.0.0 relay-suivis-colis.fr
 0.0.0.0 relay-tracking-us-rly-sh-55820094.com
-0.0.0.0 relay-zh-whatsapp.com
 0.0.0.0 relay.aleksandrasmith.com
 0.0.0.0 relay.app1.printdeal.cloud
 0.0.0.0 relay.archlending.com
@@ -507167,7 +507149,6 @@
 0.0.0.0 rewardcenter.site
 0.0.0.0 rewardcircular.com
 0.0.0.0 rewardconfirm.live
-0.0.0.0 rewardcp.com
 0.0.0.0 rewardful.com
 0.0.0.0 rewardiantech.net
 0.0.0.0 rewardingfill.com
@@ -516776,7 +516757,6 @@
 0.0.0.0 rx-discount.com
 0.0.0.0 rx-dl.net
 0.0.0.0 rx-n.com
-0.0.0.0 rx-news.com
 0.0.0.0 rx-news.org
 0.0.0.0 rx-pharmacies.com
 0.0.0.0 rx-qualityshop.com
@@ -535544,7 +535524,6 @@
 0.0.0.0 server082057.nazwa.pl
 0.0.0.0 server1.danarayman.com
 0.0.0.0 server1.extra-web.cz
-0.0.0.0 server1.magicbookseries.xyz
 0.0.0.0 server1.regenera-brasil.com
 0.0.0.0 server1.rito.dk
 0.0.0.0 server1.ritohobby.de
@@ -565768,7 +565747,6 @@
 0.0.0.0 soundcast.me
 0.0.0.0 soundcloud-pax.pandora.com
 0.0.0.0 soundcloud.fun
-0.0.0.0 soundcloud.live
 0.0.0.0 soundcloudapp.com
 0.0.0.0 soundclud.com
 0.0.0.0 soundcore.co.at
@@ -571198,7 +571176,6 @@
 0.0.0.0 ss.alemia.it
 0.0.0.0 ss.alexandraplaza.it
 0.0.0.0 ss.alfombrasbogota.co
-0.0.0.0 ss.aliveblue.com
 0.0.0.0 ss.allenandclarke.com
 0.0.0.0 ss.allesbecher.com
 0.0.0.0 ss.allgoodkeys.com
@@ -630873,7 +630850,6 @@
 0.0.0.0 tivoliwines.com
 0.0.0.0 tivonessa.vip
 0.0.0.0 tivorema-ai.org
-0.0.0.0 tivorendo.pro
 0.0.0.0 tivorfin.de
 0.0.0.0 tivra.online
 0.0.0.0 tivradovonex-soft.com
@@ -659054,7 +659030,6 @@
 0.0.0.0 unfoldmart.com
 0.0.0.0 unfoodsystemshub.org
 0.0.0.0 unforgivablegrowl.com
-0.0.0.0 unfortunateanything.pro
 0.0.0.0 unfortunateheart.com
 0.0.0.0 unfortunatehospitality.com
 0.0.0.0 unfortunatelyejectinflected.com
@@ -663165,7 +663140,6 @@
 0.0.0.0 userway.org
 0.0.0.0 userx.pro
 0.0.0.0 userzoom.com
-0.0.0.0 usesec-whatsapp.com
 0.0.0.0 usesentry.com
 0.0.0.0 usesfathom.com
 0.0.0.0 useshort.com
@@ -677628,7 +677602,6 @@
 0.0.0.0 vpered.ru
 0.0.0.0 vpernet.com
 0.0.0.0 vpex.io
-0.0.0.0 vpfa.top
 0.0.0.0 vpfcglnwbtrqn.space
 0.0.0.0 vpfettrd.com
 0.0.0.0 vpfjruhgzfjy.com
@@ -692658,7 +692631,6 @@
 0.0.0.0 work-panel-3zw.pages.dev
 0.0.0.0 work-remotely-covid19.com
 0.0.0.0 work-roofing-b53tnk.fyi
-0.0.0.0 work-searching.ru
 0.0.0.0 work-started.wixstudio.com
 0.0.0.0 work-tracker.devfull.cc
 0.0.0.0 work-with-rochelle.pages.dev

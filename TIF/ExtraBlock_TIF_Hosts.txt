@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-19 17:13:59 UTC
+# Generated: 2026-12-19 20:12:49 UTC
 # Sources merged: 14/14
 # Total domains parsed: 2,163,513
-# Total discarded (dupes, dead domains): 940,156
-# Remaining domains (output): 1,223,357
+# Total discarded (dupes, dead domains): 940,165
+# Remaining domains (output): 1,223,348
 # Format: hosts
 # License: GPL-3.0
 
@@ -589503,7 +589503,6 @@
 0.0.0.0 industrybuyonline.in
 0.0.0.0 industrycert.com.au
 0.0.0.0 industryiot.pk
-0.0.0.0 industryspotlightreport.com
 0.0.0.0 industrystandardny.com
 0.0.0.0 indusvalleychemical.in
 0.0.0.0 indusvtech.com
@@ -590236,7 +590235,6 @@
 0.0.0.0 info-klnt-nr-765.cfd
 0.0.0.0 info-krakenpro-cdn--auth.webflow.io
 0.0.0.0 info-kucoin-cd.framer.ai
-0.0.0.0 info-kundndkb-insura-userid093823.landscapeweb.it
 0.0.0.0 info-kyorakuenchhfb48bv6chhfb48bv6.narymar.com
 0.0.0.0 info-layananshopee89.blogspot.com
 0.0.0.0 info-lcloud.com.de
@@ -1141658,7 +1141656,6 @@
 0.0.0.0 wap.getolmesartan.com
 0.0.0.0 wap.gm138000.com
 0.0.0.0 wap.go-6686.cn
-0.0.0.0 wap.gogosun3.org
 0.0.0.0 wap.gonnasayit.com
 0.0.0.0 wap.guaqi.net
 0.0.0.0 wap.h8257.com
@@ -1166311,7 +1166308,6 @@
 0.0.0.0 www.allegro.oferty.click
 0.0.0.0 www.allegro.offer973782.shop
 0.0.0.0 www.allegro.pl-6435523432.shop
-0.0.0.0 www.allegro.pl-offer5768.shop
 0.0.0.0 www.allegro.pl6300.shop
 0.0.0.0 www.allegro.pl739317.shop
 0.0.0.0 www.allegro.pl74356323.shop
@@ -1166352,7 +1166348,6 @@
 0.0.0.0 www.allegrolokalnie.pl-639173.click
 0.0.0.0 www.allegrolokalnie.pl-8065124497.sbs
 0.0.0.0 www.allegrolokalnie.pl-oferta9812003.shop
-0.0.0.0 www.allegrolokalnie.pl-offer5768.shop
 0.0.0.0 www.allegrolokalnie.pl10155.top
 0.0.0.0 www.allegrolokalnie.pl22252.top
 0.0.0.0 www.allegrolokalnie.pl6300.shop
@@ -1167607,7 +1167602,6 @@
 0.0.0.0 www.birikimcep.com
 0.0.0.0 www.birke-vermostein.org
 0.0.0.0 www.birkevermostein-de.com
-0.0.0.0 www.birkevermostein.org
 0.0.0.0 www.birvix-fondtrix-tr.net
 0.0.0.0 www.bisbkfqwasdwvydlqngsrmlknmlgjihgbedhotelwalson.inadmin.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
 0.0.0.0 www.bisoncasino2.io
@@ -1175676,7 +1175670,6 @@
 0.0.0.0 www.olx.paypay-pl9.my.id
 0.0.0.0 www.olx.pl-core-pay1.shop
 0.0.0.0 www.olx.pl-kup-teraz.cyou
-0.0.0.0 www.olx.pl-offer5768.shop
 0.0.0.0 www.olx.pl-paczka-payu.my.id
 0.0.0.0 www.olx.pl-pay-pau.my.id
 0.0.0.0 www.olx.pl6300.shop
@@ -1177378,7 +1177371,6 @@
 0.0.0.0 www.revolusysinc.com
 0.0.0.0 www.revspay-ai.com
 0.0.0.0 www.revstoiteio.pro
-0.0.0.0 www.rewardcp.com
 0.0.0.0 www.rexdaddy.com
 0.0.0.0 www.rexdaddybusiness.com
 0.0.0.0 www.rexdaddyshop.com
@@ -1177388,7 +1177380,6 @@
 0.0.0.0 www.rezervainvest-digital.pages.dev
 0.0.0.0 www.rezervainvesttrade.online
 0.0.0.0 www.rezervasolution-com.pages.dev
-0.0.0.0 www.rezervevon-cz.net
 0.0.0.0 www.rezerwacja175798.click
 0.0.0.0 www.rezerwacja375498.click
 0.0.0.0 www.rezerwacja468173.click
