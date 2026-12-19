@@ -183,7 +183,7 @@
     },
     {
       "name": "cbuijs/oisd (small/domains.adblock)",
-      "url": "https://raw.githubusercontent.com/cbuijs/oisd/refs/heads/master/small/domains.adblock",
+      "url": "https://big.oisd.nl",
       "skip_top_check": true
     }
   ],
