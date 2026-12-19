@@ -182,9 +182,8 @@
       "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt"
     },
     {
-      "name": "cbuijs/oisd (small/domains.adblock)",
+      "name": "oisd (big)",
       "url": "https://big.oisd.nl",
-      "skip_top_check": true
     }
   ],
   "tif_blocklists": [
