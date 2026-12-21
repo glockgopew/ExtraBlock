@@ -23,6 +23,7 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | BadBlock | [badblock_plus.txt](https://badblock.celenity.dev/abp/badblock_plus.txt) | GPL-3.0-or-later |
 | cbuijs/accomplist | [anti-track/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/anti-track/adblock.txt) | GPL-3.0 |
 | cbuijs/accomplist | [malicious-dom/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt) | No license stated |
+| DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
 | Fanboy / EasyList | [fanboy-ultimate.txt](https://secure.fanboy.co.nz/r/fanboy-ultimate.txt) | Dual: GPL-3.0-or-later / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Firebog | [Admiral.txt](https://v.firebog.net/hosts/Admiral.txt) | MIT |
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
@@ -59,17 +60,12 @@ Security only: malware, phishing, scams, fake shops and other threats. No ad or 
 
 | Source | List | License |
 | --- | --- | --- |
-| APT Watch | [aptw-apt-domains-plain.txt](https://aptwatch.org/blocklists/aptw-apt-domains-plain.txt) | [The Unlicense](https://unlicense.org) |
 | cbuijs/accomplist | [malicious-dom/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt) | No license stated |
-| cbuijs/ut1 | [stalkerware/domains](https://raw.githubusercontent.com/cbuijs/ut1/master/stalkerware/domains) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| CERT Polska | [domains.txt](https://hole.cert.pl/domains/v2/domains.txt) | [CERT Polska data usage terms](https://cert.pl/lista-ostrzezen) |
 | DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
+| HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
-| HaGeZi | [tif.medium.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | GPL-3.0 |
 | NetAPI | [Net API Dashboard](https://netapi.com/compromised-urls/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Phishing-Database/Phishing.Database | [phishing-domains-ACTIVE.txt](https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt) | MIT |
 | PolishFiltersTeam | [KADhosts.txt](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| romainmarcoux/malicious-domains | [full-domains-aa.txt](https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-aa.txt) | MIT |
 | ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
 | ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
 | uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
@@ -83,6 +79,7 @@ Security only: malware, phishing, scams, fake shops and other threats. No ad or 
 | --- | --- | --- |
 | AdGuard | [tracking_servers.txt](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt) | GPL-3.0 |
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
+| HaGeZi | [light.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/light.txt) | GPL-3.0 |
 | OISD (cbuijs) | [small/domains.adblock](https://raw.githubusercontent.com/cbuijs/oisd/refs/heads/master/small/domains.adblock) | GPL-3.0 |
 | ShadowWhisperer | [ads.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Ads) | [The Unlicense](https://unlicense.org/) |
 | ShadowWhisperer | [malware.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware) | [The Unlicense](https://unlicense.org/) |
