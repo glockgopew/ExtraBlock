@@ -150,6 +150,11 @@
     {
       "name": "lightswitch05/hosts (ads-and-tracking-extended.txt)",
       "url": "https://raw.githubusercontent.com/lightswitch05/hosts/master/docs/lists/ads-and-tracking-extended.txt"
+    },
+    {
+      "name": "DNSBunker CTI (adblock.txt)",
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
+      "skip_dns_check": true
     }
   ],
   "lite_blocklists": [
@@ -163,7 +168,7 @@
       "skip_top_check": true
     },
     {
-      "name": "hagezi/dns-blocklists ake(adblock/light.txt)",
+      "name": "hagezi/dns-blocklists (adblock/light.txt)",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/light.txt",
       "skip_top_check": true
     },
@@ -182,21 +187,12 @@
       "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt"
     },
     {
-      "name": "oisd (big)",
-      "url": "https://big.oisd.nl"
+      "name": "cbuijs/oisd (small/domains.adblock)",
+      "url": "https://raw.githubusercontent.com/cbuijs/oisd/refs/heads/master/small/domains.adblock",
+      "skip_top_check": true
     }
   ],
   "tif_blocklists": [
-    {
-      "name": "hagezi/dns-blocklists (adblock/tif.medium.txt)",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt",
-      "skip_dns_check": true
-    },
-    {
-      "name": "NetAPI TIF",
-      "url": "${NETAPI_TIF_URL}",
-      "skip_dns_check": true
-    },
     {
       "name": "cbuijs/accomplist (malicious-dom/adblock.txt)",
       "url": "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt"
@@ -207,8 +203,16 @@
       "skip_dns_check": true
     },
     {
+      "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
+      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt"
+    },
+    {
       "name": "ShadowWhisperer (malware.txt)",
       "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Malware"
+    },
+    {
+      "name": "hagezi/dns-blocklists (adblock/doh-vpn-proxy-bypass.txt)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt"
     },
     {
       "name": "ShadowWhisperer (scam.txt)",
@@ -219,37 +223,17 @@
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt"
     },
     {
-      "name": "PolishFiltersTeam/KADhosts (KADhosts.txt)",
-      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt"
+      "name": "NetAPI TIF",
+      "url": "${NETAPI_TIF_URL}",
+      "skip_dns_check": true
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
       "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
       "skip_dns_check": true
-    },
-    {
-      "name": "APT Watch (aptw-apt-domains-plain.txt)",
-      "url": "https://aptwatch.org/blocklists/aptw-apt-domains-plain.txt"
-    },
-    {
-      "name": "CERT Polska Warning List (domains.txt)",
-      "url": "https://hole.cert.pl/domains/v2/domains.txt"
-    },
-    {
-      "name": "Phishing-Database/Phishing.Database (phishing-domains-ACTIVE.txt)",
-      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
-      "skip_dns_check": true
-    },
-    {
-      "name": "romainmarcoux/malicious-domains (full-domains-aa.txt)",
-      "url": "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/refs/heads/main/full-domains-aa.txt"
-    },
-    {
-      "name": "cbuijs/ut1 (stalkerware/domains)",
-      "url": "https://raw.githubusercontent.com/cbuijs/ut1/master/stalkerware/domains"
     }
   ],
   "dns_dead_confirm_resolvers": 1,
   "dns_dead_cache_ttl_days": 7,
-  "blocklist_cache_max_age_hours": 3.0
+  "blocklist_cache_max_age_hours": 3
 }
