@@ -32,6 +32,11 @@ jobs:
         working-directory: builder
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Validate config.json
+        run: python3 -m json.tool config.json > /dev/null
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -41,7 +46,20 @@ jobs:
         with:
           workspaces: builder/extrablock_rs
 
+      - name: Check if Rust source changed
+        id: rs_changed
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1 && git diff --name-only HEAD~1 HEAD -- builder/extrablock_rs | grep -q .; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run unit and integration tests
+        if: steps.rs_changed.outputs.run == 'true'
         run: cargo test --release --manifest-path extrablock_rs/Cargo.toml
 
       - name: Build extrablock binary
@@ -65,6 +83,11 @@ jobs:
         run: |
           if [ ! -f dns_cache.json ]; then
             echo "No dns_cache.json found; nothing to clear."
+            exit 0
+          fi
+          if ! jq empty dns_cache.json 2>/dev/null; then
+            echo "::warning::dns_cache.json is corrupt; moving to dns_cache.json.bad and continuing with a fresh cache."
+            mv dns_cache.json dns_cache.json.bad
             exit 0
           fi
           before=$(jq '.dead | length' dns_cache.json)
@@ -138,46 +161,73 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          lists=(Lite/ExtraBlock_Lite_Adblock.txt Lite/ExtraBlock_Lite_Domain.txt Lite/ExtraBlock_Lite_Hosts.txt
-                 Plus/ExtraBlock_Plus_Adblock.txt Plus/ExtraBlock_Plus_Domain.txt Plus/ExtraBlock_Plus_Hosts.txt
-                 TIF/ExtraBlock_TIF_Adblock.txt TIF/ExtraBlock_TIF_Domain.txt TIF/ExtraBlock_TIF_Hosts.txt)
+          tiers=(Lite Plus TIF)
           for attempt in 1 2 3; do
             if [ "$attempt" -gt 1 ]; then
               git fetch --depth=1 origin "$GITHUB_REF_NAME"
               git reset --hard FETCH_HEAD
             fi
-            for list in "${lists[@]}"; do
-              new="builder/output/${list#*/}"
-              if [ ! -s "$new" ]; then
-                echo "::error::$new was not built, so nothing was published."
-                exit 1
-              fi
-              if [ -f "$list" ]; then
-                old_lines=$(wc -l < "$list")
-                new_lines=$(wc -l < "$new")
-                # Over 20% smaller usually means sources failed.
-                if [ $((new_lines * 5)) -lt $((old_lines * 4)) ]; then
-                  if [ "$ALLOW_BIG_SHRINK" = "true" ]; then
-                    echo "::warning::$list shrinks from $old_lines to $new_lines lines; publishing anyway because this run allows a big shrink."
-                  else
-                    echo "::error::$list would shrink from $old_lines to $new_lines lines, so nothing was published. Check the log, or if you removed sources on purpose, run the workflow by hand with 'Publish even if a list shrinks' ticked."
-                    exit 1
+            published_lists=()
+            skipped_tiers=()
+            for tier in "${tiers[@]}"; do
+              tier_lists=(
+                "${tier}/ExtraBlock_${tier}_Adblock.txt"
+                "${tier}/ExtraBlock_${tier}_Domain.txt"
+                "${tier}/ExtraBlock_${tier}_Hosts.txt"
+              )
+              tier_ok=true
+              for list in "${tier_lists[@]}"; do
+                new="builder/output/${list#*/}"
+                if [ ! -s "$new" ]; then
+                  echo "::warning::$new was not built; skipping tier ${tier}."
+                  tier_ok=false
+                  break
+                fi
+                if [ -f "$list" ]; then
+                  old_lines=$(wc -l < "$list")
+                  new_lines=$(wc -l < "$new")
+                  # Over 20% smaller usually means sources failed.
+                  if [ $((new_lines * 5)) -lt $((old_lines * 4)) ]; then
+                    if [ "$ALLOW_BIG_SHRINK" = "true" ]; then
+                      echo "::warning::$list shrinks from $old_lines to $new_lines lines; publishing anyway because this run allows a big shrink."
+                    else
+                      echo "::warning::$list would shrink from $old_lines to $new_lines lines; skipping tier ${tier}. Check the log, or run the workflow by hand with 'Publish even if a list shrinks' ticked."
+                      tier_ok=false
+                      break
+                    fi
                   fi
                 fi
+              done
+              if [ "$tier_ok" = "true" ]; then
+                for list in "${tier_lists[@]}"; do
+                  mkdir -p "$(dirname "$list")"
+                  cp "builder/output/${list#*/}" "$list"
+                  published_lists+=("$list")
+                done
+              else
+                skipped_tiers+=("$tier")
               fi
             done
-            for list in "${lists[@]}"; do
-              mkdir -p "$(dirname "$list")"
-              cp "builder/output/${list#*/}" "$list"
-            done
-            git add "${lists[@]}"
+            if [ "${#published_lists[@]}" -eq 0 ]; then
+              echo "::error::All tiers failed validation (${skipped_tiers[*]}); nothing was published."
+              exit 1
+            fi
+            git add "${published_lists[@]}"
             if git diff --cached --quiet; then
+              if [ "${#skipped_tiers[@]}" -gt 0 ]; then
+                echo "::warning::No changes in healthy tiers; skipped tier(s): ${skipped_tiers[*]}."
+                exit 0
+              fi
               echo "The lists did not change."
               exit 0
             fi
             git commit -q -m "chore: update ExtraBlock lists"
             if git push origin "HEAD:$GITHUB_REF_NAME"; then
-              echo "Published the new lists."
+              if [ "${#skipped_tiers[@]}" -gt 0 ]; then
+                echo "::warning::Published healthy tiers; skipped tier(s): ${skipped_tiers[*]}."
+              else
+                echo "Published the new lists."
+              fi
               exit 0
             fi
             echo "Push failed (attempt $attempt), trying again on top of the newest commit."
@@ -193,8 +243,19 @@ jobs:
             find blocklists -type f -mtime +14 -delete
           fi
 
+      - name: Check DNS cache integrity before saving
+        id: dns_cache_check
+        if: always() && steps.build.outcome != 'skipped'
+        run: |
+          if [ -f dns_cache.json ] && ! jq empty dns_cache.json 2>/dev/null; then
+            echo "::warning::dns_cache.json is corrupt after build; skipping cache save."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Save DNS cache and blocklist downloads
-        if: steps.build.outcome == 'success'
+        if: always() && steps.build.outcome != 'skipped' && steps.dns_cache_check.outputs.ok == 'true'
         uses: actions/cache/save@v6
         with:
           path: |
