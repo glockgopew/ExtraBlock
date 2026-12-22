@@ -519,6 +519,8 @@ pub fn combine_blocklists(
     }
     let plus_allowlist_urls = string_list_from_config(&config, "plus_allowlists");
     let lite_allowlist_urls = string_list_from_config(&config, "lite_allowlists");
+    let plus_denylist_urls = string_list_from_config(&config, "plus_denylists");
+    let lite_denylist_urls = string_list_from_config(&config, "lite_denylists");
 
     let mut top_sources = string_list_from_config(&config, "top_domains_files");
     if let Some(single) = config
@@ -714,6 +716,35 @@ pub fn combine_blocklists(
         }
     }
 
+    let mut plus_deny: IndexSet<String> = IndexSet::new();
+    if !plus_denylist_urls.is_empty() {
+        let deny_refs: Vec<(&str, &str)> = plus_denylist_urls
+            .iter()
+            .map(|u| (u.as_str(), u.as_str()))
+            .collect();
+        let _ = fetch_and_parse_batch(
+            &deny_refs,
+            &app_dir,
+            &fetch_opts,
+            download_workers,
+            &accepted_options,
+            strict_domain_only,
+            strip_www,
+            false,
+            false,
+            false,
+            &mut parsed_cache_by_url,
+            &style,
+            "Downloading Plus Denylists",
+            interrupt_flag.as_ref(),
+        )?;
+        for u in &plus_denylist_urls {
+            if let Some(parsed) = parsed_cache_by_url.get(u) {
+                plus_deny.extend(parsed.domains.iter().cloned());
+            }
+        }
+    }
+
     // Drop Plus-only ParsedSources from RAM before DNS and output stages.
     {
         let mut keep_urls: HashSet<&str> = HashSet::new();
@@ -721,6 +752,9 @@ pub fn combine_blocklists(
             keep_urls.insert(e.url.as_str());
         }
         for u in &lite_allowlist_urls {
+            keep_urls.insert(u.as_str());
+        }
+        for u in &lite_denylist_urls {
             keep_urls.insert(u.as_str());
         }
         for e in &tif_entries {
@@ -829,6 +863,18 @@ pub fn combine_blocklists(
     };
 
     let timestamp = Utc::now().format("%Y-%m-%d %H:%M:%S UTC").to_string();
+    let mut plus_final = plus_final;
+    if !plus_deny.is_empty() {
+        for d in &plus_deny {
+            plus_exceptions.remove(d);
+        }
+        let existing: HashSet<String> = plus_final.iter().cloned().collect();
+        for d in &plus_deny {
+            if !existing.contains(d) {
+                plus_final.push(d.clone());
+            }
+        }
+    }
     let plus_meta = ExtraBlockHeaderMeta {
         list_type: "Plus",
         include_header,
@@ -838,7 +884,6 @@ pub fn combine_blocklists(
         total_raw_domains: plus_raw_total,
         total_discarded: plus_raw_total.saturating_sub(plus_final.len()),
     };
-    let mut plus_final = plus_final;
     plus_final.sort_unstable();
     let mut path_vec = apply_path_exceptions(plus_path_rules.into_iter().collect(), &plus_exceptions);
     path_vec.sort_unstable();
@@ -949,6 +994,34 @@ pub fn combine_blocklists(
                 }
             }
         }
+        let mut lite_deny: IndexSet<String> = IndexSet::new();
+        if !lite_denylist_urls.is_empty() {
+            let deny_refs: Vec<(&str, &str)> = lite_denylist_urls
+                .iter()
+                .map(|u| (u.as_str(), u.as_str()))
+                .collect();
+            let _ = fetch_and_parse_batch(
+                &deny_refs,
+                &app_dir,
+                &fetch_opts,
+                download_workers,
+                &accepted_options,
+                strict_domain_only,
+                strip_www,
+                false,
+                false,
+                false,
+                &mut parsed_cache_by_url,
+                &style,
+                "Downloading Lite Denylists",
+                interrupt_flag.as_ref(),
+            )?;
+            for u in &lite_denylist_urls {
+                if let Some(parsed) = parsed_cache_by_url.get(u) {
+                    lite_deny.extend(parsed.domains.iter().cloned());
+                }
+            }
+        }
         let (lite_after_exc, _) = apply_exceptions(lite_unique.into_iter().collect(), &lite_exc);
         let (lite_deduped, _) = if collapse_subdomains {
             collapse_redundant_subdomains(lite_after_exc)
@@ -960,6 +1033,17 @@ pub fn combine_blocklists(
             .into_iter()
             .filter(|d| !confirmed_dead_all.contains(d))
             .collect();
+        if !lite_deny.is_empty() {
+            for d in &lite_deny {
+                lite_exc.remove(d);
+            }
+            let existing: HashSet<String> = lite_final.iter().cloned().collect();
+            for d in &lite_deny {
+                if !existing.contains(d) {
+                    lite_final.push(d.clone());
+                }
+            }
+        }
         lite_final.sort_unstable();
         lite_final_count = Some(lite_final.len());
 
