@@ -153,8 +153,7 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
-      "skip_dns_check": true
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
     }
   ],
   "lite_blocklists": [
@@ -229,8 +228,7 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
-      "skip_dns_check": true
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
     }
   ],
   "dns_dead_confirm_resolvers": 1,
