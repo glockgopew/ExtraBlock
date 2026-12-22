@@ -1,9 +1,9 @@
 ! ExtraBlock Lite List
-! Generated: 2026-12-22 19:26:51 UTC
+! Generated: 2026-12-22 23:28:58 UTC
 ! Sources merged: 7/7
-! Total domains parsed: 251,387
-! Total discarded (dupes, dead domains): 63,210
-! Remaining domains (output): 188,177
+! Total domains parsed: 251,386
+! Total discarded (dupes, dead domains): 63,230
+! Remaining domains (output): 188,156
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -6630,7 +6630,6 @@
 ||a3.hotpornfile.org^
 ||a3.jandan.net^
 ||a3.mtindex.top^
-||a3.zdg.de^
 ||a314.gameloft.com^
 ||a32901f357.com^
 ||a32fc87d2f.com^
@@ -9683,7 +9682,6 @@
 ||adaptlipclamour.com^
 ||adaptmx.com^
 ||adaptretail.com^
-||adaptunemployed.com^
 ||adaptv.us^
 ||adara.com^
 ||adarabi.com^
@@ -27524,7 +27522,6 @@
 ||android-police.ru^
 ||android-stat.acestream.net^
 ||android-tv-beacons.xumo.com^
-||android-updater.net^
 ||android.bugly.qq.com^
 ||android.bugly.tencent.com^
 ||android.giveapp.jp^
@@ -31301,7 +31298,6 @@
 ||audiblemeantimeted.com^
 ||audiblereflectionsenterprising.com^
 ||audiblyacademyadaptation.com^
-||audiblyhazyviper.com^
 ||audiblyjinx.com^
 ||audid-api-sg.taobao.com^
 ||audiencabee.com^
@@ -36177,7 +36173,6 @@
 ||biddager.com^
 ||biddeo.me^
 ||bidder.a11.vega.aurion11.io^
-||bidder.dev^
 ||bidder.dsp.outfit7.com^
 ||bidder.gamx.io^
 ||bidder.voodoo-adn.com^
@@ -48087,7 +48082,6 @@
 ||color10color.jp^
 ||coloradoberners.com^
 ||coloradobernesemountaindog.com^
-||coloradoglocks.com^
 ||coloradopersonalinjury.com^
 ||coloradoserves.com^
 ||coloradoshroomstore.org^
@@ -75502,7 +75496,6 @@
 ||geckomaple.com^
 ||geckxmcccnhbc.space^
 ||gedeg.online^
-||gedeliwei.click^
 ||gedsupaisle.com^
 ||gee8.com^
 ||geegedolum.com^
@@ -92874,7 +92867,6 @@
 ||judcocksulker.click^
 ||juddersexcusedligure.qpon^
 ||judebelii.com^
-||judgedfancyhowl.com^
 ||judgedserumbravely.com^
 ||judgestonner.click^
 ||judgeunrealfelony.com^
@@ -98556,7 +98548,6 @@
 ||lfbuzdkksweri.com^
 ||lfcnxhdzwwyka.space^
 ||lfcraft.com^
-||lfdepfhvoeygp.site^
 ||lfdhxrwlfdkcj.site^
 ||lfeeder.com^
 ||lfelmuqfcdegi.site^
@@ -115520,7 +115511,6 @@
 ||mto.podcast.de^
 ||mtools-article-search.dickssportinggoods.com^
 ||mtop.koubei.com^
-||mtowxcwnvhrnr.store^
 ||mtoxbwtcklqlx.website^
 ||mtp.murrelektronik.com^
 ||mtqnbowguf.com^
@@ -117715,7 +117705,6 @@
 ||nel.gumlytics.com^
 ||nel.wb.ru^
 ||neladyhe.com^
-||nelhon.com^
 ||neli.org^
 ||nellbeakerconsistency.com^
 ||nellhallbum.com^
@@ -123783,7 +123772,6 @@
 ||orpixel.adsafeprotected.com^
 ||orqaqwxc.in^
 ||orqbvhkyufnxk.space^
-||orqlzuoqgad.com^
 ||orqnwehagogn.in^
 ||orqrjydkrpfju.online^
 ||orquidea.ai^
@@ -124465,7 +124453,6 @@
 ||outsidewithhold.com^
 ||outsighsettos.com^
 ||outskirtsgrey.com^
-||outsliggooa.com^
 ||outslipbudling.com^
 ||outsoldattaboynosig.cfd^
 ||outspangynic.com^
@@ -126084,7 +126071,6 @@
 ||passwordlayingattendant.com^
 ||passwordomain.com^
 ||passwordsefficientanywhere.com^
-||passwordssaturatepebble.com^
 ||pastagroinadmirer.com^
 ||pastajunctionthreaten.com^
 ||pastasnetempresarial.kinghost.net^
@@ -126352,7 +126338,6 @@
 ||pbfxgigzm.com^
 ||pbgcxdfyfgjlt.online^
 ||pbgrd.com^
-||pbh-news1.online^
 ||pbhfjbikzvyxc.space^
 ||pbiauzycouesz.space^
 ||pbici.com^
@@ -126813,7 +126798,6 @@
 ||peersads.com^
 ||peevedtomines.cyou^
 ||peevesbookshelfallocation.com^
-||peevesfellafraid.com^
 ||peevesoverdobaking.com^
 ||peevukpzk.com^
 ||peezette-intial.com^
@@ -143116,7 +143100,6 @@
 ||safinipalolo.com^
 ||safir.com.pl^
 ||safirbet736.com^
-||saflcoofffi.com^
 ||safnzazafgih.in^
 ||safsdvc.com^
 ||safusltfdpxfs.online^
@@ -148849,7 +148832,6 @@
 ||shirtbladder.com^
 ||shirteu365.com^
 ||shirtplatitude.com^
-||shirtseasons.com^
 ||shirtshoping.com^
 ||shirtsmango.com^
 ||shirtsowl.com^
@@ -152074,7 +152056,6 @@
 ||somepossibility.com^
 ||somepriority.com^
 ||somerelief.net^
-||somethat.com^
 ||somethingenigma.com^
 ||somethingmassive.com^
 ||somethingmassivela.com^
@@ -162711,7 +162692,6 @@
 ||taxel.jp^
 ||taxfile-myg0v-online.web.app^
 ||taxility.com^
-||taxismaned.top^
 ||taxissunroom.com^
 ||taxisubsea.com^
 ||taxitesgyal.top^
@@ -175626,7 +175606,6 @@
 ||vgilpmasmlcc.com^
 ||vgj4rlp9kbqw42.cfd^
 ||vgjb6itnbz.com^
-||vgjzcwkkyzldp.store^
 ||vgljup1555pujrkgo2.cfd^
 ||vglkx9lick.com^
 ||vgmzhhzcpvece.website^
