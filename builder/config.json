@@ -41,12 +41,18 @@
   "plus_allowlists": [
     "plus_allowlist.txt"
   ],
+  "plus_denylists": [
+    "plus_denylist.txt"
+  ],
   "lite_allowlists": [
     "lite_allowlist.txt",
     "https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt",
     "https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt",
     "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist",
     "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt"
+  ],
+  "lite_denylists": [
+    "lite_denylist.txt"
   ],
   "blocklists": [
     {
@@ -153,7 +159,8 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
+      "skip_dns_check": true
     }
   ],
   "lite_blocklists": [
@@ -228,7 +235,8 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
+      "skip_dns_check": true
     }
   ],
   "dns_dead_confirm_resolvers": 1,
