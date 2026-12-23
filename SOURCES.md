@@ -10,13 +10,12 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 
 **Top Domain Ranking Lists:** The ranking datasets, their scores, and their ranks are never redistributed in this repository or in any published ExtraBlock output. They are queried locally during non-commercial builds solely to skip live DNS checks for known-active domains and to filter ExtraBlock Lite. Each dataset remains subject to its own license and terms of use listed below.
 
-
 ## Sources for ExtraBlock Plus
 
 ### Blocklists
 
 | Source | List | License |
-| --- | --- | --- |
+| ----- | ----- | ----- |
 | AdGuard | [15.txt](https://filters.adtidy.org/extension/chromium/filters/15.txt) | LGPL-3.0 / GPL-3.0 |
 | AdGuard | [tracking_servers.txt](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt) | GPL-3.0 |
 | AdVoid | [AdVoid.Core.txt](https://raw.githubusercontent.com/the-advoid/ad-void/refs/heads/main/AdVoid.Core.txt) | GPL-3.0-or-later |
@@ -45,21 +44,21 @@ Every license is different and I am no lawyer. If you are the maintainer of any 
 | uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
 
 ### Allowlists
+
 > ExtraBlock Plus uses its own allowlist, [plus_allowlist.txt](https://github.com/glockgopew/ExtraBlock/blob/main/builder/plus_allowlist.txt), built from the Lite allowlists below. Only entries needed for things to work that do not allow tracking or ads are kept; affiliate/referral and click-tracking links, link shorteners, sites' own subdomains that point at trackers, ad and marketing hosts, consent platforms, fingerprinting bot checks and telemetry are left out. Any domain (or subdomain) from the blocklists above that matches an entry is removed from ExtraBlock Plus.
 
 | Source | List | License |
-| --- | --- | --- |
+| ----- | ----- | ----- |
 | ShadowWhisperer | [whitelist.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist) (filtered) | [The Unlicense](https://unlicense.org/) |
 | AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) (filtered) | GPL-3.0 |
 | uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) (filtered) | GPL-3.0 |
-
 
 ## Sources for ExtraBlock TIF
 
 Security only: malware, phishing, scams, fake shops and other threats. No ad or tracking lists.
 
 | Source | List | License |
-| --- | --- | --- |
+| ----- | ----- | ----- |
 | cbuijs/accomplist | [malicious-dom/adblock.txt](https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/adblock.txt) | No license stated |
 | DNSBunker CTI | [adblock.txt](https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt) | GPL-3.0-or-later |
 | HaGeZi | [doh-vpn-proxy-bypass.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/doh-vpn-proxy-bypass.txt) | GPL-3.0 |
@@ -70,13 +69,12 @@ Security only: malware, phishing, scams, fake shops and other threats. No ad or 
 | ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
 | uBlock Origin | [badware.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/badware.txt) | GPL-3.0 |
 
-
 ## Sources for ExtraBlock Lite
 
 ### Blocklists
 
 | Source | List | License |
-| --- | --- | --- |
+| ----- | ----- | ----- |
 | AdGuard | [tracking_servers.txt](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt) | GPL-3.0 |
 | HaGeZi | [fake.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/fake.txt) | GPL-3.0 |
 | HaGeZi | [light.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/light.txt) | GPL-3.0 |
@@ -86,21 +84,22 @@ Security only: malware, phishing, scams, fake shops and other threats. No ad or 
 | ShadowWhisperer | [scam.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Scam) | [The Unlicense](https://unlicense.org/) |
 
 ### Allowlists
+
 > These allowlists (along with the local `lite_allowlist.txt`) are used locally during the build to filter ExtraBlock Lite and are never redistributed in the output. Any domain (or subdomain) from the blocklists above that matches an allowlist entry is removed from ExtraBlock Lite.
 
 | Source | List | License |
-| --- | --- | --- |
+| ----- | ----- | ----- |
 | AdGuard | [exceptions.txt](https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt) | GPL-3.0 |
 | HaGeZi | [whitelist-referral.txt](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt) | GPL-3.0 |
 | uBlock Origin | [unbreak.txt](https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/unbreak.txt) | GPL-3.0 |
 | ShadowWhisperer | [whitelist.txt](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Whitelists/Whitelist) | [The Unlicense](https://unlicense.org/) |
 
-
 ## Top-Domain Rankings
+
 > DISCLAIMER: No data from the Top-Domain ranking lists are made downloadable off this repo. All links point to the authors website or upstream sources.
 
 | Ranking | Source | License |
-| --- | --- | --- |
+| ----- | ----- | ----- |
 | BuiltWith | [BuiltWith Website](https://builtwith.com/) | No license stated, free to use, no resale |
 | Chrome | [current.csv.gz](https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global/current.csv.gz) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (CrUX) |
 | Majestic | [majestic_million.csv](https://downloads.majestic.com/majestic_million.csv) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
