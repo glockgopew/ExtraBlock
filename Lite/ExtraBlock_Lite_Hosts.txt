@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-23 19:07:22 UTC
+# Generated: 2026-12-23 21:09:07 UTC
 # Sources merged: 7/7
 # Total domains parsed: 251,947
-# Total discarded (dupes, dead domains): 63,603
-# Remaining domains (output): 188,344
+# Total discarded (dupes, dead domains): 63,611
+# Remaining domains (output): 188,336
 # Format: hosts
 # License: GPL-3.0
 
@@ -3032,6 +3032,7 @@
 0.0.0.0 3a140bcb52.com
 0.0.0.0 3a234g-cdn-settings.appsflyersdk.com
 0.0.0.0 3a2ffd59df.com
+0.0.0.0 3a3cda52ef.com
 0.0.0.0 3a3df91b05.com
 0.0.0.0 3aab2fb96a.com
 0.0.0.0 3adaf2p.3adaf27319f5e5f6f8d0d4ca21d27fbf2c305ebf.com
@@ -39366,7 +39367,6 @@
 0.0.0.0 brikee.com
 0.0.0.0 brilig.com
 0.0.0.0 briliiantsdate.com
-0.0.0.0 briliiantsdate.net
 0.0.0.0 brillante-etoile.com
 0.0.0.0 brillianci.co
 0.0.0.0 brilliant-bittern.buzz
@@ -46346,6 +46346,7 @@
 0.0.0.0 clickeye.cn
 0.0.0.0 clickfacilitate.com
 0.0.0.0 clickfam.com
+0.0.0.0 clickfetti.com
 0.0.0.0 clickfire.de
 0.0.0.0 clickfire.io
 0.0.0.0 clickfrog.org
@@ -69333,7 +69334,6 @@
 0.0.0.0 fazer214.anondns.net
 0.0.0.0 fazjrkzryeayc.site
 0.0.0.0 fb-autoliker.com
-0.0.0.0 fb-online.ru
 0.0.0.0 fb-plus.com
 0.0.0.0 fb.darbo.uzrasai.lt
 0.0.0.0 fb2.hu
@@ -80469,7 +80469,6 @@
 0.0.0.0 gykpevjdkqyys.online
 0.0.0.0 gylescalma.cyou
 0.0.0.0 gylhoperszqyh.site
-0.0.0.0 gylor.xyz
 0.0.0.0 gym-base.de
 0.0.0.0 gym-experte.de
 0.0.0.0 gym-nation.de
@@ -87833,7 +87832,6 @@
 0.0.0.0 imtrace.org
 0.0.0.0 imtwjwoasak.com
 0.0.0.0 imunoglukan.fr
-0.0.0.0 imuyzqvydxswd.online
 0.0.0.0 imvucredithacks.com
 0.0.0.0 imvwbykydllfg.space
 0.0.0.0 imw1rf-cdn-settings.appsflyersdk.com
@@ -91204,7 +91202,6 @@
 0.0.0.0 jbvonjwdczupq.site
 0.0.0.0 jbvtdmftbemaf.space
 0.0.0.0 jbw4kkuf2y.com
-0.0.0.0 jbwcujtcmchoh.website
 0.0.0.0 jbwtjpuuopvp.com
 0.0.0.0 jbxaijiiblsal.site
 0.0.0.0 jbyajwmnljpsy.site
@@ -112469,7 +112466,6 @@
 0.0.0.0 mfjoxsbmnxssq.online
 0.0.0.0 mfk-cpm.com
 0.0.0.0 mfksoedbqfqnr.space
-0.0.0.0 mfltgzltzqvni.online
 0.0.0.0 mfmarketgmbh.de
 0.0.0.0 mfmhdeclgupmf.space
 0.0.0.0 mfngfbmubdawu.site
@@ -125469,7 +125465,6 @@
 0.0.0.0 paetitrsmslrq.website
 0.0.0.0 paeuyoidoanlo.site
 0.0.0.0 pafmvycsjgbxc.space
-0.0.0.0 pafnyfiexpect.xyz
 0.0.0.0 pafpaf.com
 0.0.0.0 pafpartners.com
 0.0.0.0 paftracking.com
@@ -130048,7 +130043,6 @@
 0.0.0.0 playtem.com
 0.0.0.0 playtest-telemetry.bulkhead.net
 0.0.0.0 playthunder.com
-0.0.0.0 playtillcum.com
 0.0.0.0 playtogetherpc.com
 0.0.0.0 playtopus.com
 0.0.0.0 playukinternet.com
@@ -176059,7 +176053,6 @@
 0.0.0.0 videodownloaderpremium.com
 0.0.0.0 videoegg.com
 0.0.0.0 videoespece.com
-0.0.0.0 videofileconvertpro.xyz
 0.0.0.0 videoframe.blue
 0.0.0.0 videogram.com
 0.0.0.0 videohead.tech
@@ -181086,7 +181079,6 @@
 0.0.0.0 withdrewasthmafemale.com
 0.0.0.0 witherengilds.com
 0.0.0.0 withflowersea.com
-0.0.0.0 withholdnausea.com
 0.0.0.0 withiesjimbo.cyou
 0.0.0.0 withingnapperparols.cyou
 0.0.0.0 withingss.at
