@@ -5,6 +5,7 @@ pub mod error;
 pub mod fetch;
 pub mod output;
 pub mod parser;
+pub mod private_links;
 pub mod top_domains;
 pub mod ui;
 
