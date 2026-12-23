@@ -73,8 +73,8 @@ fn end_to_end_plus_lite_tif_pipeline() {
 
     let tif_domains = fs::read_to_string(root.join("out/ExtraBlock_TIF_Domain.txt")).unwrap();
     assert!(tif_domains.contains("malware.example.bad"));
-    // Domains already in Plus are excluded from TIF output
-    assert!(!tif_domains.contains("ads.example.com"));
+    // TIF is standalone and keeps its own domains even if they are also in Plus
+    assert!(tif_domains.contains("ads.example.com"));
 }
 
 #[test]
