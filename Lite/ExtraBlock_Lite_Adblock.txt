@@ -1,9 +1,9 @@
 ! ExtraBlock Lite List
-! Generated: 2026-12-23 18:04:30 UTC
+! Generated: 2026-12-23 19:07:22 UTC
 ! Sources merged: 7/7
 ! Total domains parsed: 251,947
-! Total discarded (dupes, dead domains): 63,597
-! Remaining domains (output): 188,350
+! Total discarded (dupes, dead domains): 63,603
+! Remaining domains (output): 188,344
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -6703,6 +6703,7 @@
 ||a869.mercurynews.com^
 ||a8723.com^
 ||a889983ac1.com^
+||a89db740f4.com^
 ||a8a28268bd692db77.awsglobalaccelerator.com^
 ||a8acbb544d.com^
 ||a8ca394de0.com^
@@ -38807,7 +38808,6 @@
 ||bqe7lb-cdn-settings.appsflyersdk.com^
 ||bqenzxdijbdov.space^
 ||bqerwdkiqxxdm.online^
-||bqfsnojw.com^
 ||bqgknrxo981g7w.cfd^
 ||bqglwzsuxvfsr.space^
 ||bqguxfqlaerbi.site^
@@ -39367,7 +39367,6 @@
 ||brilig.com^
 ||briliiantsdate.com^
 ||briliiantsdate.net^
-||brililantsdates.net^
 ||brillante-etoile.com^
 ||brillianci.co^
 ||brilliant-bittern.buzz^
@@ -45066,7 +45065,6 @@
 ||chickenscratchny.com^
 ||chickensstation.com^
 ||chickgoddess.com^
-||chickstrk.com^
 ||chicoamseque.net^
 ||chicoraz.com^
 ||chicory.co^
@@ -56231,7 +56229,6 @@
 ||dc.reaveryreplan.com^
 ||dc.schibsted.io^
 ||dc0.cc^
-||dc036be5b9.com^
 ||dc08i221b0n8a.cloudfront.net^
 ||dc13b13573bbc8f85984c209a181c8bcfb568a73.ph^
 ||dc32ac9846.com^
@@ -71568,7 +71565,6 @@
 ||fluencymedia.com^
 ||fluencypierre.com^
 ||fluentco.com^
-||fluentconstruefeet.com^
 ||fluentdifferenceselfemployed.com^
 ||fluentlyfairytalesleep.com^
 ||fluentlyfeminineenfold.com^
@@ -73014,7 +73010,6 @@
 ||freemobile24.de^
 ||freemobile5.godaddysites.com^
 ||freemods.net^
-||freemov.click^
 ||freemspcodes.com^
 ||freemyapps.com^
 ||freemyfile.com^
@@ -98335,7 +98330,6 @@
 ||lembsmhpronni.website^
 ||lemdlihnjfomw.space^
 ||lemetri.info^
-||lemfctpvmdccp.store^
 ||lemlistfamily.com^
 ||lemmadigital.com^
 ||lemmaheralds.com^
@@ -117733,6 +117727,7 @@
 ||nedallasnews.com^
 ||nedflirtingnursery.com^
 ||nedgenuinesuccessfully.com^
+||nedoaptiksez.xyz^
 ||nedrobin.net^
 ||nedstat.com^
 ||nedstat.nl^
@@ -124806,7 +124801,6 @@
 ||owlplayz.com^
 ||owlstwo.com^
 ||owlthegoodies.com^
-||owltin.com^
 ||owltulip.com^
 ||owlunimmvn.com^
 ||owmjubwiggta.in^

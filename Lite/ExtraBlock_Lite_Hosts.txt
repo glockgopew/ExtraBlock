@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-23 18:04:30 UTC
+# Generated: 2026-12-23 19:07:22 UTC
 # Sources merged: 7/7
 # Total domains parsed: 251,947
-# Total discarded (dupes, dead domains): 63,597
-# Remaining domains (output): 188,350
+# Total discarded (dupes, dead domains): 63,603
+# Remaining domains (output): 188,344
 # Format: hosts
 # License: GPL-3.0
 
@@ -6703,6 +6703,7 @@
 0.0.0.0 a869.mercurynews.com
 0.0.0.0 a8723.com
 0.0.0.0 a889983ac1.com
+0.0.0.0 a89db740f4.com
 0.0.0.0 a8a28268bd692db77.awsglobalaccelerator.com
 0.0.0.0 a8acbb544d.com
 0.0.0.0 a8ca394de0.com
@@ -38807,7 +38808,6 @@
 0.0.0.0 bqe7lb-cdn-settings.appsflyersdk.com
 0.0.0.0 bqenzxdijbdov.space
 0.0.0.0 bqerwdkiqxxdm.online
-0.0.0.0 bqfsnojw.com
 0.0.0.0 bqgknrxo981g7w.cfd
 0.0.0.0 bqglwzsuxvfsr.space
 0.0.0.0 bqguxfqlaerbi.site
@@ -39367,7 +39367,6 @@
 0.0.0.0 brilig.com
 0.0.0.0 briliiantsdate.com
 0.0.0.0 briliiantsdate.net
-0.0.0.0 brililantsdates.net
 0.0.0.0 brillante-etoile.com
 0.0.0.0 brillianci.co
 0.0.0.0 brilliant-bittern.buzz
@@ -45066,7 +45065,6 @@
 0.0.0.0 chickenscratchny.com
 0.0.0.0 chickensstation.com
 0.0.0.0 chickgoddess.com
-0.0.0.0 chickstrk.com
 0.0.0.0 chicoamseque.net
 0.0.0.0 chicoraz.com
 0.0.0.0 chicory.co
@@ -56231,7 +56229,6 @@
 0.0.0.0 dc.reaveryreplan.com
 0.0.0.0 dc.schibsted.io
 0.0.0.0 dc0.cc
-0.0.0.0 dc036be5b9.com
 0.0.0.0 dc08i221b0n8a.cloudfront.net
 0.0.0.0 dc13b13573bbc8f85984c209a181c8bcfb568a73.ph
 0.0.0.0 dc32ac9846.com
@@ -71568,7 +71565,6 @@
 0.0.0.0 fluencymedia.com
 0.0.0.0 fluencypierre.com
 0.0.0.0 fluentco.com
-0.0.0.0 fluentconstruefeet.com
 0.0.0.0 fluentdifferenceselfemployed.com
 0.0.0.0 fluentlyfairytalesleep.com
 0.0.0.0 fluentlyfeminineenfold.com
@@ -73014,7 +73010,6 @@
 0.0.0.0 freemobile24.de
 0.0.0.0 freemobile5.godaddysites.com
 0.0.0.0 freemods.net
-0.0.0.0 freemov.click
 0.0.0.0 freemspcodes.com
 0.0.0.0 freemyapps.com
 0.0.0.0 freemyfile.com
@@ -98335,7 +98330,6 @@
 0.0.0.0 lembsmhpronni.website
 0.0.0.0 lemdlihnjfomw.space
 0.0.0.0 lemetri.info
-0.0.0.0 lemfctpvmdccp.store
 0.0.0.0 lemlistfamily.com
 0.0.0.0 lemmadigital.com
 0.0.0.0 lemmaheralds.com
@@ -117733,6 +117727,7 @@
 0.0.0.0 nedallasnews.com
 0.0.0.0 nedflirtingnursery.com
 0.0.0.0 nedgenuinesuccessfully.com
+0.0.0.0 nedoaptiksez.xyz
 0.0.0.0 nedrobin.net
 0.0.0.0 nedstat.com
 0.0.0.0 nedstat.nl
@@ -124806,7 +124801,6 @@
 0.0.0.0 owlplayz.com
 0.0.0.0 owlstwo.com
 0.0.0.0 owlthegoodies.com
-0.0.0.0 owltin.com
 0.0.0.0 owltulip.com
 0.0.0.0 owlunimmvn.com
 0.0.0.0 owmjubwiggta.in

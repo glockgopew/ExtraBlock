@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-23 18:04:30 UTC
+# Generated: 2026-12-23 19:07:22 UTC
 # Sources merged: 9/9
 # Total domains parsed: 978,410
-# Total discarded (dupes, dead domains): 255,388
-# Remaining domains (output): 723,022
+# Total discarded (dupes, dead domains): 255,391
+# Remaining domains (output): 723,019
 # Format: hosts
 # License: GPL-3.0
 
@@ -30176,6 +30176,7 @@
 0.0.0.0 a889983ac1.com
 0.0.0.0 a88quka.com
 0.0.0.0 a89563.com
+0.0.0.0 a89db740f4.com
 0.0.0.0 a89iiittcurrent.weebly.com
 0.0.0.0 a89kswn22cnkn.cfc-execute.bj.baidubce.com
 0.0.0.0 a89scom.com
@@ -124590,7 +124591,6 @@
 0.0.0.0 brilhojackpot.com
 0.0.0.0 briliiantsdate.com
 0.0.0.0 briliiantsdate.net
-0.0.0.0 brililantsdates.net
 0.0.0.0 brilinkbistara.biz.id
 0.0.0.0 brilko.shop
 0.0.0.0 brillant-finspirex-system.com
@@ -150614,7 +150614,6 @@
 0.0.0.0 chickroas.vip
 0.0.0.0 chickrod.win
 0.0.0.0 chicks-play.club
-0.0.0.0 chickstrk.com
 0.0.0.0 chickstrptr.space
 0.0.0.0 chicksxc.info
 0.0.0.0 chicktheroad123.shop
@@ -186181,7 +186180,6 @@
 0.0.0.0 dc.tensgpt.com
 0.0.0.0 dc01.win
 0.0.0.0 dc02.top
-0.0.0.0 dc036be5b9.com
 0.0.0.0 dc09b6a5-39af-4310-8c0c-7dbc705bad77-00-3saiu9b899wq4.picard.replit.dev
 0.0.0.0 dc13b13573bbc8f85984c209a181c8bcfb568a73.ph
 0.0.0.0 dc16888888.com
@@ -262443,7 +262441,6 @@
 0.0.0.0 freemobilebroadbandee.plutio.com
 0.0.0.0 freemodapks.com
 0.0.0.0 freemonkeymind.co.uk
-0.0.0.0 freemov.click
 0.0.0.0 freemybrowser.com
 0.0.0.0 freenet.femolo4300.workers.dev
 0.0.0.0 freenet.qharly39.workers.dev
@@ -336631,7 +336628,6 @@
 0.0.0.0 izaksoqwer.blogspot.com
 0.0.0.0 izalio.shop
 0.0.0.0 izaloha.sk
-0.0.0.0 izalukaj.pl
 0.0.0.0 izaninurri.com
 0.0.0.0 izanmg.github.io
 0.0.0.0 izaorw0f.blogspot.com
@@ -416260,6 +416256,7 @@
 0.0.0.0 mint-spend.com
 0.0.0.0 mint-staff.co.uk
 0.0.0.0 mint-stakepro.firebaseapp.com
+0.0.0.0 mint-star.pl
 0.0.0.0 mint-sun.pages.dev
 0.0.0.0 mint-triple-t.xyz
 0.0.0.0 mint-vale77.pages.dev
