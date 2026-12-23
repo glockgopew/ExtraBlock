@@ -10,7 +10,7 @@ pub mod ui;
 
 use crate::config::{
     as_bool, as_f64, as_usize, load_accepted_options, load_config, normalize_lite_entries,
-    normalize_plus_entries, resolve_confined_path, select_tif_domains_sorted, DnsMode, LiteEntry,
+    normalize_plus_entries, resolve_confined_path, DnsMode, LiteEntry,
     OutputFormat, SourceEntry, BLOCKLISTS_CACHE_DIR_NAME, DEFAULT_BLOCKLIST_CACHE_MAX_AGE_HOURS,
     DEFAULT_BLOCKLIST_STALE_MAX_AGE_DAYS, DEFAULT_DNS_CACHE_FILE, DEFAULT_DNS_CACHE_TTL_DAYS,
     DEFAULT_DNS_CONCURRENCY, DEFAULT_DNS_DEAD_CACHE_TTL_DAYS, DEFAULT_DNS_DEAD_CONFIRM_RESOLVERS,
@@ -1122,8 +1122,15 @@ pub fn combine_blocklists(
         }
         let mut dead_sorted: Vec<String> = confirmed_dead_all.into_iter().collect();
         dead_sorted.sort_unstable();
-        let (tif_selected, _tif_overlap) =
-            select_tif_domains_sorted(&tif_all, &plus_final, &dead_sorted);
+        let mut seen_tif: HashSet<&str> = HashSet::with_capacity(tif_all.len());
+        let tif_selected: Vec<String> = tif_all
+            .iter()
+            .filter(|d| {
+                seen_tif.insert(d.as_str())
+                    && (tif_skip_dns.contains(*d) || dead_sorted.binary_search(*d).is_err())
+            })
+            .cloned()
+            .collect();
         let (tif_after_exc, _) = apply_exceptions(tif_selected, &tif_exc);
         let (tif_deduped, _) = if collapse_subdomains {
             collapse_redundant_subdomains(tif_after_exc)
