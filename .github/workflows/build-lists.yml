@@ -212,6 +212,36 @@ jobs:
               echo "::error::All tiers failed validation (${skipped_tiers[*]}); nothing was published."
               exit 1
             fi
+            if [ -f README.md ]; then
+              python3 - << 'PY'
+          import re
+          from pathlib import Path
+
+          readme_path = Path("README.md")
+          text = readme_path.read_text(encoding="utf-8")
+
+          def count_entries(path: Path) -> str:
+              n = 0
+              with path.open("r", encoding="utf-8", errors="replace") as f:
+                  for line in f:
+                      s = line.strip()
+                      if s and not s.startswith(("#", "!")):
+                          n += 1
+              return f"{n:,}"
+
+          def repl(m: re.Match[str]) -> str:
+              rel = m.group(1)
+              p = Path(rel)
+              if not p.is_file():
+                  return m.group(0)
+              return f"<!-- COUNT:{rel} -->{count_entries(p)}<!-- /COUNT -->"
+
+          updated = re.sub(r"<!-- COUNT:([^ ]+) -->.*?<!-- /COUNT -->", repl, text)
+          if updated != text:
+              readme_path.write_text(updated, encoding="utf-8")
+          PY
+              published_lists+=("README.md")
+            fi
             git add "${published_lists[@]}"
             if git diff --cached --quiet; then
               if [ "${#skipped_tiers[@]}" -gt 0 ]; then
