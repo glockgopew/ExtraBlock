@@ -42,13 +42,15 @@ def load_secrets() -> dict[str, str]:
     if raw:
         try:
             data = json.loads(raw)
-        except json.JSONDecodeError:
-            sys.exit("SECRETS_JSON is not valid JSON")
-        return {
-            str(name).upper(): value.strip()
-            for name, value in data.items()
-            if isinstance(value, str) and value.strip()
-        }
+            if isinstance(data, dict):
+                return {
+                    str(name).upper(): value.strip()
+                    for name, value in data.items()
+                    if isinstance(value, str) and value.strip()
+                }
+            print("::warning::SECRETS_JSON is not a JSON object; falling back to individual env vars.")
+        except json.JSONDecodeError as exc:
+            print(f"::warning::SECRETS_JSON is not valid JSON ({exc}); falling back to individual env vars.")
     return {
         name: os.environ[name].strip()
         for name in KNOWN_SECRET_VARS
@@ -153,11 +155,14 @@ def redact_files(paths: list[Path], secrets: dict[str, str]) -> int:
     for path in paths:
         if not path.is_file():
             continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        scrubbed, count = pattern.subn("***", text)
-        if count > 0:
-            _atomic_write_text(path, scrubbed)
-            changed += 1
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+            scrubbed, count = pattern.subn("***", text)
+            if count > 0:
+                _atomic_write_text(path, scrubbed)
+                changed += 1
+        except OSError as exc:
+            print(f"::warning::Could not redact {path}: {exc}")
     return changed
 
 
