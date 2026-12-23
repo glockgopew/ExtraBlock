@@ -1,6 +1,6 @@
 # Denylist for Plus. These are domains that are likely to break customization, features or usability however are in favor of privacy than usability. 
 # The following domains are sourced as-is from badmojr/1Hosts/-data/lists/include_for_all.txt AND badmojr/1Hosts/-data/lists/include_for_Pro_Xtra_only.txt
-#
+# License: Mozilla Public License 2.0 (MPL-2.0) - https://mozilla.org/MPL/2.0/
 # include_for_all.txt
 # https://github.com/badmojr/1Hosts/issues/3181
 roblox.com.kz
