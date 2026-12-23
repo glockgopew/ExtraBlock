@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       allow_big_shrink:
-        description: "Publish even if a list shrinks by more than 20% (only after removing sources on purpose)"
+        description: "Publish even if a list shrinks by more than 20%"
         type: boolean
         default: false
       clear_dead_dns_cache:
-        description: "Clear cached dead domains from dns_cache.json before building (keeps alive cache)"
+        description: "Clear cached dead domains"
         type: boolean
         default: false
 
