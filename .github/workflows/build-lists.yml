@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       allow_big_shrink:
-        description: "Publish even if a list shrinks by more than 20%"
+        description: "Publish even if a list shrinks by more than 20% (only after removing sources on purpose)"
         type: boolean
         default: false
       clear_dead_dns_cache:
-        description: "Clear cached dead domains"
+        description: "Clear cached dead domains from dns_cache.json before building (keeps alive cache)"
         type: boolean
         default: false
 
@@ -197,7 +197,20 @@ jobs:
               echo "::error::All tiers failed validation (${skipped_tiers[*]}); nothing was published."
               exit 1
             fi
+            if [ -f README.md ]; then
+              for list in "${published_lists[@]}"; do
+                count=$(grep -cvE '^[[:space:]]*($|[#!])' "$list" || true)
+                formatted=$(awk -v n="$count" 'BEGIN { s = sprintf("%d", n); out = ""; while (length(s) > 3) { out = "," substr(s, length(s)-2) out; s = substr(s, 1, length(s)-3) } print s out }')
+                awk -F'|' -v OFS='|' -v target="$list" -v val=" $formatted " '
+                  index($3, target) > 0 && NF >= 5 { $4 = val }
+                  { print }
+                ' README.md > README.md.tmp && mv README.md.tmp README.md
+              done
+            fi
             git add "${published_lists[@]}"
+            if [ -f README.md ] && ! git diff --quiet README.md; then
+              git add README.md
+            fi
             if git diff --cached --quiet; then
               if [ "${#skipped_tiers[@]}" -gt 0 ]; then
                 echo "::warning::No changes in healthy tiers; skipped tier(s): ${skipped_tiers[*]}."
