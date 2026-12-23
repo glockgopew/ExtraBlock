@@ -1,6 +1,6 @@
 # ExtraBlock
 
-A (semi) maintained replacement for [1Hosts](https://github.com/badmojr/1Hosts) for blocking advertising, tracking and malicious websites. I personally do not maintain any of the lists that were combined for this project, please report false blocks to the upstream lists.
+A (semi) maintained replacement for [1Hosts](https://github.com/badmojr/1Hosts) for blocking advertising, tracking and malicious websites. I personally do not maintain any of the lists that were combined for this project, please report false blocks to the upstream lists. 
 
 Two versions are available depending on how aggressive you want your blocking to be, plus a security-only TIF list:
 
