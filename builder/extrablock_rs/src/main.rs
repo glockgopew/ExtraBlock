@@ -2,6 +2,7 @@ use clap::{Parser, ValueEnum};
 use extrablock::config::{resolve_app_dir, DnsMode, OutputFormat, DEFAULT_CONFIG_NAME};
 use extrablock::error::CombinerError;
 use extrablock::fetch::check_sources_reachability;
+use extrablock::private_links::{fill_config, load_secrets, redact_files};
 use extrablock::{combine_blocklists, CombineOptions};
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -93,6 +94,14 @@ struct Cli {
     #[arg(long = "prune-dead-sources", conflicts_with = "check_sources")]
     prune_dead_sources: bool,
 
+    /// Fill ${SECRET_NAME} placeholders in config.json from SECRETS_JSON or env vars and exit
+    #[arg(long = "fill-secrets", conflicts_with_all = ["check_sources", "prune_dead_sources", "redact"])]
+    fill_secrets: bool,
+
+    /// Replace secret values/URL variants in the given file(s) with *** and exit
+    #[arg(long = "redact", num_args = 1.., conflicts_with_all = ["check_sources", "prune_dead_sources", "fill_secrets"])]
+    redact: Option<Vec<PathBuf>>,
+
     /// Override logging verbosity
     #[arg(long = "log-level", value_enum)]
     log_level: Option<CliLogLevel>,
@@ -114,6 +123,34 @@ fn main() -> ExitCode {
     let _ = ctrlc::set_handler(move || {
         flag_clone.store(true, Ordering::SeqCst);
     });
+
+    if cli.fill_secrets {
+        let secrets = load_secrets();
+        return match fill_config(&config_path, &secrets) {
+            Ok(missing) => {
+                for name in &missing {
+                    println!("::warning::Secret {name} is not set, so the list that uses it was skipped this run.");
+                }
+                println!(
+                    "Filled private links in {}; {} secret(s) missing.",
+                    config_path.display(),
+                    missing.len()
+                );
+                ExitCode::SUCCESS
+            }
+            Err(err) => {
+                eprintln!("[ERROR] {err}");
+                ExitCode::from(1)
+            }
+        };
+    }
+
+    if let Some(files) = cli.redact {
+        let secrets = load_secrets();
+        let changed = redact_files(&files, &secrets);
+        println!("Removed private links from {changed} file(s).");
+        return ExitCode::SUCCESS;
+    }
 
     if cli.check_sources || cli.prune_dead_sources {
         return match check_sources_reachability(&config_path, cli.prune_dead_sources) {
