@@ -32,11 +32,9 @@ jobs:
         working-directory: builder
     steps:
       - uses: actions/checkout@v6
-        with:
-          fetch-depth: 2
 
       - name: Validate config.json
-        run: python3 -m json.tool config.json > /dev/null
+        run: jq empty config.json
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -46,20 +44,7 @@ jobs:
         with:
           workspaces: builder/extrablock_rs
 
-      - name: Check if Rust source changed
-        id: rs_changed
-        working-directory: ${{ github.workspace }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1 && git diff --name-only HEAD~1 HEAD -- builder/extrablock_rs | grep -q .; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Run unit and integration tests
-        if: steps.rs_changed.outputs.run == 'true'
         run: cargo test --release --manifest-path extrablock_rs/Cargo.toml
 
       - name: Build extrablock binary
@@ -138,7 +123,7 @@ jobs:
           OPENPAGERANK_TOP10M_URL: ${{ secrets.OPENPAGERANK_TOP10M_URL }}
           PGL_YOYO_URL: ${{ secrets.PGL_YOYO_URL }}
           NETAPI_TIF_URL: ${{ secrets.NETAPI_TIF_URL }}
-        run: python3 private_links.py fill config.json
+        run: ./extrablock_rs/target/release/extrablock --fill-secrets -c config.json
 
       - name: Build the lists
         id: build
@@ -211,36 +196,6 @@ jobs:
             if [ "${#published_lists[@]}" -eq 0 ]; then
               echo "::error::All tiers failed validation (${skipped_tiers[*]}); nothing was published."
               exit 1
-            fi
-            if [ -f README.md ]; then
-              python3 - << 'PY'
-          import re
-          from pathlib import Path
-
-          readme_path = Path("README.md")
-          text = readme_path.read_text(encoding="utf-8")
-
-          def count_entries(path: Path) -> str:
-              n = 0
-              with path.open("r", encoding="utf-8", errors="replace") as f:
-                  for line in f:
-                      s = line.strip()
-                      if s and not s.startswith(("#", "!")):
-                          n += 1
-              return f"{n:,}"
-
-          def repl(m: re.Match[str]) -> str:
-              rel = m.group(1)
-              p = Path(rel)
-              if not p.is_file():
-                  return m.group(0)
-              return f"<!-- COUNT:{rel} -->{count_entries(p)}<!-- /COUNT -->"
-
-          updated = re.sub(r"<!-- COUNT:([^ ]+) -->.*?<!-- /COUNT -->", repl, text)
-          if updated != text:
-              readme_path.write_text(updated, encoding="utf-8")
-          PY
-              published_lists+=("README.md")
             fi
             git add "${published_lists[@]}"
             if git diff --cached --quiet; then
@@ -315,7 +270,7 @@ jobs:
           if [ ! -f combine_blocklists.log ]; then
             exit 0
           fi
-          python3 private_links.py redact combine_blocklists.log
+          ./extrablock_rs/target/release/extrablock --redact combine_blocklists.log
 
       - name: Show the end of the log
         if: failure() && steps.redact.outcome == 'success'
