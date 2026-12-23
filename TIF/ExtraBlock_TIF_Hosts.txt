@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-22 23:28:58 UTC
+# Generated: 2026-12-23 00:17:50 UTC
 # Sources merged: 9/9
 # Total domains parsed: 981,145
-# Total discarded (dupes, dead domains): 737,024
-# Remaining domains (output): 244,121
+# Total discarded (dupes, dead domains): 737,007
+# Remaining domains (output): 244,138
 # Format: hosts
 # License: GPL-3.0
 
@@ -18807,6 +18807,7 @@
 0.0.0.0 aiebilet.pl-l2r3s.sbs
 0.0.0.0 aiebilet.pl-lv8pc.sbs
 0.0.0.0 aiebilet.pl-m8s8f.click
+0.0.0.0 aiebilet.pl-oferta0304932342934.rest
 0.0.0.0 aiebilet.pl-oferta03116876.shop
 0.0.0.0 aiebilet.pl-oferta24533.sbs
 0.0.0.0 aiebilet.pl-oferta295938.shop
@@ -21226,6 +21227,7 @@
 0.0.0.0 alebilet.pl-oferta01829.sbs
 0.0.0.0 alebilet.pl-oferta0187392027.shop
 0.0.0.0 alebilet.pl-oferta0276920.sbs
+0.0.0.0 alebilet.pl-oferta0304932342934.rest
 0.0.0.0 alebilet.pl-oferta03116876.shop
 0.0.0.0 alebilet.pl-oferta0432549.sbs
 0.0.0.0 alebilet.pl-oferta05422.sbs
@@ -22554,6 +22556,7 @@
 0.0.0.0 allebilet.pl-l2r3s.sbs
 0.0.0.0 allebilet.pl-lv8pc.sbs
 0.0.0.0 allebilet.pl-m8s8f.click
+0.0.0.0 allebilet.pl-oferta0304932342934.rest
 0.0.0.0 allebilet.pl-oferta03116876.shop
 0.0.0.0 allebilet.pl-oferta24533.sbs
 0.0.0.0 allebilet.pl-oferta295938.shop
@@ -25304,6 +25307,7 @@
 0.0.0.0 allegro.pl-oferta012403.sbs
 0.0.0.0 allegro.pl-oferta01829.sbs
 0.0.0.0 allegro.pl-oferta0276920.sbs
+0.0.0.0 allegro.pl-oferta0304932342934.rest
 0.0.0.0 allegro.pl-oferta03116876.shop
 0.0.0.0 allegro.pl-oferta0432549.sbs
 0.0.0.0 allegro.pl-oferta04842855.shop
@@ -26527,6 +26531,7 @@
 0.0.0.0 allegrolokainie.pl-l2r3s.sbs
 0.0.0.0 allegrolokainie.pl-lv8pc.sbs
 0.0.0.0 allegrolokainie.pl-m8s8f.click
+0.0.0.0 allegrolokainie.pl-oferta0304932342934.rest
 0.0.0.0 allegrolokainie.pl-oferta03116876.shop
 0.0.0.0 allegrolokainie.pl-oferta24533.sbs
 0.0.0.0 allegrolokainie.pl-oferta295938.shop
@@ -26776,6 +26781,7 @@
 0.0.0.0 allegrolokalne.pl-l2r3s.sbs
 0.0.0.0 allegrolokalne.pl-lv8pc.sbs
 0.0.0.0 allegrolokalne.pl-m8s8f.click
+0.0.0.0 allegrolokalne.pl-oferta0304932342934.rest
 0.0.0.0 allegrolokalne.pl-oferta03116876.shop
 0.0.0.0 allegrolokalne.pl-oferta24533.sbs
 0.0.0.0 allegrolokalne.pl-oferta295938.shop
@@ -29796,6 +29802,7 @@
 0.0.0.0 allegrolokalnie.pl-oferta01976.icu
 0.0.0.0 allegrolokalnie.pl-oferta0197724.icu
 0.0.0.0 allegrolokalnie.pl-oferta0276920.sbs
+0.0.0.0 allegrolokalnie.pl-oferta0304932342934.rest
 0.0.0.0 allegrolokalnie.pl-oferta03116876.shop
 0.0.0.0 allegrolokalnie.pl-oferta0432549.sbs
 0.0.0.0 allegrolokalnie.pl-oferta04496205.icu
@@ -34253,7 +34260,6 @@
 0.0.0.0 apiquerymtls-netflix.cieloecommerce.cielo.com.br
 0.0.0.0 apiquerymtls-sandbox-netflix.cieloecommerce.cielo.com.br
 0.0.0.0 apis.forsell.com.br
-0.0.0.0 apitm.toolmatrix.plus
 0.0.0.0 apiwfrmrxf.duckdns.org
 0.0.0.0 apj.9e4.myftpupload.com
 0.0.0.0 apjtqpkt.qwo231sdx.club
@@ -64020,6 +64026,7 @@
 0.0.0.0 ceptesok.gt.tc
 0.0.0.0 ceptesokindirim.gt.tc
 0.0.0.0 cepteteb-emeklinin-yaninda.my-homeip.de
+0.0.0.0 cepteteb-kredim.my-homeip.de
 0.0.0.0 cepteteteb-cepteteb.duckdns.org
 0.0.0.0 ceq0c989.duckdns.org
 0.0.0.0 ceqdmu8b1.duckdns.org
@@ -87640,7 +87647,6 @@
 0.0.0.0 ethcc-mg70dkhzj-ethereum-frances-projects.vercel.app
 0.0.0.0 ethcoin.d2g12mbt85qf36.amplifyapp.com
 0.0.0.0 ethctrx.gitbook.io
-0.0.0.0 ether-fi-v2.org.cutestat.com
 0.0.0.0 etherchainswap.vercel.app
 0.0.0.0 ethereal-alluring-podium.glitch.me
 0.0.0.0 ethereal-dashing-lunch.glitch.me
@@ -88842,7 +88848,6 @@
 0.0.0.0 exo-dus-en.typedream.app
 0.0.0.0 exo-dus-walliet.netlify.app
 0.0.0.0 exo-exoduswallet-login.webflow.io
-0.0.0.0 exobus.co.com
 0.0.0.0 exocducswalcntus.godaddysites.com
 0.0.0.0 exocduswalot.godaddysites.com
 0.0.0.0 exod-app-cdn.gitbook.io
@@ -94291,6 +94296,7 @@
 0.0.0.0 feather-cumbersome-hound.glitch.me
 0.0.0.0 feather-granite-spy.glitch.me
 0.0.0.0 feather-sophisticated-postage.glitch.me
+0.0.0.0 featureaqqleavailability.is-a-socialist.com
 0.0.0.0 featured-else.vercel.app
 0.0.0.0 featured-warn.vercel.app
 0.0.0.0 featureflags.pchelpsoft.ca
@@ -98793,6 +98799,7 @@
 0.0.0.0 fripoeefr.weebly.com
 0.0.0.0 frisco-pl.eu.cc
 0.0.0.0 frisco.dozpl-sale.sbs
+0.0.0.0 frisco.mojalekarenoutlet.shop
 0.0.0.0 frisco.neroxa.top
 0.0.0.0 frisco.praktiker.help
 0.0.0.0 frisco.solvexi.sbs
@@ -118689,8 +118696,10 @@
 0.0.0.0 id38344628submittingfeedback.vercel.app
 0.0.0.0 id48572394823472512.firebaseapp.com
 0.0.0.0 id48572394823472512.web.app
+0.0.0.0 id49.business-partner-center.com
 0.0.0.0 id525server.yolasite.com
 0.0.0.0 id56639.orderfinalize.icu
+0.0.0.0 id59.business-partner-center.com
 0.0.0.0 id7oomz.ddns.net
 0.0.0.0 id8123784123332131.firebaseapp.com
 0.0.0.0 id8123784123332131.web.app
@@ -131453,6 +131462,7 @@
 0.0.0.0 kredibasvuru.duckdns.org
 0.0.0.0 kredikartsparkass234.firebaseapp.com
 0.0.0.0 kredikartsparkass234.web.app
+0.0.0.0 kredimonline-cepteteb.my-homeip.de
 0.0.0.0 kreditmania.duckdns.org
 0.0.0.0 kreditpro.biz.id
 0.0.0.0 kreekenlogine.webflow.io
@@ -134968,7 +134978,6 @@
 0.0.0.0 lidoeifinanace.gitbook.io
 0.0.0.0 lidoejstaking.gitbook.io
 0.0.0.0 lidoestaken.gitbook.io
-0.0.0.0 lidofi.co.com
 0.0.0.0 lidofi.netlify.app
 0.0.0.0 lidofiances.gitbook.io
 0.0.0.0 lidofieenaence.gitbook.io
@@ -138714,6 +138723,7 @@
 0.0.0.0 lying-spangle-cylinder.glitch.me
 0.0.0.0 lying-violet-scent.glitch.me
 0.0.0.0 lyki4hgpe8ap5ek.bounceme.net
+0.0.0.0 lykoo.mojalekarenoutlet.shop
 0.0.0.0 lykpugjhpi.duckdns.org
 0.0.0.0 lykzx.weebly.com
 0.0.0.0 lyloauckland.hostel.town
@@ -142768,9 +142778,12 @@
 0.0.0.0 member15.marketing-agency-network.com
 0.0.0.0 member18.business-partner-center.com
 0.0.0.0 member19.marketing-agency-network.com
+0.0.0.0 member21.business-partner-center.com
 0.0.0.0 member22.marketing-agency-network.com
 0.0.0.0 member225.blogspot.com
 0.0.0.0 member27.business-partner-center.com
+0.0.0.0 member41.business-partner-center.com
+0.0.0.0 member43.business-partner-center.com
 0.0.0.0 member489ruiejkreview.weebly.com
 0.0.0.0 memberattsrrl.weebly.com
 0.0.0.0 membercenter-made-in-chlna-com.cleverapps.io
@@ -177712,6 +177725,7 @@
 0.0.0.0 pozstar.com.br
 0.0.0.0 pozuwaa.convertri.com
 0.0.0.0 pp.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
+0.0.0.0 pp.fixonget.com
 0.0.0.0 pp.hamburger.ip-ddns.com
 0.0.0.0 pp.hhhbbbgg.it.eu.org
 0.0.0.0 pp.jake8485-jake.workers.dev
@@ -178856,8 +178870,10 @@
 0.0.0.0 promodanovaes.com.br
 0.0.0.0 promodeadriano.com.br
 0.0.0.0 promohere.com.br
+0.0.0.0 promos-teb-sube.my-homeip.de
 0.0.0.0 promos.fra1.zeabur.app
 0.0.0.0 promosdalenny.com.br
+0.0.0.0 promosyon-hazir-cepteteb.my-homeip.de
 0.0.0.0 promosyonu-onayla-denizmobil.duckdns.org
 0.0.0.0 promote-account-security.firebaseapp.com
 0.0.0.0 promoteronline.com.br
@@ -206562,7 +206578,6 @@
 0.0.0.0 suite-verify-review-97640821.firebaseapp.com
 0.0.0.0 suite-wallet.kit.com
 0.0.0.0 suite-web-trzo-en.netlify.app
-0.0.0.0 suite.tem3.io
 0.0.0.0 suite.zapier.app
 0.0.0.0 suiteapp-trezor-en.typedream.app
 0.0.0.0 suiteapp-trezor-help-en.typedream.app
@@ -221417,6 +221432,7 @@
 0.0.0.0 vinted.pl-oferta.com
 0.0.0.0 vinted.pl-oferta01829.sbs
 0.0.0.0 vinted.pl-oferta0276920.sbs
+0.0.0.0 vinted.pl-oferta0304932342934.rest
 0.0.0.0 vinted.pl-oferta03116876.shop
 0.0.0.0 vinted.pl-oferta0432549.sbs
 0.0.0.0 vinted.pl-oferta05422.sbs
@@ -224497,6 +224513,7 @@
 0.0.0.0 wanteed.no-ip.biz
 0.0.0.0 wanttolearndns3.duckdns.org
 0.0.0.0 wanver.dothome.co.kr
+0.0.0.0 wap-online.aniter65.cc
 0.0.0.0 wap.alphabaymarketweb.com
 0.0.0.0 wap.amorevip.vip
 0.0.0.0 wapolithwafg.lovable.app
@@ -236789,7 +236806,6 @@
 0.0.0.0 www.toseraniku-ai.com
 0.0.0.0 www.total-inversenca.es
 0.0.0.0 www.totaladblock.com
-0.0.0.0 www.totalav.com
 0.0.0.0 www.totalenergies-ai.fr
 0.0.0.0 www.totalenergiesai.org
 0.0.0.0 www.totidow.info
@@ -239641,6 +239657,7 @@
 0.0.0.0 xn--albilet-b9a.pl-hbauv.sbs
 0.0.0.0 xn--albilet-b9a.pl-l2r3s.sbs
 0.0.0.0 xn--albilet-b9a.pl-m8s8f.click
+0.0.0.0 xn--albilet-b9a.pl-oferta0304932342934.rest
 0.0.0.0 xn--albilet-b9a.pl-oferta03116876.shop
 0.0.0.0 xn--albilet-b9a.pl-oferta24533.sbs
 0.0.0.0 xn--albilet-b9a.pl-oferta295938.shop

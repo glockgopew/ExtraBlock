@@ -1,9 +1,9 @@
 ! ExtraBlock Lite List
-! Generated: 2026-12-22 23:28:58 UTC
+! Generated: 2026-12-23 00:17:50 UTC
 ! Sources merged: 7/7
 ! Total domains parsed: 251,386
-! Total discarded (dupes, dead domains): 63,230
-! Remaining domains (output): 188,156
+! Total discarded (dupes, dead domains): 63,232
+! Remaining domains (output): 188,154
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -36173,6 +36173,7 @@
 ||biddager.com^
 ||biddeo.me^
 ||bidder.a11.vega.aurion11.io^
+||bidder.dev^
 ||bidder.dsp.outfit7.com^
 ||bidder.gamx.io^
 ||bidder.voodoo-adn.com^
@@ -48407,7 +48408,6 @@
 ||compingfoxlike.shop^
 ||complaintpunctual.com^
 ||complaintsinert.com^
-||complaintssplittingsuperlative.com^
 ||complementnickel.com^
 ||complete-delay.pro^
 ||complete-drink.com^
@@ -67264,7 +67264,6 @@
 ||everestrestores.com^
 ||everesttech.net^
 ||evergage.com^
-||evergreenagilezoo.com^
 ||evergreenbranch.com^
 ||evergreenfacilitysolutions.com^
 ||evergreenpuppies.net^
@@ -78760,7 +78759,6 @@
 ||graduallyhorizon.com^
 ||graduate59.com^
 ||graduateamazingly.com^
-||graduateangeles.com^
 ||graduatedfreezing.com^
 ||graduatedoutside.com^
 ||graduationpaltryherbal.com^
@@ -102702,7 +102700,6 @@
 ||lzm4fy-skadsdkless.appsflyersdk.com^
 ||lzmkizcmzzait.site^
 ||lzmvhfpfxidbv.website^
-||lznomkovxtesn.site^
 ||lznpaqtbynhke.site^
 ||lzntpgsrgsemi.online^
 ||lzopmoas.in^
@@ -124453,6 +124450,7 @@
 ||outsidewithhold.com^
 ||outsighsettos.com^
 ||outskirtsgrey.com^
+||outsliggooa.com^
 ||outslipbudling.com^
 ||outsoldattaboynosig.cfd^
 ||outspangynic.com^
@@ -162692,6 +162690,7 @@
 ||taxel.jp^
 ||taxfile-myg0v-online.web.app^
 ||taxility.com^
+||taxismaned.top^
 ||taxissunroom.com^
 ||taxisubsea.com^
 ||taxitesgyal.top^
@@ -184982,7 +184981,6 @@
 ||ygacesefzgcvt.site^
 ||ygaeklqwfmtsl.website^
 ||ygbjoob9by1g5gvz5.cfd^
-||ygcbqnceieyqy.website^
 ||ygccrfxksytnm.online^
 ||ygcmsecmzzhaup.com^
 ||ygdvundpxjbbn.online^

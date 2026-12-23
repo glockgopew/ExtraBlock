@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-22 23:28:58 UTC
+# Generated: 2026-12-23 00:17:50 UTC
 # Sources merged: 9/9
 # Total domains parsed: 981,145
-# Total discarded (dupes, dead domains): 737,024
-# Remaining domains (output): 244,121
+# Total discarded (dupes, dead domains): 737,007
+# Remaining domains (output): 244,138
 # Format: domains
 # License: GPL-3.0
 
@@ -18807,6 +18807,7 @@ aiebilet.pl-hbauv.sbs
 aiebilet.pl-l2r3s.sbs
 aiebilet.pl-lv8pc.sbs
 aiebilet.pl-m8s8f.click
+aiebilet.pl-oferta0304932342934.rest
 aiebilet.pl-oferta03116876.shop
 aiebilet.pl-oferta24533.sbs
 aiebilet.pl-oferta295938.shop
@@ -21226,6 +21227,7 @@ alebilet.pl-oferta.com
 alebilet.pl-oferta01829.sbs
 alebilet.pl-oferta0187392027.shop
 alebilet.pl-oferta0276920.sbs
+alebilet.pl-oferta0304932342934.rest
 alebilet.pl-oferta03116876.shop
 alebilet.pl-oferta0432549.sbs
 alebilet.pl-oferta05422.sbs
@@ -22554,6 +22556,7 @@ allebilet.pl-hbauv.sbs
 allebilet.pl-l2r3s.sbs
 allebilet.pl-lv8pc.sbs
 allebilet.pl-m8s8f.click
+allebilet.pl-oferta0304932342934.rest
 allebilet.pl-oferta03116876.shop
 allebilet.pl-oferta24533.sbs
 allebilet.pl-oferta295938.shop
@@ -25304,6 +25307,7 @@ allegro.pl-oferta.com
 allegro.pl-oferta012403.sbs
 allegro.pl-oferta01829.sbs
 allegro.pl-oferta0276920.sbs
+allegro.pl-oferta0304932342934.rest
 allegro.pl-oferta03116876.shop
 allegro.pl-oferta0432549.sbs
 allegro.pl-oferta04842855.shop
@@ -26527,6 +26531,7 @@ allegrolokainie.pl-knrqi.sbs
 allegrolokainie.pl-l2r3s.sbs
 allegrolokainie.pl-lv8pc.sbs
 allegrolokainie.pl-m8s8f.click
+allegrolokainie.pl-oferta0304932342934.rest
 allegrolokainie.pl-oferta03116876.shop
 allegrolokainie.pl-oferta24533.sbs
 allegrolokainie.pl-oferta295938.shop
@@ -26776,6 +26781,7 @@ allegrolokalne.pl-knrqi.sbs
 allegrolokalne.pl-l2r3s.sbs
 allegrolokalne.pl-lv8pc.sbs
 allegrolokalne.pl-m8s8f.click
+allegrolokalne.pl-oferta0304932342934.rest
 allegrolokalne.pl-oferta03116876.shop
 allegrolokalne.pl-oferta24533.sbs
 allegrolokalne.pl-oferta295938.shop
@@ -29796,6 +29802,7 @@ allegrolokalnie.pl-oferta0197255.icu
 allegrolokalnie.pl-oferta01976.icu
 allegrolokalnie.pl-oferta0197724.icu
 allegrolokalnie.pl-oferta0276920.sbs
+allegrolokalnie.pl-oferta0304932342934.rest
 allegrolokalnie.pl-oferta03116876.shop
 allegrolokalnie.pl-oferta0432549.sbs
 allegrolokalnie.pl-oferta04496205.icu
@@ -34253,7 +34260,6 @@ apiotc.duckdns.org
 apiquerymtls-netflix.cieloecommerce.cielo.com.br
 apiquerymtls-sandbox-netflix.cieloecommerce.cielo.com.br
 apis.forsell.com.br
-apitm.toolmatrix.plus
 apiwfrmrxf.duckdns.org
 apj.9e4.myftpupload.com
 apjtqpkt.qwo231sdx.club
@@ -64020,6 +64026,7 @@ ceptesok.ct.ws
 ceptesok.gt.tc
 ceptesokindirim.gt.tc
 cepteteb-emeklinin-yaninda.my-homeip.de
+cepteteb-kredim.my-homeip.de
 cepteteteb-cepteteb.duckdns.org
 ceq0c989.duckdns.org
 ceqdmu8b1.duckdns.org
@@ -87640,7 +87647,6 @@ eth26.blogspot.no
 ethcc-mg70dkhzj-ethereum-frances-projects.vercel.app
 ethcoin.d2g12mbt85qf36.amplifyapp.com
 ethctrx.gitbook.io
-ether-fi-v2.org.cutestat.com
 etherchainswap.vercel.app
 ethereal-alluring-podium.glitch.me
 ethereal-dashing-lunch.glitch.me
@@ -88842,7 +88848,6 @@ exnvcrjzl-cpxomraz.b0tnet.com
 exo-dus-en.typedream.app
 exo-dus-walliet.netlify.app
 exo-exoduswallet-login.webflow.io
-exobus.co.com
 exocducswalcntus.godaddysites.com
 exocduswalot.godaddysites.com
 exod-app-cdn.gitbook.io
@@ -94291,6 +94296,7 @@ feather-common-offer.glitch.me
 feather-cumbersome-hound.glitch.me
 feather-granite-spy.glitch.me
 feather-sophisticated-postage.glitch.me
+featureaqqleavailability.is-a-socialist.com
 featured-else.vercel.app
 featured-warn.vercel.app
 featureflags.pchelpsoft.ca
@@ -98793,6 +98799,7 @@ friozinho.com.br
 fripoeefr.weebly.com
 frisco-pl.eu.cc
 frisco.dozpl-sale.sbs
+frisco.mojalekarenoutlet.shop
 frisco.neroxa.top
 frisco.praktiker.help
 frisco.solvexi.sbs
@@ -118689,8 +118696,10 @@ id36521484.hubside.fr
 id38344628submittingfeedback.vercel.app
 id48572394823472512.firebaseapp.com
 id48572394823472512.web.app
+id49.business-partner-center.com
 id525server.yolasite.com
 id56639.orderfinalize.icu
+id59.business-partner-center.com
 id7oomz.ddns.net
 id8123784123332131.firebaseapp.com
 id8123784123332131.web.app
@@ -131453,6 +131462,7 @@ krecanlogin.gitbook.io
 kredibasvuru.duckdns.org
 kredikartsparkass234.firebaseapp.com
 kredikartsparkass234.web.app
+kredimonline-cepteteb.my-homeip.de
 kreditmania.duckdns.org
 kreditpro.biz.id
 kreekenlogine.webflow.io
@@ -134968,7 +134978,6 @@ lidodsfhfinance.gitbook.io
 lidoeifinanace.gitbook.io
 lidoejstaking.gitbook.io
 lidoestaken.gitbook.io
-lidofi.co.com
 lidofi.netlify.app
 lidofiances.gitbook.io
 lidofieenaence.gitbook.io
@@ -138714,6 +138723,7 @@ lyifcrspla.duckdns.org
 lying-spangle-cylinder.glitch.me
 lying-violet-scent.glitch.me
 lyki4hgpe8ap5ek.bounceme.net
+lykoo.mojalekarenoutlet.shop
 lykpugjhpi.duckdns.org
 lykzx.weebly.com
 lyloauckland.hostel.town
@@ -142768,9 +142778,12 @@ member14.marketing-agency-network.com
 member15.marketing-agency-network.com
 member18.business-partner-center.com
 member19.marketing-agency-network.com
+member21.business-partner-center.com
 member22.marketing-agency-network.com
 member225.blogspot.com
 member27.business-partner-center.com
+member41.business-partner-center.com
+member43.business-partner-center.com
 member489ruiejkreview.weebly.com
 memberattsrrl.weebly.com
 membercenter-made-in-chlna-com.cleverapps.io
@@ -177712,6 +177725,7 @@ pozktc4-p0-1kcarcxomo7.gh4mmu.sbs
 pozstar.com.br
 pozuwaa.convertri.com
 pp.cvie5vujb80s9e4tapig.91.107.193.189.sslip.io
+pp.fixonget.com
 pp.hamburger.ip-ddns.com
 pp.hhhbbbgg.it.eu.org
 pp.jake8485-jake.workers.dev
@@ -178856,8 +178870,10 @@ promocodepageroblox.blogspot.in
 promodanovaes.com.br
 promodeadriano.com.br
 promohere.com.br
+promos-teb-sube.my-homeip.de
 promos.fra1.zeabur.app
 promosdalenny.com.br
+promosyon-hazir-cepteteb.my-homeip.de
 promosyonu-onayla-denizmobil.duckdns.org
 promote-account-security.firebaseapp.com
 promoteronline.com.br
@@ -206562,7 +206578,6 @@ suite-ttrezor--org.gitbook.io
 suite-verify-review-97640821.firebaseapp.com
 suite-wallet.kit.com
 suite-web-trzo-en.netlify.app
-suite.tem3.io
 suite.zapier.app
 suiteapp-trezor-en.typedream.app
 suiteapp-trezor-help-en.typedream.app
@@ -221417,6 +221432,7 @@ vinted.pl-oferta.best
 vinted.pl-oferta.com
 vinted.pl-oferta01829.sbs
 vinted.pl-oferta0276920.sbs
+vinted.pl-oferta0304932342934.rest
 vinted.pl-oferta03116876.shop
 vinted.pl-oferta0432549.sbs
 vinted.pl-oferta05422.sbs
@@ -224497,6 +224513,7 @@ wantedbyfeds-54584.portmap.host
 wanteed.no-ip.biz
 wanttolearndns3.duckdns.org
 wanver.dothome.co.kr
+wap-online.aniter65.cc
 wap.alphabaymarketweb.com
 wap.amorevip.vip
 wapolithwafg.lovable.app
@@ -236789,7 +236806,6 @@ www.toseranik.net
 www.toseraniku-ai.com
 www.total-inversenca.es
 www.totaladblock.com
-www.totalav.com
 www.totalenergies-ai.fr
 www.totalenergiesai.org
 www.totidow.info
@@ -239641,6 +239657,7 @@ xn--albilet-b9a.pl-984523.sbs
 xn--albilet-b9a.pl-hbauv.sbs
 xn--albilet-b9a.pl-l2r3s.sbs
 xn--albilet-b9a.pl-m8s8f.click
+xn--albilet-b9a.pl-oferta0304932342934.rest
 xn--albilet-b9a.pl-oferta03116876.shop
 xn--albilet-b9a.pl-oferta24533.sbs
 xn--albilet-b9a.pl-oferta295938.shop
