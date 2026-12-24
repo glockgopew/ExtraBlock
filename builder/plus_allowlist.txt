@@ -511,3 +511,30 @@
 @@||www.daraz.pk^
 ! ---- From uBlock Origin unbreak.txt (https://github.com/uBlockOrigin/uAssets), GPL-3.0: 1 entry
 @@||coral.coralproject.net^
+
+! ---- Custom (whitelisting known good VPN/proxy resolvers, may have some bad traffic but are legit and commonly used) 
+@@||getproton.me^
+@@||protondownload.com^
+@@||protonvpn.com^
+@@||protonvpn.net^
+@@||vpn-api.proton.me^
+@@||mullvad.net^
+@@||ivpn.net^
+@@||airvpn.org^
+@@||airdns.org^
+@@||azirevpn.com^
+@@||windscribe.com^
+@@||whiskergalaxy.com^
+@@||perfect-privacy.com^
+@@||ovpn.com^
+@@||ipredator.se^
+@@||njal.la^
+@@||vpn.mozilla.org^
+@@||geti2p.net^
+@@||i2p-projekt.de^
+@@||i2pd.xyz^
+@@||openvpn.com^
+@@||openvpn.net^
+@@||shadowsocks.org^
+@@||torproject.org^
+@@||wireguard.com^
