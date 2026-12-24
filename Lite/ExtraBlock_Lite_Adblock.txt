@@ -1,9 +1,9 @@
 ! ExtraBlock Lite List
-! Generated: 2026-12-24 05:26:28 UTC
+! Generated: 2026-12-24 06:10:49 UTC
 ! Sources merged: 7/7
 ! Total domains parsed: 252,201
-! Total discarded (dupes, dead domains): 63,660
-! Remaining domains (output): 188,541
+! Total discarded (dupes, dead domains): 63,639
+! Remaining domains (output): 188,562
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -3021,6 +3021,7 @@
 ||3975.com^
 ||39788f3ee241c9c77fa5-5f3f962c17f4c19066268fe915d96f9f.ssl.cf1.rackcdn.com^
 ||3999f86b91.com^
+||39d70c836e.com^
 ||39d929a029.com^
 ||39e6p9p7.de^
 ||39grbc.jackbarber.co.uk^
@@ -3347,6 +3348,7 @@
 ||40017.cn^
 ||401group.com^
 ||403.hqhost.net^
+||4035838d8f.com^
 ||403f258ef0.com^
 ||404.hqhost.net^
 ||404.safedog.cn^
@@ -3452,6 +3454,7 @@
 ||45myi5mxf.com^
 ||45tu1c0.com^
 ||460c0f8786.57fafe08ba.com^
+||4658a261f3.com^
 ||466128.com^
 ||4666.co.kr^
 ||4667gwyg1.com^
@@ -4024,6 +4027,7 @@
 ||594844ca4b.com^
 ||594e082fd5.com^
 ||595image.com^
+||5971250dff.com^
 ||59cn.cn^
 ||59d4336924.com^
 ||59ikfg1yn2wiijwl5drj.viomil.ro^
@@ -10062,6 +10066,7 @@
 ||addbanner.net^
 ||addc.dcinside.com^
 ||addclic.com^
+||adde9c3fe9.com^
 ||addealsnetwork.com^
 ||added-recipient-security.web.app^
 ||addedtechnology.com^
@@ -14493,6 +14498,7 @@
 ||ads7.xpertstudio.hu^
 ||ads70.routingsrvr.com^
 ||ads724.com^
+||ads8.com^
 ||ads8.fpt.vn^
 ||ads8.presscities.com^
 ||ads8.routingsrvr.com^
@@ -15121,6 +15127,7 @@
 ||adserver.marriagetrac.com^
 ||adserver.matthaesmedien.net^
 ||adserver.mazmo.net^
+||adserver.mediablackhills.com^
 ||adserver.mediahouse.com.mk^
 ||adserver.medialokalne.pl^
 ||adserver.mediasector.es^
@@ -18660,6 +18667,7 @@
 ||aipmedia.com^
 ||aipsurveyschina.com^
 ||aiqidwcfrm.com^
+||air-ads.net^
 ||air-adult.com^
 ||air-canada.fr^
 ||air-uposterreich.at^
@@ -19941,6 +19949,7 @@
 ||alphahealthmart.com^
 ||alphaletesuomi.com^
 ||alphalkenya.com^
+||alphamob.pl^
 ||alphamuscle.is^
 ||alphapicaficagency.com^
 ||alpharockone.com^
@@ -22214,6 +22223,7 @@
 ||analytics.bonvito.net^
 ||analytics.boohoo.com^
 ||analytics.boohooman.com^
+||analytics.bookacamp.eu^
 ||analytics.bookimed.com^
 ||analytics.bookingscloud.ai^
 ||analytics.bookstackapp.com^
@@ -29954,6 +29964,7 @@
 ||arnoldfurnace.com^
 ||arnstadter-einkauf.de^
 ||arnxifgdubeqp.site^
+||aroa.io^
 ||aroma-codes.xyz^
 ||aroma-tec.com^
 ||aromadenotes.cyou^
@@ -41156,6 +41167,7 @@
 ||c2505048e9.com^
 ||c2b92903fa.com^
 ||c2c24.pl^
+||c2c69b0bdb.com^
 ||c2d8bdp.c2d8bd7ae9c672a1243487587ad70b4ee32c3865.com^
 ||c2eqhi2xgrtyubzvvpw6b4w.cfd^
 ||c2gbfo-attr.appsflyersdk.com^
@@ -47114,6 +47126,7 @@
 ||cmkvvajjxshdo.online^
 ||cmlduchess.com^
 ||cmm.xmfish.com^
+||cmmeglobal.com^
 ||cmmrlbbmvxrky.website^
 ||cmmwpkihpyefy.website^
 ||cmn-matomo.steamulo.org^
@@ -61857,6 +61870,7 @@
 ||dummyapi.online^
 ||dummycombustible.com^
 ||dumozaj.com^
+||dump.mewcdn.online^
 ||dumpalink.com^
 ||dumplingbell.com^
 ||dumplingclubhousecompliments.com^
@@ -65840,6 +65854,7 @@
 ||epikads.com^
 ||epilogortyx.com^
 ||epilovnncqduc.site^
+||epilreoffer.com^
 ||epimersdiscos.com^
 ||epimetheus.navigator.gmx.net^
 ||epimetheus.navigator.web.de^
@@ -74855,6 +74870,7 @@
 ||games-search.com^
 ||games-search.net^
 ||gamesalty.com^
+||gamescdnfor.com^
 ||gamescenter.com.br^
 ||gamescrack.fr^
 ||gamescrack.org^
@@ -75442,6 +75458,7 @@
 ||gcleaning.ru^
 ||gclusruywbyap.online^
 ||gcm.ksmobile.net^
+||gcmadvertising.com^
 ||gcmred.com^
 ||gcmzdwnwegmkr.online^
 ||gcotjvflmlxkw.space^
@@ -108351,6 +108368,7 @@
 ||matomo.reos.software^
 ||matomo.replicawatchs.de^
 ||matomo.res-online.net^
+||matomo.resetingenieria.com^
 ||matomo.resistent-ev.de^
 ||matomo.resli.eu^
 ||matomo.restaurando.eu^
@@ -115634,6 +115652,7 @@
 ||mt-api.itpub.cloud^
 ||mt-download.com^
 ||mt-link.qdhuzf.cc^
+||mt.42srdf.com^
 ||mt.9gag.com^
 ||mt.avellinfo.sbs^
 ||mt.gigazine.net^
@@ -149463,6 +149482,7 @@
 ||shprhqfnjkqf.com^
 ||shpyxmtsqnsay.space^
 ||shredassortmentmood.com^
+||shredform.com^
 ||shredlab-bike-academy-sauerland.de^
 ||shredos.net^
 ||shredquiz.com^
@@ -163006,6 +163026,7 @@
 ||taxel.jp^
 ||taxfile-myg0v-online.web.app^
 ||taxility.com^
+||taxismaned.top^
 ||taxissunroom.com^
 ||taxisubsea.com^
 ||taxitesgyal.top^

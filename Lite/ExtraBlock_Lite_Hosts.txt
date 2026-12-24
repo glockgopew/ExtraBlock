@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-24 05:26:28 UTC
+# Generated: 2026-12-24 06:10:49 UTC
 # Sources merged: 7/7
 # Total domains parsed: 252,201
-# Total discarded (dupes, dead domains): 63,660
-# Remaining domains (output): 188,541
+# Total discarded (dupes, dead domains): 63,639
+# Remaining domains (output): 188,562
 # Format: hosts
 # License: GPL-3.0
 
@@ -3021,6 +3021,7 @@
 0.0.0.0 3975.com
 0.0.0.0 39788f3ee241c9c77fa5-5f3f962c17f4c19066268fe915d96f9f.ssl.cf1.rackcdn.com
 0.0.0.0 3999f86b91.com
+0.0.0.0 39d70c836e.com
 0.0.0.0 39d929a029.com
 0.0.0.0 39e6p9p7.de
 0.0.0.0 39grbc.jackbarber.co.uk
@@ -3347,6 +3348,7 @@
 0.0.0.0 40017.cn
 0.0.0.0 401group.com
 0.0.0.0 403.hqhost.net
+0.0.0.0 4035838d8f.com
 0.0.0.0 403f258ef0.com
 0.0.0.0 404.hqhost.net
 0.0.0.0 404.safedog.cn
@@ -3452,6 +3454,7 @@
 0.0.0.0 45myi5mxf.com
 0.0.0.0 45tu1c0.com
 0.0.0.0 460c0f8786.57fafe08ba.com
+0.0.0.0 4658a261f3.com
 0.0.0.0 466128.com
 0.0.0.0 4666.co.kr
 0.0.0.0 4667gwyg1.com
@@ -4024,6 +4027,7 @@
 0.0.0.0 594844ca4b.com
 0.0.0.0 594e082fd5.com
 0.0.0.0 595image.com
+0.0.0.0 5971250dff.com
 0.0.0.0 59cn.cn
 0.0.0.0 59d4336924.com
 0.0.0.0 59ikfg1yn2wiijwl5drj.viomil.ro
@@ -10062,6 +10066,7 @@
 0.0.0.0 addbanner.net
 0.0.0.0 addc.dcinside.com
 0.0.0.0 addclic.com
+0.0.0.0 adde9c3fe9.com
 0.0.0.0 addealsnetwork.com
 0.0.0.0 added-recipient-security.web.app
 0.0.0.0 addedtechnology.com
@@ -14493,6 +14498,7 @@
 0.0.0.0 ads7.xpertstudio.hu
 0.0.0.0 ads70.routingsrvr.com
 0.0.0.0 ads724.com
+0.0.0.0 ads8.com
 0.0.0.0 ads8.fpt.vn
 0.0.0.0 ads8.presscities.com
 0.0.0.0 ads8.routingsrvr.com
@@ -15121,6 +15127,7 @@
 0.0.0.0 adserver.marriagetrac.com
 0.0.0.0 adserver.matthaesmedien.net
 0.0.0.0 adserver.mazmo.net
+0.0.0.0 adserver.mediablackhills.com
 0.0.0.0 adserver.mediahouse.com.mk
 0.0.0.0 adserver.medialokalne.pl
 0.0.0.0 adserver.mediasector.es
@@ -18660,6 +18667,7 @@
 0.0.0.0 aipmedia.com
 0.0.0.0 aipsurveyschina.com
 0.0.0.0 aiqidwcfrm.com
+0.0.0.0 air-ads.net
 0.0.0.0 air-adult.com
 0.0.0.0 air-canada.fr
 0.0.0.0 air-uposterreich.at
@@ -19941,6 +19949,7 @@
 0.0.0.0 alphahealthmart.com
 0.0.0.0 alphaletesuomi.com
 0.0.0.0 alphalkenya.com
+0.0.0.0 alphamob.pl
 0.0.0.0 alphamuscle.is
 0.0.0.0 alphapicaficagency.com
 0.0.0.0 alpharockone.com
@@ -22214,6 +22223,7 @@
 0.0.0.0 analytics.bonvito.net
 0.0.0.0 analytics.boohoo.com
 0.0.0.0 analytics.boohooman.com
+0.0.0.0 analytics.bookacamp.eu
 0.0.0.0 analytics.bookimed.com
 0.0.0.0 analytics.bookingscloud.ai
 0.0.0.0 analytics.bookstackapp.com
@@ -29954,6 +29964,7 @@
 0.0.0.0 arnoldfurnace.com
 0.0.0.0 arnstadter-einkauf.de
 0.0.0.0 arnxifgdubeqp.site
+0.0.0.0 aroa.io
 0.0.0.0 aroma-codes.xyz
 0.0.0.0 aroma-tec.com
 0.0.0.0 aromadenotes.cyou
@@ -41156,6 +41167,7 @@
 0.0.0.0 c2505048e9.com
 0.0.0.0 c2b92903fa.com
 0.0.0.0 c2c24.pl
+0.0.0.0 c2c69b0bdb.com
 0.0.0.0 c2d8bdp.c2d8bd7ae9c672a1243487587ad70b4ee32c3865.com
 0.0.0.0 c2eqhi2xgrtyubzvvpw6b4w.cfd
 0.0.0.0 c2gbfo-attr.appsflyersdk.com
@@ -47114,6 +47126,7 @@
 0.0.0.0 cmkvvajjxshdo.online
 0.0.0.0 cmlduchess.com
 0.0.0.0 cmm.xmfish.com
+0.0.0.0 cmmeglobal.com
 0.0.0.0 cmmrlbbmvxrky.website
 0.0.0.0 cmmwpkihpyefy.website
 0.0.0.0 cmn-matomo.steamulo.org
@@ -61857,6 +61870,7 @@
 0.0.0.0 dummyapi.online
 0.0.0.0 dummycombustible.com
 0.0.0.0 dumozaj.com
+0.0.0.0 dump.mewcdn.online
 0.0.0.0 dumpalink.com
 0.0.0.0 dumplingbell.com
 0.0.0.0 dumplingclubhousecompliments.com
@@ -65840,6 +65854,7 @@
 0.0.0.0 epikads.com
 0.0.0.0 epilogortyx.com
 0.0.0.0 epilovnncqduc.site
+0.0.0.0 epilreoffer.com
 0.0.0.0 epimersdiscos.com
 0.0.0.0 epimetheus.navigator.gmx.net
 0.0.0.0 epimetheus.navigator.web.de
@@ -74855,6 +74870,7 @@
 0.0.0.0 games-search.com
 0.0.0.0 games-search.net
 0.0.0.0 gamesalty.com
+0.0.0.0 gamescdnfor.com
 0.0.0.0 gamescenter.com.br
 0.0.0.0 gamescrack.fr
 0.0.0.0 gamescrack.org
@@ -75442,6 +75458,7 @@
 0.0.0.0 gcleaning.ru
 0.0.0.0 gclusruywbyap.online
 0.0.0.0 gcm.ksmobile.net
+0.0.0.0 gcmadvertising.com
 0.0.0.0 gcmred.com
 0.0.0.0 gcmzdwnwegmkr.online
 0.0.0.0 gcotjvflmlxkw.space
@@ -108351,6 +108368,7 @@
 0.0.0.0 matomo.reos.software
 0.0.0.0 matomo.replicawatchs.de
 0.0.0.0 matomo.res-online.net
+0.0.0.0 matomo.resetingenieria.com
 0.0.0.0 matomo.resistent-ev.de
 0.0.0.0 matomo.resli.eu
 0.0.0.0 matomo.restaurando.eu
@@ -115634,6 +115652,7 @@
 0.0.0.0 mt-api.itpub.cloud
 0.0.0.0 mt-download.com
 0.0.0.0 mt-link.qdhuzf.cc
+0.0.0.0 mt.42srdf.com
 0.0.0.0 mt.9gag.com
 0.0.0.0 mt.avellinfo.sbs
 0.0.0.0 mt.gigazine.net
@@ -149463,6 +149482,7 @@
 0.0.0.0 shprhqfnjkqf.com
 0.0.0.0 shpyxmtsqnsay.space
 0.0.0.0 shredassortmentmood.com
+0.0.0.0 shredform.com
 0.0.0.0 shredlab-bike-academy-sauerland.de
 0.0.0.0 shredos.net
 0.0.0.0 shredquiz.com
@@ -163006,6 +163026,7 @@
 0.0.0.0 taxel.jp
 0.0.0.0 taxfile-myg0v-online.web.app
 0.0.0.0 taxility.com
+0.0.0.0 taxismaned.top
 0.0.0.0 taxissunroom.com
 0.0.0.0 taxisubsea.com
 0.0.0.0 taxitesgyal.top

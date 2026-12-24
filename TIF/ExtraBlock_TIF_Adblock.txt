@@ -1,9 +1,9 @@
 ! ExtraBlock TIF List
-! Generated: 2026-12-24 05:26:28 UTC
+! Generated: 2026-12-24 06:10:49 UTC
 ! Sources merged: 13/13
 ! Total domains parsed: 1,105,874
-! Total discarded (dupes, dead domains): 335,337
-! Remaining domains (output): 770,537
+! Total discarded (dupes, dead domains): 335,285
+! Remaining domains (output): 770,589
 ! Format: adblock
 ! License: GPL-3.0
 
@@ -13672,6 +13672,7 @@
 ||39avp.com^
 ||39bet8loginbet.com^
 ||39ca.top^
+||39d70c836e.com^
 ||39d929a029.com^
 ||39f9o5uy4t062hy6qp0qrl6camy.live^
 ||39gfjkjgkdhgdhjgfkjd.site^
@@ -14659,6 +14660,7 @@
 ||403388.eu.com^
 ||403388.us.com^
 ||4034713985634.shop^
+||4035838d8f.com^
 ||403688.us.com^
 ||403761.com^
 ||403bteacherretirement.com^
@@ -15431,6 +15433,7 @@
 ||4658395032049.sbs^
 ||46586475ertej675808yit697.s3-eu-west-1.amazonaws.com^
 ||4658937499.sbs^
+||4658a261f3.com^
 ||4662.win^
 ||4663.info^
 ||46639.my^
@@ -18730,6 +18733,7 @@
 ||5966sjdjh5.com^
 ||5967390518.my.id^
 ||596757.vip^
+||5971250dff.com^
 ||59745.sbs^
 ||59746.net^
 ||5975758659.my.id^
@@ -38434,6 +38438,7 @@
 ||addaztec.network^
 ||addcco.com^
 ||addcript.xyz^
+||adde9c3fe9.com^
 ||addebgange.casa^
 ||addebstenc.store^
 ||added-recipient-security.firebaseapp.com^
@@ -69108,6 +69113,7 @@
 ||ap.bento4d.me^
 ||ap.bid.bid.speeddatadx.com^
 ||ap.developermind.ir^
+||ap.im.ag.dmhld.ru^
 ||ap.interstalex.com^
 ||ap.johamp.com^
 ||ap.philancourts.com^
@@ -70018,6 +70024,8 @@
 ||api.data-gathering.co^
 ||api.databycloud.com^
 ||api.datarecoverybristol.com^
+||api.db.sungrove-app.com^
+||api.dev.squareroute.com^
 ||api.digitalairstrike.io^
 ||api.dloria.cc^
 ||api.dnstools.im^
@@ -70249,6 +70257,7 @@
 ||api.uploads.winhomesky.com^
 ||api.us-webex.com^
 ||api.us-webexmeet.com^
+||api.usersystem.dev.sunclient.fr^
 ||api.usjpedu.kdns.fr^
 ||api.uvnclook.com^
 ||api.vaidaugio.io.vn^
@@ -70547,6 +70556,7 @@
 ||apkgold.kr^
 ||apkhaitogel.com^
 ||apkhub.club^
+||apkhub.net^
 ||apkibetoto.us^
 ||apkibetwin.us^
 ||apkidncash.com^
@@ -144461,6 +144471,7 @@
 ||c2c.323424.com^
 ||c2c.moe^
 ||c2c.uz^
+||c2c69b0bdb.com^
 ||c2cace1791.nxcli.net^
 ||c2csosi228d.com^
 ||c2d.tech^
@@ -159516,6 +159527,7 @@
 ||chat.peter-mao-work.workers.dev^
 ||chat.playseo.nl^
 ||chat.rvrs.es^
+||chat.sandbox.delauro-sandbox.virtual-engineer.wexapps.com^
 ||chat.scigoin.com^
 ||chat.sherief.fyi^
 ||chat.tsukuru.my.id^
@@ -190719,6 +190731,7 @@
 ||curitscoll.store^
 ||curiuaccia.rest^
 ||curium.su^
+||curiumreborn.phantomstealer.st^
 ||curl-norveikanor-s9qhaqamt4.live-website.com^
 ||curl.ro^
 ||curl.supema.ru.com^
@@ -202920,6 +202933,7 @@
 ||defiwalletswap.com^
 ||defiwap.com^
 ||defiwarrior.io^
+||defixenchainv3.online^
 ||defixlama.com^
 ||defixray.click^
 ||defizxzx.com^
@@ -207645,6 +207659,7 @@
 ||dev.konowe-sodo.com^
 ||dev.laborsourceoftexas.com^
 ||dev.leronx.net^
+||dev.llms-notebook-lm.advertising-dx.com^
 ||dev.maxilife-online.de^
 ||dev.maxplaza.sk^
 ||dev.metaannouncement.xyz^
@@ -207682,6 +207697,7 @@
 ||dev.symbiotic.com.tw^
 ||dev.trendvital.de^
 ||dev.twelvestepmiracle.com^
+||dev.ucd.dtcros.com^
 ||dev.ucteam.co.uk^
 ||dev.useimage.sbs^
 ||dev.uspsstampstogo.com^
@@ -238037,6 +238053,7 @@
 ||email.directmaila.binance.us^
 ||email.elagnaf.heartfriends.ly^
 ||email.email.adiswesson.com^
+||email.emails.wild-operations.com^
 ||email.everbee.io^
 ||email.franchisedirect.com^
 ||email.headers.digital^
@@ -240010,6 +240027,7 @@
 ||en.haloranexus.shop^
 ||en.hareninexus.shop^
 ||en.hightidesfishing.com^
+||en.hydrolussystems.in^
 ||en.jacksonceramics.com^
 ||en.janoranexus.shop^
 ||en.jareninexus.shop^
@@ -248038,6 +248056,7 @@
 ||events-wormhole.xyz^
 ||events-zksync.xyz^
 ||events.api.dev.systam.io^
+||events.aws.staging-spocket.co^
 ||events.coachingnews.ma^
 ||events.easternvascular.org^
 ||events.focusdmt.com^
@@ -275786,6 +275805,7 @@
 ||fmwhatsappapk.com^
 ||fmwhatsup.com^
 ||fmwxr.l2ykjaynyyqu.docuget.xyz^
+||fmx.zonastream.shop^
 ||fmxlat.info^
 ||fmxmrtt.com^
 ||fmxmvc.info^
@@ -303802,6 +303822,7 @@
 ||gogro.shop^
 ||gogroup.so^
 ||goguardian-is-not-my-guardian.easterndns.com^
+||goguardian.broomleigh.org^
 ||goguerrilla.fidelity-media.com^
 ||gogukypynijoxy.com^
 ||gogumus.com^
@@ -326389,6 +326410,7 @@
 ||heroesdom.com^
 ||heroeshandoff.com^
 ||heroeshaulingca.net^
+||heroesofsupport.qolio.ru^
 ||heroesofthepitch.com^
 ||heroesvillainsstyle.shop^
 ||herofherlittleboy.org^
@@ -336483,6 +336505,7 @@
 ||host.portaromanahouse.it^
 ||host.secureserver.net^
 ||host10.click^
+||host101.web.hosting.teqflo.net^
 ||host102.web.hosting.teqflo.net^
 ||host117521.xce.pl^
 ||host2go.net^
@@ -344957,6 +344980,7 @@
 ||id0cu93izlqm.objectstorage.mx-monterrey-1.oci.customer-oci.com^
 ||id1.cihuy.workers.dev^
 ||id1000554151.bio.link^
+||id1004.business-partner-platform.com^
 ||id10096285154118510511.firebaseapp.com^
 ||id10321435revrse-confrlm-panel.com^
 ||id1117869-ucet-smart.click^
@@ -364120,6 +364144,7 @@
 ||j286q.vip^
 ||j286s.vip^
 ||j286t.vip^
+||j286u.vip^
 ||j288d.vip^
 ||j290q.vip^
 ||j291a.vip^
@@ -406290,6 +406315,7 @@
 ||link.prediksibulan.live^
 ||link.proit.com^
 ||link.quickhitslots.casino^
+||link.s1143070.bulkmail.services.teqflo.net^
 ||link.sansebastianmb.com^
 ||link.sbstck.com^
 ||link.shellfish.co.in^
@@ -406493,6 +406519,7 @@
 ||linkedin-account.xyz^
 ||linkedin-acctreceivables.com^
 ||linkedin-ad.cn^
+||linkedin-api.adjunct.qa.socialive.cloud^
 ||linkedin-assistant.com^
 ||linkedin-clone-96766.firebaseapp.com^
 ||linkedin-confirmations.com^
@@ -418321,6 +418348,7 @@
 ||lurio.pro^
 ||lurk-online.com^
 ||lurk.info^
+||lurk.media.greenpool.network^
 ||lurkster.com^
 ||lurmavo.shop^
 ||lurmavozelrino.com^
@@ -519083,6 +519111,7 @@
 ||pdftodocpro.com^
 ||pdftoolkit.net^
 ||pdftoolplus.com^
+||pdftoolpro.com^
 ||pdftools.codiantprod.com^
 ||pdftools.smartmanage.ai^
 ||pdftraining.com^
@@ -547433,6 +547462,7 @@
 ||pt.detrzs.click^
 ||pt.edp-reembolso.com^
 ||pt.fjzpyz.com^
+||pt.garveyalgarve.com^
 ||pt.jornalwhatsapp.com^
 ||pt.moaglobal.net^
 ||pt.officegest.com^
@@ -554964,6 +554994,7 @@
 ||quantorensolivex.digital^
 ||quantorix-flux-9.com^
 ||quantosium.digital^
+||quantoum.com^
 ||quantower.site^
 ||quantpolwrocl.com^
 ||quantresolver.xyz^
@@ -564678,6 +564709,7 @@
 ||rc5mg-caaaa-aaaad-qgmjq-cai.icp0.io^
 ||rc9ce5c0c2a1d7a49a0805c98183119dd7.ws^
 ||rc9ssnpjrpyjqxema1xjdzyim3prbqqffl2etrsakcsulv.pages.dev^
+||rca-explorer-global.dev.sa.aws.vallourec.net^
 ||rca.co.id^
 ||rcacademy.at^
 ||rcadministradoradeimoveis.site^
@@ -566820,6 +566852,7 @@
 ||redelymeetup.com^
 ||redelymembe.com^
 ||redempti.com^
+||redemption.staging.offers.vcx.cloud^
 ||redemption005ssij54sd.firebaseapp.com^
 ||redemptionattire.co.uk^
 ||redemptionbullies.com^
@@ -608055,6 +608088,7 @@
 ||shopiconoflash.shop^
 ||shopifly.cloud^
 ||shopify-de.com^
+||shopify-integration-api.stage.pr-ecomm.net^
 ||shopify-mcdonalds.xyz^
 ||shopify-pay.de^
 ||shopify.admiral-agency.com^
@@ -609863,6 +609897,7 @@
 ||sidmev.co.zw^
 ||sidnagath.github.io^
 ||sidneys.co.uk^
+||sidneywoolf.com^
 ||sidogccuomfnx.online^
 ||sidoinikah.my.id^
 ||sidonianbase.digital^
@@ -635141,6 +635176,7 @@
 ||stg.coal.playfulharbor.info^
 ||stg.coin.healthylark.info^
 ||stg.dead.lakeacorn.mobi^
+||stg.dm.esl-c.biz^
 ||stg.fold.lovingmelon.biz^
 ||stg.googlespage.com^
 ||stg.hose.gratefulmeadow.info^
@@ -636035,6 +636071,7 @@
 ||store.elmleigha.com^
 ||store.flexroutegk.cc^
 ||store.fromjp.ru.com^
+||store.greendreamcannabis.com^
 ||store.jollywisher.com^
 ||store.maveliselo.com^
 ||store.minani.ru.com^
@@ -643030,7 +643067,10 @@
 ||support.zoom.us.sg1.satriadytutorial.eu.org^
 ||support03oldnational.com^
 ||support097.businesspartnerpage.com^
+||support115.businesspartnerpage.com^
+||support121.businesspartnerpage.com^
 ||support123.help^
+||support131.businesspartnerpage.com^
 ||support1on1webmall.weebly.com^
 ||support2026relay-fast.com^
 ||support215314.shop^
@@ -643765,6 +643805,7 @@
 ||sushi-idea.com^
 ||sushi-mania.mom^
 ||sushi-swap.app^
+||sushi-swap.org^
 ||sushi-v3.com^
 ||sushiandpoke.pt^
 ||sushibymatsu.com^
@@ -651856,6 +651897,7 @@
 ||taxisantander.online^
 ||taxisdesvignobles-sancerre.fr^
 ||taxisenogrove.com^
+||taxismaned.top^
 ||taxitrainingltd.co.uk^
 ||taxitrstena.sk^
 ||taxitruths.ca^
@@ -652650,6 +652692,7 @@
 ||teachark.com^
 ||teachbrigh.com^
 ||teachechain.digital^
+||teacher-api.dev.weblio-study.weblio-sre.net^
 ||teacherhamish.com^
 ||teacherlearning.org^
 ||teacherobjectionstolerant.com^
@@ -662062,6 +662105,7 @@
 ||test.edituraseneca.ro^
 ||test.eisner-systems.com^
 ||test.experianglobal.com^
+||test.familywealth.guru^
 ||test.fbadslaunchpad.com^
 ||test.getlayerzero.com^
 ||test.hidreamz.in^
@@ -662111,6 +662155,7 @@
 ||test.service.pumpamed.com^
 ||test.shitcoinbase.net^
 ||test.sololatina.ru^
+||test.speakers.awscommunitybuilders.org^
 ||test.stellarclaim.com^
 ||test.styleser.ru^
 ||test.takeiteasy.com.co^
@@ -666901,6 +666946,7 @@
 ||theia.co.nz^
 ||theiagown.com^
 ||theienkylist.shop^
+||theilmfoundation.cloud^
 ||theilvora.shop^
 ||theim.top^
 ||theimaagency.com^
@@ -673898,6 +673944,7 @@
 ||todoparamusicos.com.mx^
 ||todosearchs.com^
 ||todosmarketing.net^
+||todotipo.cbta123-plataformas.com^
 ||todotriatlon.cl^
 ||todoxet.com^
 ||todozebra.com^
@@ -678136,6 +678183,7 @@
 ||tracking.directservices.it^
 ||tracking.email.astrapickleball.info.vn^
 ||tracking.email.g-asiapac.com.vn^
+||tracking.email.khoalamgroup.com^
 ||tracking.email.svo.com.vn^
 ||tracking.emails.zixflow.us^
 ||tracking.ib69982.loginupdate.com^
@@ -722690,6 +722738,7 @@
 ||wa-ws-am.co^
 ||wa.b2bhostingclub.com^
 ||wa.pe^
+||wa.replixai.com^
 ||wa.ssr.la^
 ||wa.thirdtools.net^
 ||wa13.me^
@@ -734658,6 +734707,7 @@
 ||wiki.gd^
 ||wiki.jimmyqrg.com^
 ||wiki.loewes.com.se^
+||wiki.mmins.top^
 ||wiki.scalaproject.io^
 ||wiki.schooloqy.com^
 ||wiki.webitfactory.io^
@@ -735758,6 +735808,7 @@
 ||windwind.pages.dev^
 ||windwos.com^
 ||windws.com^
+||windwsecurity.run^
 ||windycityrent.com^
 ||windycitysmokedmeats.com^
 ||windylori.xyz^
@@ -743151,6 +743202,7 @@
 ||www.mail.hebrador-pl.com^
 ||www.mail.mth.com.sa^
 ||www.mail.pefqatar.org^
+||www.mail.territos-mining.com^
 ||www.mails.clan.rip^
 ||www.main.busketball.com^
 ||www.marinaersterversuch.clan.rip^

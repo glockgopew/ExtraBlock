@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-24 05:26:28 UTC
+# Generated: 2026-12-24 06:10:49 UTC
 # Sources merged: 13/13
 # Total domains parsed: 1,105,874
-# Total discarded (dupes, dead domains): 335,337
-# Remaining domains (output): 770,537
+# Total discarded (dupes, dead domains): 335,285
+# Remaining domains (output): 770,589
 # Format: hosts
 # License: GPL-3.0
 
@@ -13672,6 +13672,7 @@
 0.0.0.0 39avp.com
 0.0.0.0 39bet8loginbet.com
 0.0.0.0 39ca.top
+0.0.0.0 39d70c836e.com
 0.0.0.0 39d929a029.com
 0.0.0.0 39f9o5uy4t062hy6qp0qrl6camy.live
 0.0.0.0 39gfjkjgkdhgdhjgfkjd.site
@@ -14659,6 +14660,7 @@
 0.0.0.0 403388.eu.com
 0.0.0.0 403388.us.com
 0.0.0.0 4034713985634.shop
+0.0.0.0 4035838d8f.com
 0.0.0.0 403688.us.com
 0.0.0.0 403761.com
 0.0.0.0 403bteacherretirement.com
@@ -15431,6 +15433,7 @@
 0.0.0.0 4658395032049.sbs
 0.0.0.0 46586475ertej675808yit697.s3-eu-west-1.amazonaws.com
 0.0.0.0 4658937499.sbs
+0.0.0.0 4658a261f3.com
 0.0.0.0 4662.win
 0.0.0.0 4663.info
 0.0.0.0 46639.my
@@ -18730,6 +18733,7 @@
 0.0.0.0 5966sjdjh5.com
 0.0.0.0 5967390518.my.id
 0.0.0.0 596757.vip
+0.0.0.0 5971250dff.com
 0.0.0.0 59745.sbs
 0.0.0.0 59746.net
 0.0.0.0 5975758659.my.id
@@ -38434,6 +38438,7 @@
 0.0.0.0 addaztec.network
 0.0.0.0 addcco.com
 0.0.0.0 addcript.xyz
+0.0.0.0 adde9c3fe9.com
 0.0.0.0 addebgange.casa
 0.0.0.0 addebstenc.store
 0.0.0.0 added-recipient-security.firebaseapp.com
@@ -69108,6 +69113,7 @@
 0.0.0.0 ap.bento4d.me
 0.0.0.0 ap.bid.bid.speeddatadx.com
 0.0.0.0 ap.developermind.ir
+0.0.0.0 ap.im.ag.dmhld.ru
 0.0.0.0 ap.interstalex.com
 0.0.0.0 ap.johamp.com
 0.0.0.0 ap.philancourts.com
@@ -70018,6 +70024,8 @@
 0.0.0.0 api.data-gathering.co
 0.0.0.0 api.databycloud.com
 0.0.0.0 api.datarecoverybristol.com
+0.0.0.0 api.db.sungrove-app.com
+0.0.0.0 api.dev.squareroute.com
 0.0.0.0 api.digitalairstrike.io
 0.0.0.0 api.dloria.cc
 0.0.0.0 api.dnstools.im
@@ -70249,6 +70257,7 @@
 0.0.0.0 api.uploads.winhomesky.com
 0.0.0.0 api.us-webex.com
 0.0.0.0 api.us-webexmeet.com
+0.0.0.0 api.usersystem.dev.sunclient.fr
 0.0.0.0 api.usjpedu.kdns.fr
 0.0.0.0 api.uvnclook.com
 0.0.0.0 api.vaidaugio.io.vn
@@ -70547,6 +70556,7 @@
 0.0.0.0 apkgold.kr
 0.0.0.0 apkhaitogel.com
 0.0.0.0 apkhub.club
+0.0.0.0 apkhub.net
 0.0.0.0 apkibetoto.us
 0.0.0.0 apkibetwin.us
 0.0.0.0 apkidncash.com
@@ -144461,6 +144471,7 @@
 0.0.0.0 c2c.323424.com
 0.0.0.0 c2c.moe
 0.0.0.0 c2c.uz
+0.0.0.0 c2c69b0bdb.com
 0.0.0.0 c2cace1791.nxcli.net
 0.0.0.0 c2csosi228d.com
 0.0.0.0 c2d.tech
@@ -159516,6 +159527,7 @@
 0.0.0.0 chat.peter-mao-work.workers.dev
 0.0.0.0 chat.playseo.nl
 0.0.0.0 chat.rvrs.es
+0.0.0.0 chat.sandbox.delauro-sandbox.virtual-engineer.wexapps.com
 0.0.0.0 chat.scigoin.com
 0.0.0.0 chat.sherief.fyi
 0.0.0.0 chat.tsukuru.my.id
@@ -190719,6 +190731,7 @@
 0.0.0.0 curitscoll.store
 0.0.0.0 curiuaccia.rest
 0.0.0.0 curium.su
+0.0.0.0 curiumreborn.phantomstealer.st
 0.0.0.0 curl-norveikanor-s9qhaqamt4.live-website.com
 0.0.0.0 curl.ro
 0.0.0.0 curl.supema.ru.com
@@ -202920,6 +202933,7 @@
 0.0.0.0 defiwalletswap.com
 0.0.0.0 defiwap.com
 0.0.0.0 defiwarrior.io
+0.0.0.0 defixenchainv3.online
 0.0.0.0 defixlama.com
 0.0.0.0 defixray.click
 0.0.0.0 defizxzx.com
@@ -207645,6 +207659,7 @@
 0.0.0.0 dev.konowe-sodo.com
 0.0.0.0 dev.laborsourceoftexas.com
 0.0.0.0 dev.leronx.net
+0.0.0.0 dev.llms-notebook-lm.advertising-dx.com
 0.0.0.0 dev.maxilife-online.de
 0.0.0.0 dev.maxplaza.sk
 0.0.0.0 dev.metaannouncement.xyz
@@ -207682,6 +207697,7 @@
 0.0.0.0 dev.symbiotic.com.tw
 0.0.0.0 dev.trendvital.de
 0.0.0.0 dev.twelvestepmiracle.com
+0.0.0.0 dev.ucd.dtcros.com
 0.0.0.0 dev.ucteam.co.uk
 0.0.0.0 dev.useimage.sbs
 0.0.0.0 dev.uspsstampstogo.com
@@ -238037,6 +238053,7 @@
 0.0.0.0 email.directmaila.binance.us
 0.0.0.0 email.elagnaf.heartfriends.ly
 0.0.0.0 email.email.adiswesson.com
+0.0.0.0 email.emails.wild-operations.com
 0.0.0.0 email.everbee.io
 0.0.0.0 email.franchisedirect.com
 0.0.0.0 email.headers.digital
@@ -240010,6 +240027,7 @@
 0.0.0.0 en.haloranexus.shop
 0.0.0.0 en.hareninexus.shop
 0.0.0.0 en.hightidesfishing.com
+0.0.0.0 en.hydrolussystems.in
 0.0.0.0 en.jacksonceramics.com
 0.0.0.0 en.janoranexus.shop
 0.0.0.0 en.jareninexus.shop
@@ -248038,6 +248056,7 @@
 0.0.0.0 events-wormhole.xyz
 0.0.0.0 events-zksync.xyz
 0.0.0.0 events.api.dev.systam.io
+0.0.0.0 events.aws.staging-spocket.co
 0.0.0.0 events.coachingnews.ma
 0.0.0.0 events.easternvascular.org
 0.0.0.0 events.focusdmt.com
@@ -275786,6 +275805,7 @@
 0.0.0.0 fmwhatsappapk.com
 0.0.0.0 fmwhatsup.com
 0.0.0.0 fmwxr.l2ykjaynyyqu.docuget.xyz
+0.0.0.0 fmx.zonastream.shop
 0.0.0.0 fmxlat.info
 0.0.0.0 fmxmrtt.com
 0.0.0.0 fmxmvc.info
@@ -303802,6 +303822,7 @@
 0.0.0.0 gogro.shop
 0.0.0.0 gogroup.so
 0.0.0.0 goguardian-is-not-my-guardian.easterndns.com
+0.0.0.0 goguardian.broomleigh.org
 0.0.0.0 goguerrilla.fidelity-media.com
 0.0.0.0 gogukypynijoxy.com
 0.0.0.0 gogumus.com
@@ -326389,6 +326410,7 @@
 0.0.0.0 heroesdom.com
 0.0.0.0 heroeshandoff.com
 0.0.0.0 heroeshaulingca.net
+0.0.0.0 heroesofsupport.qolio.ru
 0.0.0.0 heroesofthepitch.com
 0.0.0.0 heroesvillainsstyle.shop
 0.0.0.0 herofherlittleboy.org
@@ -336483,6 +336505,7 @@
 0.0.0.0 host.portaromanahouse.it
 0.0.0.0 host.secureserver.net
 0.0.0.0 host10.click
+0.0.0.0 host101.web.hosting.teqflo.net
 0.0.0.0 host102.web.hosting.teqflo.net
 0.0.0.0 host117521.xce.pl
 0.0.0.0 host2go.net
@@ -344957,6 +344980,7 @@
 0.0.0.0 id0cu93izlqm.objectstorage.mx-monterrey-1.oci.customer-oci.com
 0.0.0.0 id1.cihuy.workers.dev
 0.0.0.0 id1000554151.bio.link
+0.0.0.0 id1004.business-partner-platform.com
 0.0.0.0 id10096285154118510511.firebaseapp.com
 0.0.0.0 id10321435revrse-confrlm-panel.com
 0.0.0.0 id1117869-ucet-smart.click
@@ -364120,6 +364144,7 @@
 0.0.0.0 j286q.vip
 0.0.0.0 j286s.vip
 0.0.0.0 j286t.vip
+0.0.0.0 j286u.vip
 0.0.0.0 j288d.vip
 0.0.0.0 j290q.vip
 0.0.0.0 j291a.vip
@@ -406290,6 +406315,7 @@
 0.0.0.0 link.prediksibulan.live
 0.0.0.0 link.proit.com
 0.0.0.0 link.quickhitslots.casino
+0.0.0.0 link.s1143070.bulkmail.services.teqflo.net
 0.0.0.0 link.sansebastianmb.com
 0.0.0.0 link.sbstck.com
 0.0.0.0 link.shellfish.co.in
@@ -406493,6 +406519,7 @@
 0.0.0.0 linkedin-account.xyz
 0.0.0.0 linkedin-acctreceivables.com
 0.0.0.0 linkedin-ad.cn
+0.0.0.0 linkedin-api.adjunct.qa.socialive.cloud
 0.0.0.0 linkedin-assistant.com
 0.0.0.0 linkedin-clone-96766.firebaseapp.com
 0.0.0.0 linkedin-confirmations.com
@@ -418321,6 +418348,7 @@
 0.0.0.0 lurio.pro
 0.0.0.0 lurk-online.com
 0.0.0.0 lurk.info
+0.0.0.0 lurk.media.greenpool.network
 0.0.0.0 lurkster.com
 0.0.0.0 lurmavo.shop
 0.0.0.0 lurmavozelrino.com
@@ -519083,6 +519111,7 @@
 0.0.0.0 pdftodocpro.com
 0.0.0.0 pdftoolkit.net
 0.0.0.0 pdftoolplus.com
+0.0.0.0 pdftoolpro.com
 0.0.0.0 pdftools.codiantprod.com
 0.0.0.0 pdftools.smartmanage.ai
 0.0.0.0 pdftraining.com
@@ -547433,6 +547462,7 @@
 0.0.0.0 pt.detrzs.click
 0.0.0.0 pt.edp-reembolso.com
 0.0.0.0 pt.fjzpyz.com
+0.0.0.0 pt.garveyalgarve.com
 0.0.0.0 pt.jornalwhatsapp.com
 0.0.0.0 pt.moaglobal.net
 0.0.0.0 pt.officegest.com
@@ -554964,6 +554994,7 @@
 0.0.0.0 quantorensolivex.digital
 0.0.0.0 quantorix-flux-9.com
 0.0.0.0 quantosium.digital
+0.0.0.0 quantoum.com
 0.0.0.0 quantower.site
 0.0.0.0 quantpolwrocl.com
 0.0.0.0 quantresolver.xyz
@@ -564678,6 +564709,7 @@
 0.0.0.0 rc5mg-caaaa-aaaad-qgmjq-cai.icp0.io
 0.0.0.0 rc9ce5c0c2a1d7a49a0805c98183119dd7.ws
 0.0.0.0 rc9ssnpjrpyjqxema1xjdzyim3prbqqffl2etrsakcsulv.pages.dev
+0.0.0.0 rca-explorer-global.dev.sa.aws.vallourec.net
 0.0.0.0 rca.co.id
 0.0.0.0 rcacademy.at
 0.0.0.0 rcadministradoradeimoveis.site
@@ -566820,6 +566852,7 @@
 0.0.0.0 redelymeetup.com
 0.0.0.0 redelymembe.com
 0.0.0.0 redempti.com
+0.0.0.0 redemption.staging.offers.vcx.cloud
 0.0.0.0 redemption005ssij54sd.firebaseapp.com
 0.0.0.0 redemptionattire.co.uk
 0.0.0.0 redemptionbullies.com
@@ -608055,6 +608088,7 @@
 0.0.0.0 shopiconoflash.shop
 0.0.0.0 shopifly.cloud
 0.0.0.0 shopify-de.com
+0.0.0.0 shopify-integration-api.stage.pr-ecomm.net
 0.0.0.0 shopify-mcdonalds.xyz
 0.0.0.0 shopify-pay.de
 0.0.0.0 shopify.admiral-agency.com
@@ -609863,6 +609897,7 @@
 0.0.0.0 sidmev.co.zw
 0.0.0.0 sidnagath.github.io
 0.0.0.0 sidneys.co.uk
+0.0.0.0 sidneywoolf.com
 0.0.0.0 sidogccuomfnx.online
 0.0.0.0 sidoinikah.my.id
 0.0.0.0 sidonianbase.digital
@@ -635141,6 +635176,7 @@
 0.0.0.0 stg.coal.playfulharbor.info
 0.0.0.0 stg.coin.healthylark.info
 0.0.0.0 stg.dead.lakeacorn.mobi
+0.0.0.0 stg.dm.esl-c.biz
 0.0.0.0 stg.fold.lovingmelon.biz
 0.0.0.0 stg.googlespage.com
 0.0.0.0 stg.hose.gratefulmeadow.info
@@ -636035,6 +636071,7 @@
 0.0.0.0 store.elmleigha.com
 0.0.0.0 store.flexroutegk.cc
 0.0.0.0 store.fromjp.ru.com
+0.0.0.0 store.greendreamcannabis.com
 0.0.0.0 store.jollywisher.com
 0.0.0.0 store.maveliselo.com
 0.0.0.0 store.minani.ru.com
@@ -643030,7 +643067,10 @@
 0.0.0.0 support.zoom.us.sg1.satriadytutorial.eu.org
 0.0.0.0 support03oldnational.com
 0.0.0.0 support097.businesspartnerpage.com
+0.0.0.0 support115.businesspartnerpage.com
+0.0.0.0 support121.businesspartnerpage.com
 0.0.0.0 support123.help
+0.0.0.0 support131.businesspartnerpage.com
 0.0.0.0 support1on1webmall.weebly.com
 0.0.0.0 support2026relay-fast.com
 0.0.0.0 support215314.shop
@@ -643765,6 +643805,7 @@
 0.0.0.0 sushi-idea.com
 0.0.0.0 sushi-mania.mom
 0.0.0.0 sushi-swap.app
+0.0.0.0 sushi-swap.org
 0.0.0.0 sushi-v3.com
 0.0.0.0 sushiandpoke.pt
 0.0.0.0 sushibymatsu.com
@@ -651856,6 +651897,7 @@
 0.0.0.0 taxisantander.online
 0.0.0.0 taxisdesvignobles-sancerre.fr
 0.0.0.0 taxisenogrove.com
+0.0.0.0 taxismaned.top
 0.0.0.0 taxitrainingltd.co.uk
 0.0.0.0 taxitrstena.sk
 0.0.0.0 taxitruths.ca
@@ -652650,6 +652692,7 @@
 0.0.0.0 teachark.com
 0.0.0.0 teachbrigh.com
 0.0.0.0 teachechain.digital
+0.0.0.0 teacher-api.dev.weblio-study.weblio-sre.net
 0.0.0.0 teacherhamish.com
 0.0.0.0 teacherlearning.org
 0.0.0.0 teacherobjectionstolerant.com
@@ -662062,6 +662105,7 @@
 0.0.0.0 test.edituraseneca.ro
 0.0.0.0 test.eisner-systems.com
 0.0.0.0 test.experianglobal.com
+0.0.0.0 test.familywealth.guru
 0.0.0.0 test.fbadslaunchpad.com
 0.0.0.0 test.getlayerzero.com
 0.0.0.0 test.hidreamz.in
@@ -662111,6 +662155,7 @@
 0.0.0.0 test.service.pumpamed.com
 0.0.0.0 test.shitcoinbase.net
 0.0.0.0 test.sololatina.ru
+0.0.0.0 test.speakers.awscommunitybuilders.org
 0.0.0.0 test.stellarclaim.com
 0.0.0.0 test.styleser.ru
 0.0.0.0 test.takeiteasy.com.co
@@ -666901,6 +666946,7 @@
 0.0.0.0 theia.co.nz
 0.0.0.0 theiagown.com
 0.0.0.0 theienkylist.shop
+0.0.0.0 theilmfoundation.cloud
 0.0.0.0 theilvora.shop
 0.0.0.0 theim.top
 0.0.0.0 theimaagency.com
@@ -673898,6 +673944,7 @@
 0.0.0.0 todoparamusicos.com.mx
 0.0.0.0 todosearchs.com
 0.0.0.0 todosmarketing.net
+0.0.0.0 todotipo.cbta123-plataformas.com
 0.0.0.0 todotriatlon.cl
 0.0.0.0 todoxet.com
 0.0.0.0 todozebra.com
@@ -678136,6 +678183,7 @@
 0.0.0.0 tracking.directservices.it
 0.0.0.0 tracking.email.astrapickleball.info.vn
 0.0.0.0 tracking.email.g-asiapac.com.vn
+0.0.0.0 tracking.email.khoalamgroup.com
 0.0.0.0 tracking.email.svo.com.vn
 0.0.0.0 tracking.emails.zixflow.us
 0.0.0.0 tracking.ib69982.loginupdate.com
@@ -722690,6 +722738,7 @@
 0.0.0.0 wa-ws-am.co
 0.0.0.0 wa.b2bhostingclub.com
 0.0.0.0 wa.pe
+0.0.0.0 wa.replixai.com
 0.0.0.0 wa.ssr.la
 0.0.0.0 wa.thirdtools.net
 0.0.0.0 wa13.me
@@ -734658,6 +734707,7 @@
 0.0.0.0 wiki.gd
 0.0.0.0 wiki.jimmyqrg.com
 0.0.0.0 wiki.loewes.com.se
+0.0.0.0 wiki.mmins.top
 0.0.0.0 wiki.scalaproject.io
 0.0.0.0 wiki.schooloqy.com
 0.0.0.0 wiki.webitfactory.io
@@ -735758,6 +735808,7 @@
 0.0.0.0 windwind.pages.dev
 0.0.0.0 windwos.com
 0.0.0.0 windws.com
+0.0.0.0 windwsecurity.run
 0.0.0.0 windycityrent.com
 0.0.0.0 windycitysmokedmeats.com
 0.0.0.0 windylori.xyz
@@ -743151,6 +743202,7 @@
 0.0.0.0 www.mail.hebrador-pl.com
 0.0.0.0 www.mail.mth.com.sa
 0.0.0.0 www.mail.pefqatar.org
+0.0.0.0 www.mail.territos-mining.com
 0.0.0.0 www.mails.clan.rip
 0.0.0.0 www.main.busketball.com
 0.0.0.0 www.marinaersterversuch.clan.rip
