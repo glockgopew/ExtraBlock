@@ -159,8 +159,55 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
-      "skip_dns_check": true
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
+    },
+    {
+      "name": "ShadowWhisperer (risk.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Risk"
+    },
+    {
+      "name": "ShadowWhisperer (remote.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Remote"
+    },
+    {
+      "name": "ShadowWhisperer (typo.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Typo"
+    },
+    {
+      "name": "ShadowWhisperer (dynamic.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Dynamic"
+    },
+    {
+      "name": "ShadowWhisperer (marketing.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Marketing"
+    },
+    {
+      "name": "ShadowWhisperer (cryptocurrency.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Cryptocurrency"
+    },
+    {
+      "name": "ShadowWhisperer (junk.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Junk"
+    },
+    {
+      "name": "ShadowWhisperer (urlshortener.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/UrlShortener"
+    },
+    {
+      "name": "ShadowWhisperer (shock.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Shock"
+    },
+    {
+      "name": "ShadowWhisperer (free.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Free"
+    },
+    {
+      "name": "ShadowWhisperer (tunnels.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Tunnels"
+    },
+    {
+      "name": "ShadowWhisperer (chat.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Chat"
     }
   ],
   "lite_blocklists": [
@@ -235,8 +282,23 @@
     },
     {
       "name": "DNSBunker CTI (adblock.txt)",
-      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt",
-      "skip_dns_check": true
+      "url": "https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/adblock.txt"
+    },
+    {
+      "name": "ShadowWhisperer (risk.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Risk"
+    },
+    {
+      "name": "ShadowWhisperer (remote.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Remote"
+    },
+    {
+      "name": "ShadowWhisperer (typo.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Typo"
+    },
+    {
+      "name": "ShadowWhisperer (dynamic.txt)",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Dynamic"
     }
   ],
   "dns_dead_confirm_resolvers": 1,
