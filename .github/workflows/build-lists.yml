@@ -272,6 +272,16 @@ jobs:
             builder/blocklists
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Prune stale top-domain cache files
+        if: steps.toplists.outputs.cache-hit != 'true' && steps.build.outcome == 'success' && steps.cf_radar.outputs.failed != 'true'
+        run: |
+          if [ -d offlinecheck ]; then
+            find offlinecheck -type f \( -name '*.tmp' -o -name '*.download' \) -delete
+            find offlinecheck -type f -path '*/_extracted/*' -mtime +1 -delete
+            find offlinecheck -type f -not -path '*/_extracted/*' -mtime +2 -delete
+            du -sh offlinecheck
+          fi
+
       - name: Save top-domain lists
         if: steps.toplists.outputs.cache-hit != 'true' && steps.build.outcome == 'success' && steps.cf_radar.outputs.failed != 'true'
         uses: actions/cache/save@v6
