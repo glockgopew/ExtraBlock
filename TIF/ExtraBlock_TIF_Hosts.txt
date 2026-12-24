@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-24 05:21:00 UTC
+# Generated: 2026-12-24 05:26:28 UTC
 # Sources merged: 13/13
 # Total domains parsed: 1,105,874
-# Total discarded (dupes, dead domains): 335,334
-# Remaining domains (output): 770,540
+# Total discarded (dupes, dead domains): 335,337
+# Remaining domains (output): 770,537
 # Format: hosts
 # License: GPL-3.0
 
@@ -214265,7 +214265,6 @@
 0.0.0.0 disney.ddnsservpremium.com
 0.0.0.0 disney.locker
 0.0.0.0 disney.magiclands-support.com
-0.0.0.0 disney.om
 0.0.0.0 disney.plus-web.app
 0.0.0.0 disney.pm
 0.0.0.0 disney0lus.com
@@ -742898,7 +742897,6 @@
 0.0.0.0 www-zoom.us
 0.0.0.0 www.01719374577-privat-facebook-haushaltsaufloesung.wohnungsaufloesung7berlin.de
 0.0.0.0 www.1.cc3318.top
-0.0.0.0 www.123randkujemy.pl
 0.0.0.0 www.14.hozeron.com
 0.0.0.0 www.14mbb.mbb14.com
 0.0.0.0 www.2.xiu4151d.cc
@@ -743295,7 +743293,6 @@
 0.0.0.0 www.supendsvalidmai1oul1.xo.je
 0.0.0.0 www.supportinformatebancolombia.clan.rip
 0.0.0.0 www.surprise.clan.rip
-0.0.0.0 www.szonisko.pl
 0.0.0.0 www.tech.clan.rip
 0.0.0.0 www.telaviv.classicviolinolympus.com
 0.0.0.0 www.temp.dailycatalogue.com
