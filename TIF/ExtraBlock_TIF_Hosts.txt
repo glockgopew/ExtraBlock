@@ -1,9 +1,9 @@
 # ExtraBlock TIF List
-# Generated: 2026-12-24 22:45:09 UTC
+# Generated: 2026-12-24 23:39:25 UTC
 # Sources merged: 13/13
 # Total domains parsed: 1,100,147
-# Total discarded (dupes, dead domains): 329,246
-# Remaining domains (output): 770,901
+# Total discarded (dupes, dead domains): 329,257
+# Remaining domains (output): 770,890
 # Format: hosts
 # License: GPL-3.0
 
@@ -111445,7 +111445,6 @@
 0.0.0.0 benroxholdings.com
 0.0.0.0 benruisdofosdjekweiod.site
 0.0.0.0 benrusworld.info
-0.0.0.0 bensail.live
 0.0.0.0 bensaru.site
 0.0.0.0 bensd.cn
 0.0.0.0 benseletti.com
@@ -183365,7 +183364,6 @@
 0.0.0.0 corexisforce.click
 0.0.0.0 corexisforce.shop
 0.0.0.0 corexl-inkly.click
-0.0.0.0 corexlabsconsulting.digital
 0.0.0.0 corexlabslabs.sbs
 0.0.0.0 corexlabspoint.click
 0.0.0.0 corexlinklabs.click
@@ -210299,7 +210297,6 @@
 0.0.0.0 dhl25.top
 0.0.0.0 dhl27.top
 0.0.0.0 dhl28.top
-0.0.0.0 dhl29.top
 0.0.0.0 dhl3.top
 0.0.0.0 dhl30.top
 0.0.0.0 dhl31.top
@@ -275292,7 +275289,6 @@
 0.0.0.0 flownetframe.click
 0.0.0.0 flownetlogic.digital
 0.0.0.0 flownetnode.digital
-0.0.0.0 flownetstation.digital
 0.0.0.0 flownetworkgroup.com
 0.0.0.0 flowneurallogic.digital
 0.0.0.0 flowneuraltech.click
@@ -327571,7 +327567,6 @@
 0.0.0.0 hg9300b.com
 0.0.0.0 hg9300rrr.vip
 0.0.0.0 hg937.vip
-0.0.0.0 hg9702.com
 0.0.0.0 hg9802.org
 0.0.0.0 hg98097.com
 0.0.0.0 hga379.com
@@ -337761,7 +337756,6 @@
 0.0.0.0 hotshotvideoonlinex.blogspot.be
 0.0.0.0 hotshotvideoonlinexxz.blogspot.be
 0.0.0.0 hotsimulator.com
-0.0.0.0 hotsitar.com
 0.0.0.0 hotsitefidelidade.blogspot.com
 0.0.0.0 hotsoz.com
 0.0.0.0 hotspins.co.uk
@@ -363967,7 +363961,6 @@
 0.0.0.0 j136x.vip
 0.0.0.0 j136y.vip
 0.0.0.0 j136z.vip
-0.0.0.0 j137p.vip
 0.0.0.0 j137q.vip
 0.0.0.0 j137r.vip
 0.0.0.0 j137s.vip
@@ -364256,7 +364249,6 @@
 0.0.0.0 j211o.vip
 0.0.0.0 j211p.vip
 0.0.0.0 j211t.vip
-0.0.0.0 j211u.vip
 0.0.0.0 j212o.vip
 0.0.0.0 j212v.vip
 0.0.0.0 j212w.vip
@@ -621912,7 +621904,6 @@
 0.0.0.0 solutionroutes.com
 0.0.0.0 solutions-amo.com
 0.0.0.0 solutions.3mmaroc.ma
-0.0.0.0 solutions.support-agency-23598193471.com
 0.0.0.0 solutions00fileptroduct.com
 0.0.0.0 solutionscomptable.com
 0.0.0.0 solutionscontabilidade.com
@@ -625771,7 +625762,6 @@
 0.0.0.0 sparkfusio-nplatform.sbs
 0.0.0.0 sparkfutureenterprise.forum
 0.0.0.0 sparkfuturepartners.buzz
-0.0.0.0 sparkfuturespace.click
 0.0.0.0 sparkg-eobase.digital
 0.0.0.0 sparkgammacore.click
 0.0.0.0 sparkgammafinance.click
@@ -634870,7 +634860,6 @@
 0.0.0.0 stellard-evgo.digital
 0.0.0.0 stellardeltalabs.click
 0.0.0.0 stellardevchain.click
-0.0.0.0 stellardevstack.click
 0.0.0.0 stellardevstudio.digital
 0.0.0.0 stellardigitalbase.click
 0.0.0.0 stellardigitalnetwork.digital

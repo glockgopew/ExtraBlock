@@ -1,9 +1,9 @@
 # ExtraBlock Plus List
-# Generated: 2026-12-24 22:45:09 UTC
+# Generated: 2026-12-24 23:39:25 UTC
 # Sources merged: 38/38
-# Total domains parsed: 3,180,105
-# Total discarded (dupes, dead domains): 2,082,023
-# Remaining domains (output): 1,098,082
+# Total domains parsed: 3,180,103
+# Total discarded (dupes, dead domains): 2,082,043
+# Remaining domains (output): 1,098,060
 # Format: hosts
 # License: GPL-3.0
 
@@ -3189,7 +3189,6 @@
 0.0.0.0 1090pjopm.de
 0.0.0.0 1093betwoon.com
 0.0.0.0 10945-4.s.cdn15.com
-0.0.0.0 10959.cc
 0.0.0.0 1096.casino
 0.0.0.0 1097.casino
 0.0.0.0 1097834592.rsc.cdn77.org
@@ -157136,7 +157135,6 @@
 0.0.0.0 benroxholdings.com
 0.0.0.0 benruisdofosdjekweiod.site
 0.0.0.0 benrusworld.info
-0.0.0.0 bensail.live
 0.0.0.0 bensaru.site
 0.0.0.0 bensd.cn
 0.0.0.0 benseletti.com
@@ -172746,7 +172744,6 @@
 0.0.0.0 blmltd.com
 0.0.0.0 blmnmhbsfmdk.space
 0.0.0.0 blmsij.lampandlight.co.uk
-0.0.0.0 bln-whatsapp.com
 0.0.0.0 blnance.org
 0.0.0.0 blncapi.com
 0.0.0.0 blnderebotlte.shop
@@ -219292,7 +219289,6 @@
 0.0.0.0 checkgoods.xyz
 0.0.0.0 checkguard306-booking.com
 0.0.0.0 checkguest-service.com
-0.0.0.0 checkguest281-booking.com
 0.0.0.0 checkhealthwise.com
 0.0.0.0 checkhere22.com
 0.0.0.0 checkhotel.net
@@ -248254,7 +248250,6 @@
 0.0.0.0 corexisforce.click
 0.0.0.0 corexisforce.shop
 0.0.0.0 corexl-inkly.click
-0.0.0.0 corexlabsconsulting.digital
 0.0.0.0 corexlabslabs.sbs
 0.0.0.0 corexlabspoint.click
 0.0.0.0 corexlinklabs.click
@@ -290104,7 +290099,6 @@
 0.0.0.0 dhl25.top
 0.0.0.0 dhl27.top
 0.0.0.0 dhl28.top
-0.0.0.0 dhl29.top
 0.0.0.0 dhl3.top
 0.0.0.0 dhl30.top
 0.0.0.0 dhl31.top
@@ -334233,7 +334227,6 @@
 0.0.0.0 equablekettle.com
 0.0.0.0 equablytells.cfd
 0.0.0.0 equal-consequence.pro
-0.0.0.0 equal-engineer.pro
 0.0.0.0 equalaugust.net
 0.0.0.0 equalcomic.autos
 0.0.0.0 equalfall.pro
@@ -371463,7 +371456,6 @@
 0.0.0.0 flownetframe.click
 0.0.0.0 flownetlogic.digital
 0.0.0.0 flownetnode.digital
-0.0.0.0 flownetstation.digital
 0.0.0.0 flownetworkgroup.com
 0.0.0.0 flowneurallogic.digital
 0.0.0.0 flowneuraltech.click
@@ -425516,7 +425508,6 @@
 0.0.0.0 gtm.load.development.smol.com
 0.0.0.0 gtm.load.smol.com
 0.0.0.0 gtm.load.smolproducts.com
-0.0.0.0 gtm.load.smolproducts.de
 0.0.0.0 gtm.localcarros.com
 0.0.0.0 gtm.localcriativo.com
 0.0.0.0 gtm.loeildetokyo.jp
@@ -442510,7 +442501,6 @@
 0.0.0.0 hg9300b.com
 0.0.0.0 hg9300rrr.vip
 0.0.0.0 hg937.vip
-0.0.0.0 hg9702.com
 0.0.0.0 hg9802.org
 0.0.0.0 hg98097.com
 0.0.0.0 hga.yescolours.com
@@ -452516,7 +452506,6 @@
 0.0.0.0 hotshots.xyz
 0.0.0.0 hotshotssoccer.org
 0.0.0.0 hotsimulator.com
-0.0.0.0 hotsitar.com
 0.0.0.0 hotslot.fr
 0.0.0.0 hotsocials.com
 0.0.0.0 hotsoz.com
@@ -488032,7 +488021,6 @@
 0.0.0.0 izpproject.com
 0.0.0.0 izqbiupllu.shop
 0.0.0.0 izquarivento.sbs
-0.0.0.0 izqwtnollhwby.website
 0.0.0.0 izrablog.com
 0.0.0.0 izrandevu.net
 0.0.0.0 izrandevu.org
@@ -488523,7 +488511,6 @@
 0.0.0.0 j136x.vip
 0.0.0.0 j136y.vip
 0.0.0.0 j136z.vip
-0.0.0.0 j137p.vip
 0.0.0.0 j137q.vip
 0.0.0.0 j137r.vip
 0.0.0.0 j137s.vip
@@ -488823,7 +488810,6 @@
 0.0.0.0 j211o.vip
 0.0.0.0 j211p.vip
 0.0.0.0 j211t.vip
-0.0.0.0 j211u.vip
 0.0.0.0 j212o.vip
 0.0.0.0 j212v.vip
 0.0.0.0 j212w.vip
@@ -550234,7 +550220,6 @@
 0.0.0.0 load.hayskjfd.direct-optic.es
 0.0.0.0 load.hedgehogs.homeandroost.co.uk
 0.0.0.0 load.hello.globalpetfoodsfranchise.com
-0.0.0.0 load.hello.katieandmolly.com
 0.0.0.0 load.hello.swiftfinancialnetwork.com
 0.0.0.0 load.hello.tglab.co.uk
 0.0.0.0 load.hellolumi.shop
@@ -668515,7 +668500,6 @@
 0.0.0.0 nz8ja.biz
 0.0.0.0 nzaat.foamorder.com
 0.0.0.0 nzalmkzq.shop
-0.0.0.0 nzam.top
 0.0.0.0 nzamshdu.github.io
 0.0.0.0 nzawqaxn.top
 0.0.0.0 nzaxusovlqyek.space
@@ -790355,7 +790339,6 @@
 0.0.0.0 rmuscjmrhtmwy.com
 0.0.0.0 rmuti.me
 0.0.0.0 rmuze-5.sfo3.digitaloceanspaces.com
-0.0.0.0 rmv-845531751.adventistgh.org
 0.0.0.0 rmv.insurancequotessolutions.com
 0.0.0.0 rmv.io
 0.0.0.0 rmv8gc43g.com
@@ -812071,7 +812054,6 @@
 0.0.0.0 sbocncioyllgz.online
 0.0.0.0 sbogovtr.xn--tt-8ja.net
 0.0.0.0 sboibc888.com
-0.0.0.0 sbolajrhszpoc.website
 0.0.0.0 sbollmocke.casa
 0.0.0.0 sbolztange.cyou
 0.0.0.0 sbonanzacolombia.site
@@ -863283,7 +863265,6 @@
 0.0.0.0 solutions.soydaatacademy.com
 0.0.0.0 solutions.staubli.com
 0.0.0.0 solutions.stratus.com
-0.0.0.0 solutions.support-agency-23598193471.com
 0.0.0.0 solutions.techdata.com
 0.0.0.0 solutions.telus.com
 0.0.0.0 solutions.titanmachinery.com
@@ -870023,7 +870004,6 @@
 0.0.0.0 sparkfusio-nplatform.sbs
 0.0.0.0 sparkfutureenterprise.forum
 0.0.0.0 sparkfuturepartners.buzz
-0.0.0.0 sparkfuturespace.click
 0.0.0.0 sparkg-eobase.digital
 0.0.0.0 sparkgammacore.click
 0.0.0.0 sparkgammafinance.click
@@ -908800,7 +908780,6 @@
 0.0.0.0 stellard-evgo.digital
 0.0.0.0 stellardeltalabs.click
 0.0.0.0 stellardevchain.click
-0.0.0.0 stellardevstack.click
 0.0.0.0 stellardevstudio.digital
 0.0.0.0 stellardigitalbase.click
 0.0.0.0 stellardigitalnetwork.digital
@@ -1008467,7 +1008446,6 @@
 0.0.0.0 uzbxx.ru
 0.0.0.0 uzcdnzta.com
 0.0.0.0 uzchick.xyz
-0.0.0.0 uzct.top
 0.0.0.0 uzcweilmwjebx.site
 0.0.0.0 uzcxdo.eastwood.com
 0.0.0.0 uzd1.madeindesign.com

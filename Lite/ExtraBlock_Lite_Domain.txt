@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-24 22:45:09 UTC
+# Generated: 2026-12-24 23:39:25 UTC
 # Sources merged: 7/7
 # Total domains parsed: 252,904
-# Total discarded (dupes, dead domains): 64,039
-# Remaining domains (output): 188,865
+# Total discarded (dupes, dead domains): 64,040
+# Remaining domains (output): 188,864
 # Format: domains
 # License: GPL-3.0
 
@@ -66117,7 +66117,6 @@ eqtzsuhlwfudc.site
 equablekettle.com
 equablytells.cfd
 equal-consequence.pro
-equal-engineer.pro
 equalfall.pro
 equalitylacklesslacklesswailed.com
 equalityorderlyforgot.com
