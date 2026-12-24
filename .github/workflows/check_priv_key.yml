@@ -1,0 +1,14 @@
+- name: Check private Plus source headers
+      env:
+        PGL_YOYO_URL: ${{ secrets.PGL_YOYO_URL }}
+        NETAPI_TIF_URL: ${{ secrets.NETAPI_TIF_URL }}
+      run: |
+        for name in PGL_YOYO_URL NETAPI_TIF_URL; do
+          url="${!name}"
+          if [ -z "$url" ]; then
+            echo "$name: empty"
+            continue
+          fi
+          info=$(curl -sS -L -o /dev/null -w '%{http_code} %{content_type}' --max-time 30 "$url" || echo "curl_failed")
+          echo "$name: $info"
+        done
