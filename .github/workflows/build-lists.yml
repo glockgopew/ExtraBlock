@@ -36,18 +36,29 @@ jobs:
       - name: Validate config.json
         run: jq empty config.json
 
+      - name: Cache compiled extrablock binary
+        id: bin_cache
+        uses: actions/cache@v6
+        with:
+          path: builder/extrablock_rs/target/release/extrablock
+          key: extrablock-bin-${{ runner.os }}-${{ hashFiles('builder/extrablock_rs/Cargo.toml', 'builder/extrablock_rs/Cargo.lock', 'builder/extrablock_rs/src/**', 'builder/extrablock_rs/tests/**') }}
+
       - name: Install Rust toolchain
+        if: steps.bin_cache.outputs.cache-hit != 'true'
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache Cargo dependencies and release build
+      - name: Cache Cargo dependencies
+        if: steps.bin_cache.outputs.cache-hit != 'true'
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: builder/extrablock_rs
 
       - name: Run unit and integration tests
+        if: steps.bin_cache.outputs.cache-hit != 'true'
         run: cargo test --release --manifest-path extrablock_rs/Cargo.toml
 
       - name: Build extrablock binary
+        if: steps.bin_cache.outputs.cache-hit != 'true'
         run: cargo build --release --manifest-path extrablock_rs/Cargo.toml
 
       - name: Pick today's date for the top-list cache
