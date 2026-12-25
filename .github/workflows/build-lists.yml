@@ -1,4 +1,4 @@
-# Builds the ExtraBlock lists from builder/ and commits them to Lite/, Plus/ and TIF/.
+# Workflow to build the lists.
 name: Build lists
 
 on:
