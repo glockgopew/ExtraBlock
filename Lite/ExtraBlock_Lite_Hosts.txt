@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-26 12:45:02 UTC
+# Generated: 2026-12-26 21:42:09 UTC
 # Sources merged: 7/7
-# Total domains parsed: 253,103
-# Total discarded (dupes, dead domains): 63,788
-# Remaining domains (output): 189,315
+# Total domains parsed: 253,097
+# Total discarded (dupes, dead domains): 63,803
+# Remaining domains (output): 189,294
 # Format: hosts
 # License: GPL-3.0
 
@@ -10563,7 +10563,6 @@
 0.0.0.0 adimage.com.au
 0.0.0.0 adimage.guardian.co.uk
 0.0.0.0 adimage.hankookilbo.com
-0.0.0.0 adimage.media
 0.0.0.0 adimage.net.au
 0.0.0.0 adimage.sphdigital.com
 0.0.0.0 adimage.starkidstw.com
@@ -18482,7 +18481,6 @@
 0.0.0.0 ahcdsply.com
 0.0.0.0 ahd.ruten.com.tw
 0.0.0.0 ahdcrajmzbtvj.com
-0.0.0.0 aheadads.com
 0.0.0.0 aheadgrow.com
 0.0.0.0 aheadofthegamemarketing.com
 0.0.0.0 aheadpains.com
@@ -33138,7 +33136,6 @@
 0.0.0.0 balabalabags.ru
 0.0.0.0 balamall.shop
 0.0.0.0 balamutka.link
-0.0.0.0 balance-leben.at
 0.0.0.0 balance-x.com
 0.0.0.0 balancecentrum.eu
 0.0.0.0 balanced-red-emhnkdfj-dp7g2kvqxx8n.edgeone.dev
@@ -35200,6 +35197,7 @@
 0.0.0.0 berkshirechamber.com
 0.0.0.0 berle.ru
 0.0.0.0 berlin-brennstoffe.de
+0.0.0.0 berlin-moda.de
 0.0.0.0 berlinbeardeal.de
 0.0.0.0 berliner-echo.de
 0.0.0.0 berliner-gartenservice.de
@@ -36368,7 +36366,6 @@
 0.0.0.0 bieq859jrcciyl8.cfd
 0.0.0.0 bier-systeme.com
 0.0.0.0 bierbrausetportal.com
-0.0.0.0 biergarten-am-kuenettegraben.de
 0.0.0.0 biersscrotta.com
 0.0.0.0 bierundgarten.de
 0.0.0.0 biessedlucks.com
@@ -40592,7 +40589,6 @@
 0.0.0.0 busy-ship.com
 0.0.0.0 busybabybee.com
 0.0.0.0 busybrims.com
-0.0.0.0 busyeffective.pro
 0.0.0.0 busyuptoss.com
 0.0.0.0 but-fr.fr
 0.0.0.0 butcherjakegroin.com
@@ -41607,7 +41603,6 @@
 0.0.0.0 cafeteriamaudenchant.com
 0.0.0.0 cafetopvallarta.com
 0.0.0.0 cafewarriors.com
-0.0.0.0 caffestella.com
 0.0.0.0 cafgicaktb.in
 0.0.0.0 cafiros.com
 0.0.0.0 cafl.com
@@ -55410,7 +55405,6 @@
 0.0.0.0 danielius-rogovas.com
 0.0.0.0 daniellescandles.com
 0.0.0.0 danielwellington.online
-0.0.0.0 dankers-containers.de
 0.0.0.0 dankestmowburn.com
 0.0.0.0 dankulavius.com
 0.0.0.0 dankvapesuppliers.com
@@ -57297,7 +57291,6 @@
 0.0.0.0 delightdriving.com
 0.0.0.0 delightful-chest.pro
 0.0.0.0 delightful-theme.pro
-0.0.0.0 delightfulreputation.pro
 0.0.0.0 delightlintlunatic.com
 0.0.0.0 delightsky.store
 0.0.0.0 delightspiritedtroop.com
@@ -60474,7 +60467,6 @@
 0.0.0.0 dotdigital.com
 0.0.0.0 dotdotlab.com
 0.0.0.0 dothansurgerycenter.com
-0.0.0.0 doting-log.pro
 0.0.0.0 doting-luck.com
 0.0.0.0 dotlikenoilercurara.cfd
 0.0.0.0 dotloveculture.com
@@ -76986,11 +76978,9 @@
 0.0.0.0 giemcusetaqqe.space
 0.0.0.0 giemedia.com
 0.0.0.0 giesler-drogerie.com
-0.0.0.0 giesportaquitaine.com
 0.0.0.0 giesswein--schuhe.com
 0.0.0.0 giesswein-outdoor.de
 0.0.0.0 giesswein.com.de
-0.0.0.0 giesswein.ro
 0.0.0.0 giessweinca.com
 0.0.0.0 giessweins.es
 0.0.0.0 giessweins.it
@@ -78404,7 +78394,6 @@
 0.0.0.0 goldenbetcasinos.fr
 0.0.0.0 goldenbett.fr
 0.0.0.0 goldencasino.fr
-0.0.0.0 goldencompany.pro
 0.0.0.0 goldencorporation.org
 0.0.0.0 goldencrown-casino.fr
 0.0.0.0 goldendatess.com
@@ -84191,7 +84180,6 @@
 0.0.0.0 hoistedone.click
 0.0.0.0 hoistfibbustle.com
 0.0.0.0 hoitefflate.cyou
-0.0.0.0 hoka--shoes.com
 0.0.0.0 hoka-soldes.fr
 0.0.0.0 hokadeutschland.de
 0.0.0.0 hokalaufschuhe.at
@@ -86944,7 +86932,6 @@
 0.0.0.0 ideen-mit-ebooks.de
 0.0.0.0 idemonterrey.com
 0.0.0.0 idemperidem.com
-0.0.0.0 identicalmenu.pro
 0.0.0.0 identicaly.com
 0.0.0.0 identification-cic.fr
 0.0.0.0 identification.hotmart.com
@@ -88090,7 +88077,6 @@
 0.0.0.0 imperfbinomen.cyou
 0.0.0.0 imperfect-bonus.pro
 0.0.0.0 imperfect-dead.pro
-0.0.0.0 imperfectimpact.pro
 0.0.0.0 imperial-finance.ltd
 0.0.0.0 imperial-hamburg.de
 0.0.0.0 imperialcanews.com
@@ -88220,7 +88206,6 @@
 0.0.0.0 imrhys.com
 0.0.0.0 imriphvynan.com
 0.0.0.0 imrk.net
-0.0.0.0 imrpowders-usa.com
 0.0.0.0 imrtrack.com
 0.0.0.0 imrworldwide.com
 0.0.0.0 imrxppcgretqu.website
@@ -94131,6 +94116,7 @@
 0.0.0.0 kaffeeuhlenbusch.de
 0.0.0.0 kaffeevollautomat-kaufen.com
 0.0.0.0 kaffeezentrale-de.com
+0.0.0.0 kaffegut.de
 0.0.0.0 kafiribulkin.com
 0.0.0.0 kafirscaplan.com
 0.0.0.0 kafirwaived.click
@@ -101808,7 +101794,6 @@
 0.0.0.0 longerspollex.cyou
 0.0.0.0 longertail.pl
 0.0.0.0 longestsundays.com
-0.0.0.0 longhand.pro
 0.0.0.0 longislandmedia.com
 0.0.0.0 longitudeads.com
 0.0.0.0 longjawcouthe.cfd
@@ -114943,6 +114928,7 @@
 0.0.0.0 mondiapayopticks.com
 0.0.0.0 mondoperaio.net
 0.0.0.0 mondossiernotaires.fr
+0.0.0.0 mondschiff.de
 0.0.0.0 monduna.de
 0.0.0.0 moneey.christmas
 0.0.0.0 monel.popstudios.com.sv
@@ -115334,7 +115320,6 @@
 0.0.0.0 mortalsideway.com
 0.0.0.0 mortaragency.com
 0.0.0.0 mortifiedpresident.com
-0.0.0.0 mortifiedsupermarket.pro
 0.0.0.0 mortimeracquire.com
 0.0.0.0 mortimernegation.com
 0.0.0.0 mortimersocalledvolume.com
@@ -128702,7 +128687,6 @@
 0.0.0.0 piercepang.com
 0.0.0.0 piercescalpel.com
 0.0.0.0 piercing-flower.com
-0.0.0.0 piercing-suspect.pro
 0.0.0.0 piercing-temporary.com
 0.0.0.0 pierconditioner.com
 0.0.0.0 pierisrapgae.com
@@ -133324,7 +133308,6 @@
 0.0.0.0 projectsbayonet.com
 0.0.0.0 projectsunblock.com
 0.0.0.0 projectwonderful.com
-0.0.0.0 prokitchenwaresupply.com
 0.0.0.0 prolebenklinik-igls.at
 0.0.0.0 prolicensekeys.com
 0.0.0.0 prolink.my
@@ -165821,7 +165804,6 @@
 0.0.0.0 thewilddetail.com
 0.0.0.0 thewilsonfamilypalmbeach.com
 0.0.0.0 thewinesteward.com
-0.0.0.0 thewituka.shop
 0.0.0.0 theworkshopoflife.com
 0.0.0.0 thewowfeed.com
 0.0.0.0 thewsere.top
@@ -167335,7 +167317,6 @@
 0.0.0.0 tonies-de.com
 0.0.0.0 toniesglede.cfd
 0.0.0.0 toniesrabattde.com
-0.0.0.0 toniesshop-de.com
 0.0.0.0 toniesspielzeug.com
 0.0.0.0 tonightpotentstiffen.com
 0.0.0.0 tonjnhcjdovee.space
@@ -169957,7 +169938,6 @@
 0.0.0.0 treasurecoastsun.com
 0.0.0.0 treasured-idea.pro
 0.0.0.0 treasuredata.com
-0.0.0.0 treasuredback.pro
 0.0.0.0 treasuredinstance.pro
 0.0.0.0 treasureeshop.de
 0.0.0.0 treasurerchord.com
@@ -181166,7 +181146,6 @@
 0.0.0.0 whilstmiaoued.com
 0.0.0.0 whilstreject.com
 0.0.0.0 whimmedamies.cfd
-0.0.0.0 whimsical-inspection.pro
 0.0.0.0 whimsicalcoat.com
 0.0.0.0 whimsicalsing.pro
 0.0.0.0 whimsicalstate.pro
