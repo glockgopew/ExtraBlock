@@ -10,9 +10,9 @@ Light version of Extra, less aggressive blocking and an integrated allow-list. I
 
 | Format | File | Domains | Compatible Clients |
 | ----- | ----- | ----- | ----- |
-| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Hosts.txt) | 189,159 | [See below](#compatible-software) |
-| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Domain.txt) | 189,159 | [See below](#compatible-software) |
-| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Adblock.txt) | 190,949 | [See below](#compatible-software) |
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Hosts.txt) | 189,315 | [See below](#compatible-software) |
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Domain.txt) | 189,315 | [See below](#compatible-software) |
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Lite/ExtraBlock_Lite_Adblock.txt) | 191,105 | [See below](#compatible-software) |
 
 ## Extra Plus
 
@@ -20,9 +20,9 @@ Full version with broad filtering for blocking advertising, metrics, tracking, m
 
 | Format | File | Domains | Compatible Clients |
 | ----- | ----- | ----- | ----- |
-| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Hosts.txt) | 1,101,831 | [See below](#compatible-software) |
-| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Domain.txt) | 1,101,831 | [See below](#compatible-software) |
-| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Adblock.txt) | 1,109,984 | [See below](#compatible-software) |
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Hosts.txt) | 1,102,313 | [See below](#compatible-software) |
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Domain.txt) | 1,102,313 | [See below](#compatible-software) |
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/Plus/ExtraBlock_Plus_Adblock.txt) | 1,110,471 | [See below](#compatible-software) |
 
 ## Extra TIF
 
@@ -30,9 +30,9 @@ Security-only threat intelligence feed (TIF): malware, phishing, scams, fake sho
 
 | Format | File | Domains | Compatible Clients |
 | ----- | ----- | ----- | ----- |
-| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Hosts.txt) | 773,533 | [See below](#compatible-software) |
-| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Domain.txt) | 773,533 | [See below](#compatible-software) |
-| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Adblock.txt) | 773,533 | [See below](#compatible-software) |
+| Hosts | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Hosts.txt) | 774,391 | [See below](#compatible-software) |
+| Domain | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Domain.txt) | 774,391 | [See below](#compatible-software) |
+| Adblock | [Github, Raw](https://raw.githubusercontent.com/glockgopew/ExtraBlock/refs/heads/main/TIF/ExtraBlock_TIF_Adblock.txt) | 774,391 | [See below](#compatible-software) |
 
 ## Usage Notes
 
