@@ -538,3 +538,4 @@
 @@||shadowsocks.org^
 @@||torproject.org^
 @@||wireguard.com^
+@@||zen-browser.app^
