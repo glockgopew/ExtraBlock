@@ -1,9 +1,9 @@
 # ExtraBlock Lite List
-# Generated: 2026-12-28 15:51:25 UTC
+# Generated: 2026-12-28 19:28:11 UTC
 # Sources merged: 7/7
 # Total domains parsed: 250,604
-# Total discarded (dupes, dead domains): 63,715
-# Remaining domains (output): 186,889
+# Total discarded (dupes, dead domains): 63,719
+# Remaining domains (output): 186,885
 # Format: hosts
 # License: GPL-3.0
 
@@ -20775,7 +20775,6 @@
 0.0.0.0 anal.odds.school
 0.0.0.0 anal.sataniskwijt.be
 0.0.0.0 anal.ytics.de
-0.0.0.0 anal.zedensix.com
 0.0.0.0 analcord.com
 0.0.0.0 analeclate.com
 0.0.0.0 analfreaks.tv
@@ -26335,7 +26334,6 @@
 0.0.0.0 analytics.teko.vn
 0.0.0.0 analytics.tele2.ru
 0.0.0.0 analytics.telekom.sk
-0.0.0.0 analytics.telemetrymachine.com
 0.0.0.0 analytics.teleon.tv
 0.0.0.0 analytics.telewebion.net
 0.0.0.0 analytics.tellebma.fr
@@ -54744,7 +54742,6 @@
 0.0.0.0 data.younow.com
 0.0.0.0 data.zgonc.at
 0.0.0.0 data.zhengpengxin.top
-0.0.0.0 data.zoria.pro
 0.0.0.0 data0.bell.ca
 0.0.0.0 data1.bell.ca
 0.0.0.0 data1.sparkasse.at
@@ -91183,7 +91180,6 @@
 0.0.0.0 js7k.com
 0.0.0.0 jsadapi.com
 0.0.0.0 jsadt.com
-0.0.0.0 jsawjmnjkotkq.space
 0.0.0.0 jsb.qianzhan.com
 0.0.0.0 jsb.snssdk.com
 0.0.0.0 jsbclabs.com
